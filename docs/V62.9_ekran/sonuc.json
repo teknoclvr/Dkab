@@ -1,0 +1,127 @@
+{
+ "tarih": "2026-12-13T22:13:51.788Z",
+ "gecen": 24,
+ "toplam": 24,
+ "kontroller": [
+  {
+   "ad": "A1 sürüm V62.9, index.html aynı; bütün veri blokları (müfredat, ilişkiler, sureler-dualar, yıllık plan, oyun, Merak, merkezi içerik, müzik, görsel) V62.8 ile bayt bayt aynı; eski sürüm dosyaları değişmedi; HTML'de PIN/şifre, gmail adresi, özel anahtar yok",
+   "ok": true,
+   "a": "{\"blok\":20,\"degisen\":[]}"
+  },
+  {
+   "ad": "S1 ilk açılış: tanışma ekranı (takma ad + 4–12 sınıf kartları, renkli); e-posta/şifre/Google YOK; geçersiz takma adlar (boş, tek harf, e-posta, telefon, adres, HTML, yalnız rakam, 20+ karakter) ve sınıfsız başlama reddedilir; geçerli ad + 6. sınıf misafir profiline kaydedilir, sonra mod seçimi gelir",
+   "ok": true,
+   "a": "{\"t0\":{\"gorunur\":true,\"metin\":\"HOŞ GELDİN\\nSeni tanıyalım\\n\\nHesap açman gerekmiyor. Seçtiklerin yalnız bu telefon\",\"kart\":[4,5,6,7,8,9,10,11,12],\"renk\":[\"linear-gradient(155deg, color(srgb 0.155137 0.772078 0.81898) 0%, color(srgb 0.0345098 0.49349 0.579765) 100%)\",\"linear-gradient(155deg, color(srgb 0.281412 0.808157 0.588078) 0%, color(srgb 0.0759216 0.517647 0.365804) 100%)\",\"linear-gradient(155deg, color(srgb 0.663843 0.562824 0.92) 0%, color(srgb 0.407216 0.276078 0.793725) 100%)\",\"linear-gradient(155deg, color(srgb 0.92 0.663843 0.277804) 0%, color(srgb 0.779922 0.400314 0.0655686) 100%)\",\"linear-gradient(155deg, color(srgb 0.92 0.447373 0.544784) 0%, color(srgb 0.759216 0.213961 0.379608) 100%)\",\"linear-gradient(155deg, color(srgb 0.281412 0.45098 0.865882) 0%, color(srgb 0.110431 0.231216 0.579765) 100%)\",\"linear-gradient(155deg, color(srgb 0.155137 0.60251 0.616941) 0%, color(srgb 0.0483137 0.310588 0.358902) 100%)\",\"linear-gradient(155deg, color(srgb 0.454588 0.386039 0.808157) 0%, color(srgb 0.200157 0.158745 0.517647) 100%)\",\"linear-gradient(155deg, color(srgb 0.797333 0.613333 0.259765) 0%, color(srgb 0.49349 0.331294 0.110431) 100%)\"],\"eposta\":false,\"google\":false,\"uye\":\"hidden\"},\"gecersiz\":{\"12345\":\"Telefon, okul ya da kimlik numarası gibi uzun sayılar yazma.\",\"(boş)\":\"Bir takma ad yaz.\",\"A\":\"Takma ad en az 2 karakter olmalı.\",\"ali@ornek.com\":\"E-posta adresi ya da internet bağlantısı yazma.\",\"05321234567\":\"Telefon, okul ya da kimlik numarası gibi uzun sayılar yazma.\",\"www.ornek.com\":\"E-posta adresi ya da internet bağlantısı yazma.\",\"<b>x</b>\":\"Yalnız harf, rakam, boşluk, nokta (.), tire (-) ve alt çizgi (_) kullan.\",\"Bu ad yirmi karakterden uzun\":\"Takma ad en çok 20 karakter olabilir.\"},\"sinifsiz\":\"Sınıfını seç.\",\"sec\":{\"g\":\"6\",\"golge\":true,\"kenar\":\"2px\",\"hazir\":true},\"s1\":{\"prof\":{\"takma\":\"Yıldız_7\",\"sinif\":6,\"t\":\"2026-12-13T22:11:52.660Z\"},\"secim\":true}}"
+  },
+  {
+   "ad": "S2 yeniden açılış: takma ad ve sınıf soruları tekrar sorulmaz (tanışma ve sınıf penceresi yok), profil korunur",
+   "ok": true,
+   "a": "{\"tn\":false,\"sn\":false,\"ad\":\"Yıldız_7\",\"s\":6,\"view\":\"home\"}"
+  },
+  {
+   "ad": "S3 Profilim › Profil bilgilerim: takma ad (aynı denetim; e-posta reddedilir, boşluklar düzeltilir) ve sınıf değiştirilir; yeniden açılışta korunur",
+   "ok": true,
+   "a": "{\"pk\":\"Profil bilgilerim\\nKullanım\\nMisafir · bu cihazda\\nTakma ad\\nYıldız_7\\nDeğiştir\\nSınıfım\\n6. sınıf\\nDeğiştir\\n\\nHesap ve giriş yok. Bütün verilerin yalnız bu cihazda saklanır; hiçbir sunucuya gönderilmez.\",\"red\":{\"d\":\"E-posta adresi ya da internet bağlantısı yazma.\",\"ad\":\"Yıldız_7\"},\"s3\":{\"ad\":\"Kitap Kurdu\",\"s\":8,\"prof\":{\"takma\":\"Kitap Kurdu\",\"sinif\":8,\"t\":\"2026-12-13T22:12:01.441Z\"}},\"s3b\":{\"ad\":\"Kitap Kurdu\",\"s\":8,\"tn\":false}}"
+  },
+  {
+   "ad": "S4 misafir kullanım: hesap yok (kimlik “misafir”), Google yok, sunucu isteği yapılamaz; hiçbir dış adrese istek gitmedi; köprüye yalnız bildirim/Merak/zaman mesajları",
+   "ok": true,
+   "a": "{\"s4\":{\"id\":\"misafir\",\"h46\":{\"v\":1,\"mod\":\"misafir\",\"sunucu\":\"\",\"oturum\":\"\",\"kullanici\":null,\"surum\":0,\"son\":\"\",\"hata\":\"\",\"v629\":1},\"google\":false,\"istek\":\"Bu sürümde sunucu yok; veriler yalnız bu cihazda.\"},\"dis\":[],\"icerikDenetimi\":1,\"giden\":[\"zaman\",\"bildirim-durum\",\"bildirim-ayar\",\"merak-ayar\"]}"
+  },
+  {
+   "ad": "S5 Google girişi kaldırıldı: ana sayfa, Profilim, Ayarlar, Verilerim, Mod paneli, seçim ekranı ve öğretmen ekranında Google yazısı yok; Google/giriş modülleri yüklenmiyor; Android: GoogleKimlik yok, Credential Manager bağımlılığı ve köprüsü yok, bulut yedeği kapalı (allowBackup=false)",
+   "ok": true,
+   "a": "{\"google\":[],\"js\":{\"V52\":\"undefined\",\"Ed\":false,\"GoogleG\":false,\"EdPin\":false,\"Yon\":false,\"Gir\":false}}"
+  },
+  {
+   "ad": "S6 editör ekranları kaldırıldı: editör/bildirim/içerik rotaları ana sayfaya döner, editör oturumu açılamaz, hiçbir ekranda editör/yönetici girişi düğmesi ya da metni yok; editör modülleri (PIN, e-posta girişi, toplu işlem, Altın Mod Yönetimi) yüklenmiyor",
+   "ok": true,
+   "a": "{\"ed\":[\"home\",\"home\",\"home\"],\"edDurum\":{\"edOk\":false,\"pin\":1,\"dugme\":0},\"editor\":[]}"
+  },
+  {
+   "ad": "S7 ilerleme cihazda: kazanım ilerlemesi, test sonucu, favori ve son konu yerel kayda yazılır ve yeniden açılışta okunur (V62.2 dondurması kaldırıldı)",
+   "ok": true,
+   "a": "{\"bellek\":true,\"disk\":true,\"test\":true,\"fav\":[\"TPC-6-1-01\"],\"son\":\"\\\"TPC-6-1-02\\\"\"}"
+  },
+  {
+   "ad": "S8 internetsiz: ana sayfa, sınıflar, sınıf, konu anlatımı, Pekiştir, Kendini Dene, etkinlik oyunları, Sureler, Bilgi Atlası, Merak, Profilim, Ayarlar açılır ve bir oyun oynanır; sayfa hatası yok",
+   "ok": true,
+   "a": "{\"say\":{\"home\":[\"home\",773],\"classes\":[\"classes\",366],\"grade\":[\"grade\",439],\"topic\":[\"topic\",2881],\"pek\":[\"pek\",382],\"dene\":[\"dene\",440],\"games\":[\"games\",978],\"sd\":[\"sd\",1220],\"atlas57\":[\"atlas57\",1155],\"merak627\":[\"merak627\",803],\"profil46\":[\"profil46\",2174],\"ayar47\":[\"ayar47\",555]},\"oyun\":{\"id\":\"GM28-TPC-6-1-01-dogru\"},\"oyunEkran\":{\"ov\":false,\"metin\":344},\"dis\":0,\"hata\":[]}"
+  },
+  {
+   "ad": "S9 Elmas Sınıfı açılır (Altın kapalı, Elmas alanı, ana sayfa dolu)",
+   "ok": true,
+   "a": "{\"on\":false,\"prem\":false,\"alan\":\"elmas\",\"n\":700}"
+  },
+  {
+   "ad": "S10 Elmas Sınıflar kartları (koyu tema): her sınıf kendi rengi (4 turkuaz, 5 yeşil, 6 mor, 7 turuncu, 8 pembe-kırmızı, 9 mavi, 10–12 mevcut renkler); büyük sayı, “sınıf”, içerik sayısı; seçili sınıf (6) belirgin kenar + yumuşak ışık",
+   "ok": true,
+   "a": "{\"hue\":{\"4\":189,\"5\":159,\"6\":255,\"7\":28,\"8\":342,\"9\":223,\"10\":186,\"11\":247,\"12\":39},\"ben\":{\"g\":6,\"kenar\":\"color(srgb 0.874706 0.825294 1) 2px\",\"golge\":\"color(srgb 0.721569 0.611765 1 / 0.4) 0px 0px 0px 3px, color(srgb 0.721569 0.611\"},\"ornek\":\"4 sınıf 16/16 konuda içerik\"}"
+  },
+  {
+   "ad": "S10 Elmas Sınıflar kartları (açık tema): her sınıf kendi rengi (4 turkuaz, 5 yeşil, 6 mor, 7 turuncu, 8 pembe-kırmızı, 9 mavi, 10–12 mevcut renkler); büyük sayı, “sınıf”, içerik sayısı; seçili sınıf (6) belirgin kenar + yumuşak ışık",
+   "ok": true,
+   "a": "{\"hue\":{\"4\":189,\"5\":159,\"6\":255,\"7\":28,\"8\":342,\"9\":223,\"10\":186,\"11\":247,\"12\":39},\"ben\":{\"g\":6,\"kenar\":\"color(srgb 0.874706 0.825294 1) 2px\",\"golge\":\"color(srgb 0.721569 0.611765 1 / 0.4) 0px 0px 0px 3px, color(srgb 0.721569 0.611\"},\"ornek\":\"4 sınıf 16/16 konuda içerik\"}"
+  },
+  {
+   "ad": "S9-S10 sayfa hatası yok",
+   "ok": true,
+   "a": "[]"
+  },
+  {
+   "ad": "S11 Altın Mod açılır: “Çok yakında” ekranı yok, Altın erişimi herkese açık (gömülü politika genel=açık), koridor (pdunya) çizilir",
+   "ok": true,
+   "a": "{\"on\":true,\"view\":\"pdunya\",\"erisim\":{\"izin\":true,\"neden\":\"genel\",\"p\":{\"v\":1,\"t\":1797199274045,\"genel\":\"acik\",\"kilit\":false,\"odulAltin\":true,\"odulSistemi\":true,\"kullanicilar\":{},\"kullanici\":null,\"kaynak\":\"gomulu\"}},\"yk\":false,\"acik\":true,\"prem\":true}"
+  },
+  {
+   "ad": "S12 Altın’ın bütün rotaları açılır ve Altın’da kalır (koridor, sınıf merkezi, ünite, ders anlatım/özet/test, özet, favoriler, 3B Oyun Dünyası + Kütüphane bölümü, Altın oyunları, etkinlik oyunları, Çark, Bilgi Atlası, Bağlantılar, Pekiştir, Kendini Dene, Sureler, Merak, Profilim, Ayarlar); kilit ekranı yok, sayfa hatası yok. V62.2’de kaldırılan Sınıf sınıf ilerleme / Çalışma Masam koridora döner",
+   "ok": true,
+   "a": "{\"kotu\":[],\"altOyun\":[{\"view\":\"aoyun53\",\"on\":true,\"n\":318,\"h1\":\"Bilgi Arenası\"},{\"view\":\"aoyun53\",\"on\":true,\"n\":310,\"h1\":\"Gizli Bilgin\"},{\"view\":\"aoyun53\",\"on\":true,\"n\":394,\"h1\":\"Kelimeyi Anlat Bakalım\"}],\"rotalar\":[\"pdunya→pdunya:1138\",\"psinif→psinif:380\",\"punite→punite:953\",\"pders→pders:3028\",\"pders→pders:931\",\"pders→pders:687\",\"pozet→pozet:1154\",\"pfav→pfav:245\",\"poyun→poyun:1297\",\"poyna→poyna:1644\",\"aoyun53→poyun:1939\",\"games→games:1058\",\"cark56→cark56:486\",\"atlas57→atlas57:1185\",\"links→links:3955\",\"pek→pek:382\",\"dene→dene:342\",\"sd→sd:1220\",\"merak627→merak627:821\",\"profil46→profil46:2896\",\"ayar47→ayar47:555\",\"pilerleme→pdunya:1243\",\"acalis53→pdunya:1243\"],\"hata\":[]}"
+  },
+  {
+   "ad": "S12b Altın arama penceresi açılır; Elmas’a geri geçiş çalışır",
+   "ok": true,
+   "a": "{\"ara\":true,\"geri\":{\"on\":false,\"view\":\"home\"}}"
+  },
+  {
+   "ad": "S13 içerik yayımlandı: tamamlanmış 190 konu, 723 soru, 672 kart “yayında”; boş anlatımlı 56 konu sessizce yayımlanmadı (durumu aynı, raporda ayrı); öğrenci ve öğretmen ekranında “onay bekliyor/taslak” yazısı yok; kazanım eşleşmeleri (223) değişmedi",
+   "ok": true,
+   "a": "{\"Y\":{\"konu\":{\"y\":190,\"b\":56},\"soru\":{\"y\":723,\"b\":0},\"kart\":{\"y\":672,\"b\":0}},\"durum\":{\"topics\":{\"published\":190,\"draft\":56},\"questions\":{\"published\":723},\"flashcards\":{\"published\":672},\"outcomeLinks\":{\"incelemede\":223}},\"bos\":[{\"id\":\"TPC-4-1-01\",\"baslik\":\"Günlük Konuşmalarda Dinî İfadeler\",\"status\":\"draft\",\"ogrenci\":true},{\"id\":\"TPC-4-1-02\",\"baslik\":\"Bir Dua Tanıyorum: Sübhaneke Duası ve Anlamı\",\"status\":\"draft\",\"ogrenci\":true},{\"id\":\"TPC-4-1-03\",\"baslik\":\"ÜNİTEMİZİ DEĞERLENDİRELİM\",\"status\":\"draft\",\"ogrenci\":true},{\"id\":\"TPC-4-2-01\",\"baslik\":\"Allah’ın (cc) birliğini ve yüceliğini kavray\",\"status\":\"draft\",\"ogrenci\":true},{\"id\":\"TPC-4-2-02\",\"baslik\":\"Allah’ın (cc) kullarına olan sevgisini müşahede ed\",\"status\":\"draft\",\"ogrenci\":true}],\"ogrKip\":\"ogretmen\"}"
+  },
+  {
+   "ad": "S13b boş anlatımlı konu (yayımlanmamış, eskisi gibi görünür) öğrencide boş sayfa değil, açık ifade gösterir",
+   "ok": true,
+   "a": "{\"id\":\"TPC-4-1-01\",\"metin\":\"İNSANLARA REHBER: PEYGAMB…\\n\\nGÜNLÜK HAYAT VE DİN\\n\\nGünlük Konuşmalarda Dinî İfadeler\\n2026 TYMM\\nBu konunun özgün içeriği henüz hazırlanmadı. Kaynak bağlantıları aşağıda.\\nÖğren\\nBu konunun anlatımı henüz hazırlanmadı\\n\\nBu konu için öğrenme içeriği henüz uygulamaya eklenmedi.\\n\\nAşağıdaki “Sonraki konu” düğm\"}"
+  },
+  {
+   "ad": "S14 öğretmen paneli açılır (Haftalık · Sınıflarım · Araçlar, yıllık plan haftaları, Sorun Bildir), Öğretmen Arama Merkezi çalışır; editör bölümü yok; sayfa hatası yok",
+   "ok": true,
+   "a": "{\"sekme\":[\"Haftalık\",\"Sınıflarım\",\"Araçlar\"],\"metin\":\"Öğretmen Paneli\\n\\nHaftalık plan ve sınıf takibi\\n\\nKayıtların bu cihazda tutulur. Müfredat ve içerik burada değiştirilemez.\\n\\nMod\\nRehberÖğretmen modundan çıkTema\\nHaftalık\\nSınıflarım\\nAraçlar\\nSınıflarım\\n\\nHenüz sınıf eklemedin. Aşağıdan sınıfını ve programını seç.\\n\\nSınıf ekle\\nSınıf\\n4. sınıf\\n5. sınıf\\n6. sın\",\"oa\":{\"view\":\"ogara\",\"n\":607},\"hata\":[]}"
+  },
+  {
+   "ad": "S15A V62.8 → V62.9 güncellemesi: Google hesabının ve önceki misafir kullanımının ilerlemesi misafir profilinde BİRLEŞİR (üzerine yazılmaz); takma ad/sınıf korunur (tanışma sorulmaz); dondurulmuş ilerleme, test sonuçları ve yanlışlar yeniden okunur; Altın Yolculuk günleri ve avatar misafire geçer (eski kayıt da durur); oyun kayıtları aynen; eski paket kasada saklı; geri alma kaydı var; hiçbir anahtar silinmedi (yalnız eski giriş işareti)",
+   "ok": true,
+   "a": "{\"ara\":{\"aktif\":\"misafir\",\"h46\":\"google\"},\"gecis\":{\"tamam\":true,\"eskiId\":\"misafir\",\"birlesen\":[\"g:eski\"],\"odul\":\"tamam\"},\"prof\":{\"sinif\":5,\"t\":\"2026-11-01T10:00:00.000Z\",\"takma\":\"EskiAd\"},\"prog\":[\"DKAB-4-1-1\",\"DKAB-5-1-1\"],\"tests\":[\"T-eski\"],\"gunler\":[\"2026-11-20\",\"2026-12-01\",\"2026-12-02\",\"2026-12-03\"],\"fav\":{\"s\":[4,7],\"k\":[\"TPC-4-2-01\",\"TPC-7-1-01\"]},\"kasa\":[\"g:eski\"],\"kayip\":[],\"hata\":[]}"
+  },
+  {
+   "ad": "S15B eski sürümden (V62.4 ve öncesi, hesap etkin) doğrudan V62.9: Google hesabının ve önceki misafir kullanımının ilerlemesi misafir profilinde BİRLEŞİR (üzerine yazılmaz); takma ad/sınıf korunur (tanışma sorulmaz); dondurulmuş ilerleme, test sonuçları ve yanlışlar yeniden okunur; Altın Yolculuk günleri ve avatar misafire geçer (eski kayıt da durur); oyun kayıtları aynen; eski paket kasada saklı; geri alma kaydı var; hiçbir anahtar silinmedi (yalnız eski giriş işareti)",
+   "ok": true,
+   "a": "{\"ara\":null,\"gecis\":{\"tamam\":true,\"eskiId\":\"g:eski\",\"birlesen\":[\"misafir\"],\"odul\":\"tamam\"},\"prof\":{\"sinif\":7,\"t\":\"2026-11-01T10:00:00.000Z\",\"takma\":\"EskiAd\"},\"prog\":[\"DKAB-4-1-1\",\"DKAB-5-1-1\"],\"tests\":[\"T-eski\"],\"gunler\":[\"2026-11-20\",\"2026-12-01\",\"2026-12-02\",\"2026-12-03\"],\"fav\":{\"s\":[7,4],\"k\":[\"TPC-7-1-01\",\"TPC-4-2-01\"]},\"kasa\":[\"misafir@629\"],\"kayip\":[],\"hata\":[]}"
+  },
+  {
+   "ad": "S15C geri alma kaydı: geçişten önceki hesap, kasa, profil ve ödül kayıtları ile canlı ilerleme paketi dk-gecis629 içinde aynen saklı (V62.Gecis.geriAl)",
+   "ok": true,
+   "a": "{\"var\":true,\"anahtar\":[\"dk-hesap46\",\"dk-kasa53\",\"dk-profil53\",\"dk-odul61\"],\"paket\":true}"
+  },
+  {
+   "ad": "S16 Profilim › Verilerim: açıklama + “Verileri yedekle” dosya indirir (takma ad, sınıf, ilerleme, ödüller; hesap/giriş/içerik önbelleği yok); bozuk dosya reddedilir (hiçbir şey değişmez); geri yükleme onay kutusu ister, onaylanınca yedekteki hâl geri gelir",
+   "ok": true,
+   "a": "{\"anahtar\":[\"dk-deneyim39\",\"dk-theme\",\"dk-tema54\",\"dk-ptema43\",\"dk-lite\",\"dk-gorunum54\",\"dk-odul61\",\"dk-rehber517\",\"dk-mod50\",\"dk2\",\"dk-profil53\"],\"red\":\"Yedek geri yüklenemedi\\n\\nYedek dosyası bozulmuş ya da değiştirilmiş (özet tutmuyor). Hiçbir şey değiştirilmedi.\\n\\nBu cihaz\",\"onaysiz\":{\"ad\":\"Degisti\",\"acik\":true},\"son\":{\"ad\":\"Kitapsever\",\"s\":6,\"prog\":[\"DKAB-6-1-1\"],\"gun\":[\"2026-12-01\",\"2026-12-02\"]}}"
+  },
+  {
+   "ad": "Z1 bütün senaryolarda sayfa hatası yok",
+   "ok": true,
+   "a": "[]"
+  }
+ ]
+}
