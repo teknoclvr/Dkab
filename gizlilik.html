@@ -21,7 +21,7 @@ td:nth-child(2)::before{content:"Nerede: ";font-weight:600;color:var(--soluk)}td
 <body>
 <main>
 <h1>Gizlilik Politikası</h1>
-<p class="ust">Din Kültürü ve Ahlak Bilgisi — Dijital Öğrenme Platformu (Android uygulaması “Din Kültürü” ve web sürümü) · Yürürlük: 7 Aralık 2026 · Uygulama sürümü 62.6</p>
+<p class="ust">Din Kültürü ve Ahlak Bilgisi — Dijital Öğrenme Platformu (Android uygulaması “Din Kültürü” ve web sürümü) · Yürürlük: 13 Aralık 2026 · Uygulama sürümü 62.7</p>
 <section>
 <h2>Kısaca</h2>
 <ul>
@@ -29,6 +29,7 @@ td:nth-child(2)::before{content:"Nerede: ";font-weight:600;color:var(--soluk)}td
 <li>Uygulamanın <b>sunucusu yoktur</b>; geliştiriciye hiçbir kullanıcı verisi gönderilmez. Kullanım istatistiği, çalışma süresi, ders geçmişi ya da başarı istatistiği tutulmaz. <b>Reklam yoktur</b>; analiz ya da izleme kitaplığı yoktur; veriler satılmaz ve paylaşılmaz.</li>
 <li><b>Google ile giriş isteğe bağlıdır.</b> Giriş yaparsanız Google hesabınızın adı ve e-posta adresi Google'dan telefonunuza gelir ve <b>yalnız telefonunuzda</b> saklanır. Bulut eşitleme yoktur: verileriniz şimdilik yalnız bu cihazdadır.</li>
 <li>İsterseniz uygulama günde en çok bir kez <b>yerel hatırlatma bildirimi</b> gösterir. Bildirim telefonda oluşturulur; varsayılan olarak kapalıdır.</li>
+<li><b>DKAB Merak Köşesi:</b> uygulama her gün bir merak sorusunu bildirim çubuğunda gösterir (sessiz, devam eden bildirim). Sorular uygulamanın içindedir; internet ve sunucu gerekmez. Ayarlardan ya da telefonun bildirim ayarlarından kapatabilirsiniz.</li>
 <li>Ayarlar, sınıf, favoriler ve ödüller telefonunuzda saklanır; hepsini uygulama içinden silebilirsiniz.</li>
 </ul>
 </section>
@@ -52,6 +53,7 @@ td:nth-child(2)::before{content:"Nerede: ";font-weight:600;color:var(--soluk)}td
 <tr><td>Kazanılan avatar, rozet, çerçeve ve renkler; Altın Yolculuk giriş günleri (hangi günlerde uygulamanın açıldığı)</td><td>Telefonunuzda</td><td>Giriş ödülleri ve 15 günlük Altın Yolculuk</td></tr>
 <tr><td>Google ile giriş yapılırsa: Google hesabınızdaki ad ve e-posta adresi; e-posta adresinin ve hesabın değişmez Google kimliğinin tek yönlü özetleri (SHA-256); girişin Google tarafından doğrulandığı zaman</td><td>Yalnız telefonunuzda. Geliştiriciye ya da başka bir sunucuya <b>gönderilmez</b>.</td><td>Aynı telefonda farklı kişilerin verilerini ayırmak, ileride aynı hesapla bulut eşitlemeye geçilebilmesi</td></tr>
 <tr><td>Hatırlatma bildirimi tercihi (açık/kapalı, saat), uygulamanın en son hangi gün açıldığı ve en son hangi gün hatırlatma gösterildiği</td><td>Telefonunuzda (Android yedeğine girmez)</td><td>Günde en çok bir hatırlatma göstermek; uygulamayı o gün açtıysanız hatırlatmamak</td></tr>
+<tr><td>DKAB Merak Köşesi tercihi (açık/kapalı, yeni soru saati), günün sorusunun kimliği ve günü, o gün bildirimi kaldırıp kaldırmadığınız; editörün bu telefondaki soru kararları (editörseniz)</td><td>Telefonunuzda (bildirim tercihi ve günün sorusu Android yedeğine girmez; editör kararları uygulamanın yedek dosyasına girer)</td><td>Gün içinde aynı soruyu göstermek, ertesi gün yenisini seçmek; kaldırdığınız bildirimi o gün yeniden göstermemek</td></tr>
 <tr><td>Mini test cevapları ve tekrar kartı işaretleri</td><td>Yalnız uygulama açıkken bellekte; kalıcı kaydedilmez</td><td>Test sonucunu ve yanlışları aynı oturumda göstermek</td></tr>
 <tr><td>İçerik hatası bildirimleri (siz yazarsanız); öğretmen planları ve notları (öğretmen bölümünü kullanırsanız)</td><td>Yalnız telefonunuzda</td><td>Sunucu olmadığı için hiçbir yere gönderilmez</td></tr>
 <tr><td>Editör alanı kullanılırsa (yalnız uygulamanın editörü): onay kararları, içerik sürümleri ve editör notları, editörün bu telefonda yayımladığı içerik düzeltmeleri, editör şifresinin tuzlu özeti, hatalı deneme sayacı ve editör girişi geçmişi. Editör e-posta adresi kaydedilmez; uygulamada yalnız tek yönlü özeti (SHA-256) vardır.</td><td>Yalnız telefonunuzda</td><td>Editör onay iş akışı. Öğrenci verilerinden ayrı tutulur.</td></tr>
@@ -75,9 +77,9 @@ td:nth-child(2)::before{content:"Nerede: ";font-weight:600;color:var(--soluk)}td
 <h2>Bildirimler ve izinler (Android)</h2>
 <ul>
 <li><b>İnternet:</b> Google ile giriş, saat doğrulaması ve isteğe bağlı video/bağlantılar için. Ders içerikleri uygulamanın içindedir; internetsiz de çalışır.</li>
-<li><b>Bildirim gönderme</b> (Android 13 ve sonrası): yalnız hatırlatmayı siz açarsanız istenir. İzin vermezseniz hatırlatma kapalı kalır.</li>
-<li><b>Telefon açıldığında çalışma:</b> telefon yeniden başlayınca ya da saat değişince planlanmış hatırlatmayı yeniden kurmak için. Başka bir iş yapılmaz.</li>
-<li>Hatırlatma tercihini uygulamada <b>Profilim › Ayarlar › Bildirimler</b>'den ya da telefonun bildirim ayarlarından değiştirebilirsiniz. Hatırlatma için hiçbir sunucuya bilgi gönderilmez.</li>
+<li><b>Bildirim gönderme</b> (Android 13 ve sonrası): hatırlatmayı açarsanız ya da Merak Köşesi sorusunu bildirimde görmek isterseniz istenir. İzin vermezseniz bildirim gösterilmez; Merak Köşesi sorusu yine uygulamanın ana sayfasında görünür.</li>
+<li><b>Telefon açıldığında çalışma:</b> telefon yeniden başlayınca ya da saat değişince planlanmış hatırlatmayı ve günün Merak Köşesi bildirimini yeniden kurmak için. Başka bir iş yapılmaz; arka planda sürekli çalışan bir işlem yoktur.</li>
+<li>Hatırlatma ve Merak Köşesi tercihlerini uygulamada <b>Profilim › Ayarlar › Bildirimler</b>'den ya da telefonun bildirim ayarlarından (“DKAB Merak Köşesi” kanalı ayrıdır) değiştirebilirsiniz. Bildirimler için hiçbir sunucuya bilgi gönderilmez.</li>
 </ul>
 </section>
 
@@ -100,7 +102,7 @@ td:nth-child(2)::before{content:"Nerede: ";font-weight:600;color:var(--soluk)}td
 
 <section>
 <h2>Verilerinizi silme</h2>
-<p>Uygulamada <b>Profilim › Ayarlar › Verilerim › Bu cihazdaki bütün verilerimi sil</b>: silinecekler tek tek gösterilir ve onay kutusuna <b>SİL</b> yazmadan hiçbir şey silinmez. Onaylarsanız telefondaki bütün uygulama verileri (ayarlar, sınıf, son konu, favoriler, ödüller ve Altın Yolculuk günleri, hatırlatma tercihi ve planlanmış hatırlatma, Kütüphane keşifleri, Google girişi, varsa öğretmen kayıtları ve eski sürümlerden kalan kayıtlar) ve telefondaki yedek dosyası kalıcı olarak silinir; uygulama ilk kurulduğu hâlde açılır. Ders içerikleri silinmez. Telefon editör olarak kullanıldıysa editör hesabı (şifre özeti), onay kararları ve yayımlanan içerik düzeltmeleri bu düğmeyle <b>silinmez</b>; bunlar editör oturumunda <b>Onay ve yayın kayıtlarını sıfırla</b> ile ya da uygulamayı kaldırarak silinir.</p>
+<p>Uygulamada <b>Profilim › Ayarlar › Verilerim › Bu cihazdaki bütün verilerimi sil</b>: silinecekler tek tek gösterilir ve onay kutusuna <b>SİL</b> yazmadan hiçbir şey silinmez. Onaylarsanız telefondaki bütün uygulama verileri (ayarlar, sınıf, son konu, favoriler, ödüller ve Altın Yolculuk günleri, hatırlatma ve Merak Köşesi tercihi, planlanmış hatırlatma, Kütüphane keşifleri, Google girişi, varsa öğretmen kayıtları ve eski sürümlerden kalan kayıtlar) ve telefondaki yedek dosyası kalıcı olarak silinir; uygulama ilk kurulduğu hâlde açılır. Ders içerikleri silinmez. Telefon editör olarak kullanıldıysa editör hesabı (şifre özeti), onay kararları ve yayımlanan içerik düzeltmeleri bu düğmeyle <b>silinmez</b>; bunlar editör oturumunda <b>Onay ve yayın kayıtlarını sıfırla</b> ile ya da uygulamayı kaldırarak silinir.</p>
 <ul>
 <li><b>Android yedeği:</b> Google hesabınızdaki uygulama yedeği Android'in bir sonraki yedeklemesinde (genellikle 24 saat içinde, telefon şarjda ve Wi-Fi'deyken) güncellenir. Bundan önce uygulamayı kaldırıp yeniden kurarsanız eski yedek geri gelebilir. Yedeği hemen silmek için telefonun <b>Ayarlar › Google › Yedekleme</b> bölümünü kullanın.</li>
 <li>Uygulamayı kaldırmak da telefondaki bütün uygulama verilerini siler.</li>

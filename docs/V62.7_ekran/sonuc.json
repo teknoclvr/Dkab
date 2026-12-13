@@ -1,0 +1,106 @@
+{
+ "tarih": "2026-12-13T14:00:34.960Z",
+ "not": "Başsız Chromium + sahte DKAndroid köprüsü; gerçek telefon değil",
+ "sonuc": [
+  {
+   "ad": "A1 sürüm V62.7, index.html aynı; ders/müfredat/müzik/görsel/yayın blokları V62.6 ile bayt bayt aynı (yalnız seed-merak627 eklendi); editör hesabı özeti ve ilk şifre özeti değişmedi; eski sürüm dosyaları ve APK’lar değişmedi; açık PIN/e-posta yok",
+   "ok": true,
+   "a": "{\"seed\":18,\"degisen\":[]}"
+  },
+  {
+   "ad": "A2 soru havuzu: yayındakilerin hepsi kaynak sınıfı A (kitap paragrafı “g” ya da Sureler ve Dualar meali PDF ile aynı), sorunsuz; beklemedekiler gerekçeli; 4–12. sınıfların hepsi + Genel Bilgi; ≥10 alan; aynı konu 40 gün içinde tekrar etmez; soru metinleri kısa (≤ 140 karakter)",
+   "ok": true,
+   "a": "{\"toplam\":127,\"yayinda\":124,\"beklemede\":[\"MK-005\",\"MK-069\",\"MK-112\"],\"sinif\":[\"4. Sınıf\",\"10. Sınıf\",\"5. Sınıf\",\"8. Sınıf\",\"6. Sınıf\",\"11. Sınıf\",\"9. Sınıf\",\"7. Sınıf\",\"Genel Bilgi\",\"12. Sınıf\"],\"alan\":14,\"enUzun\":118}"
+  },
+  {
+   "ad": "A3 gizlilik sayfaları V62.7: Merak Köşesi (yerel, sunucusuz, devam eden bildirim, kapatılabilir) ve kaydı tabloda; kullanıcı adı/GitHub/kişisel e-posta yok",
+   "ok": true,
+   "a": ""
+  },
+  {
+   "ad": "S1 ilk açılış (APK): sayfa uygulamaya merak-ayar gönderir, uygulamanın seçtiği günün sorusu (MK-091) ana sayfada Keşif bölümünde tek kart olarak görünür; etiketler “4. Sınıf” + “İslam Tarihi”; puan/seri/sayaç yok",
+   "ok": true,
+   "a": "{\"g1\":[{\"tur\":\"merak-ayar\",\"gizli\":\"\"}],\"e1\":{\"k\":\"MK-091|0\",\"s\":\"Hz. Muhammed'in (sav) çocukluk yıllarında Mekke'de çocuklar neden sütannelere verilirdi?\",\"et\":[\"4. Sınıf\",\"İslam Tarihi\"],\"metin\":\"DKAB MERAK KÖŞESİ\\n4. Sınıf\\nİslam Tarihi\\nHz. Muhammed'in (sav) çocukluk yıllarında Mekke'de çocuklar neden sütannelere verilirdi?\\nCevabı keşfet\\n›\"}}"
+  },
+  {
+   "ad": "S2 aynı gün yeniden açılış: aynı soru (kimlik uygulamanın kaydından; sayfa kendi seçim yapmaz, localStorage dk-merak627 APK’da yazılmaz)",
+   "ok": true,
+   "a": "{\"k\":\"MK-091|0\",\"s\":\"Hz. Muhammed'in (sav) çocukluk yıllarında Mekke'de çocuklar neden sütannelere verilirdi?\",\"et\":[\"4. Sınıf\",\"İslam Tarihi\"],\"metin\":\"DKAB MERAK KÖŞESİ\\n4. Sınıf\\nİslam Tarihi\\nHz. Muhammed'in (sav) çocukluk yıllarında Mekke'de çocuklar neden sütannelere verilirdi?\\nCevabı keşfet\\n›\"}"
+  },
+  {
+   "ad": "S3 yeni gün (uygulama yeni soruyu seçti): uygulama öne gelince kart yeni soruya geçer; etiket “10. Sınıf” + “Dinî Kavramlar”",
+   "ok": true,
+   "a": "{\"k\":\"MK-072|0\",\"s\":\"“Fesat” kavramı yalnızca ahlaki bozulmayı mı anlatır?\",\"et\":[\"10. Sınıf\",\"Dinî Kavramlar\"],\"metin\":\"DKAB MERAK KÖŞESİ\\n10. Sınıf\\nDinî Kavramlar\\n“Fesat” kavramı yalnızca ahlaki bozulmayı mı anlatır?\\nCevabı keşfet\\n›\"}"
+  },
+  {
+   "ad": "S4a bildirime dokunarak soğuk açılış (uygulama hedef=MK-091 iletir): doğrudan konu ekranı (TPC18-4-4-01, Anlatım) açılır; üstte Merak kartı (soru, cevap, kaynak); cevabın alındığı bölüm işaretli ve işaretli metin cevapla birebir",
+   "ok": true,
+   "a": "{\"view\":\"topic\",\"t\":\"TPC18-4-4-01\",\"pt\":\"\",\"kart\":true,\"s\":\"Hz. Muhammed'in (sav) çocukluk yıllarında Mekke'de çocuklar neden sütannelere verilirdi?\",\"c\":\"O dönemde çocuklar köylerin temiz havasında büyüsün diye sütannelere verilirdi.\",\"et\":[\"4. Sınıf\",\"İslam Tarihi\"],\"h3\":\"Sütannesi Halime'nin yanında\",\"mark\":\"O dönemde çocuklar köylerin temiz havasında büyüsün diye sütannelere verilirdi.\",\"metin\":\"DKAB MERAK KÖŞESİ\\n4. Sınıf\\nİslam Tarihi\\n×\\nHz. Muhammed'in (sav) çocukluk yıllarında Mekke'de çocuklar neden sütannelere verilirdi?\\n\\nO dönemde çocuklar köylerin temiz havasında büyüsün diye sütannelere verilirdi.\\n\\nKaynak: 4. sınıf Din Kültürü ve Ahlak Bilgisi ders kitabı · HZ. MUHAMMED’İ TANIYALIM › Hz. Muhammed’in (sav) Doğumu, Çocukluk ve Gençlik Yılları · s. 87–93 (2018 programı). Cevap, bu konunun “Sütannesi Halime'nin yanında” bölümünden alındı; bölüm aşağıda işaretli.\\n\\nAyrıntısını konuda oku\\nBaşka bir merak\\nİlgili konular\\n4. sınıf · Hz. Muhammed’in (sav) Mekke ve Medine Yılları\\n4. sınıf · İnsani İlişkilerin Temeli: Sevgi ve Saygı\"}"
+  },
+  {
+   "ad": "S4b “Ayrıntısını konuda oku” işaretli paragrafa kaydırır (konunun tamamı okunabilir)",
+   "ok": true,
+   "a": ""
+  },
+  {
+   "ad": "S4c uygulama açıkken dokunma (Genel Bilgi, Fil suresi): konu ekranı olmadığından keşif ekranı açılır: soru, cevap ayetleri (meal metniyle birebir, künyesiyle), surenin tamamı, kaynak, “Başka bir merak”; etiket “Genel Bilgi”",
+   "ok": true,
+   "a": "{\"view\":\"merak627\",\"h1\":\"Fil suresine göre fil sahiplerinin kötü planı nasıl boşa çıktı?\",\"ay\":[\"3 Onların üstüne sürü sürü kuşlar gönderdi.\",\"4 O kuşlar, onların üzerlerine pişkin tuğladan yapılmış taşlar atıyordu.\",\"5 Böylece Allah onları yenilip çiğnenmiş ekine çevirdi.\"],\"et\":[\"Genel Bilgi\",\"Kur'an-ı Kerim\"],\"metin\":\"DKAB MERAK KÖŞESİ\\nGenel Bilgi\\nKur'an-ı Kerim\\nFil suresine göre fil sahiplerinin kötü planı nasıl boşa çıktı?\\nCevap\\n\\n3 Onların üstüne sürü sürü kuşlar gönderdi.\\n\\n4 O kuşlar, onların üzerlerine pişkin tuğladan yapılmış taşlar atıyordu.\\n\\n5 Böylece Allah onları yenilip çiğnenmiş ekine çevirdi.\\n\\nFil Suresi, 3–5. ayetler\\n\\nKaynak: Fil Suresi, 3–5. ayetler meali · Mealleriyle Namaz Sureleri ve Dualar (Başlıkta: T.C. Diyanet İşleri Başkanlığı Sındırgı İlçe Müftülüğü).\\n\\nSurenin tamamının meali (5 ayet)\\nFil Suresi: okunuşu ve meali\\n\\nMeal ve okunuş metninin kaynağı PDF içinde ayrıca belirtilmemiştir; bu PDF’deki hâliyle aktarılmıştır.\\n\\nBaşka bir merak\"}"
+  },
+  {
+   "ad": "S5 yayındaki 124 sorunun HEPSİ: konu sorusunda doğru konu açılır, kart soruyu gösterir, cevabın alındığı bölüm (başlığıyla) işaretlenir ve işaretli metin cevap parçalarının hepsini içerir; Genel Bilgi sorularında keşif ekranı soruyu ve cevabı gösterir",
+   "ok": true,
+   "a": "[]"
+  },
+  {
+   "ad": "S5b Altın modunda: ana sayfa Keşif bölümünde aynı kart; 8 örnek soruda Altın ders ekranı (pders) açılır, kart ve işaretli bölüm doğru",
+   "ok": true,
+   "a": "{\"eA\":\"MK-091|0\",\"sA\":[]}"
+  },
+  {
+   "ad": "S6 web (tarayıcı): ilk açılışta sıradaki ilk soru; aynı gün yeniden açılışlarda (10:00, 23:59) aynı; ertesi gün yeni soru ve gün boyu aynı (kayıt localStorage dk-merak627 — yalnız gün, kimlik, sıra)",
+   "ok": true,
+   "a": "{\"w1\":\"MK-091|0\",\"w3\":\"MK-091|0\",\"w4\":\"MK-072|0\",\"ls\":\"{\\\"v\\\":1,\\\"gun\\\":\\\"2026-12-14\\\",\\\"id\\\":\\\"MK-072\\\",\\\"n\\\":1}\"}"
+  },
+  {
+   "ad": "S7 etiketler: müfredat sorularında “N. Sınıf” + alan; müfredat dışı (Sureler ve Dualar) sorularda sınıf yerine “Genel Bilgi” (9 soru)",
+   "ok": true,
+   "a": "[]"
+  },
+  {
+   "ad": "S8 internet olmadan: bütün testler boyunca sayfa hiçbir dış adrese istek göndermedi (soru havuzu HTML içinde; Android’de assets/merak627.json)",
+   "ok": true,
+   "a": "[]"
+  },
+  {
+   "ad": "S9a Ayarlar › Bildirimler: Günlük hatırlatma (V62.4) yerinde + ayrı “DKAB Merak Köşesi” bölümü; izin yokken ana sayfa kartının altında izin düğmesi ve ayarlarda uyarı",
+   "ok": true,
+   "a": "{\"a0\":\"Günlük hatırlatma\\nGünde en çok bir kez. O gün uygulamayı açtıysan gönderilmez.\\nSaat\\nHatırlatmanın geleceği saat\\nBildirim bu telefonda oluşturulur; hiçbir sunucuya bilgi gönderilmez.\\nUygulamayı o gün açtıysan o günün hatırlatması iptal edilir; bildirimler üst üste birikmez.\\nAltın Yolculuk tamamlanınc\",\"iz\":\"MK-091|1\"}"
+  },
+  {
+   "ad": "S9b kapat → uygulamaya merak-ayar acik:false gider, anahtar kapanır, saat devre dışı; ana sayfadaki soru kartı durur (bildirim kapatmak uygulama içi özelliği etkilemez); aç → önce acik:true sonra izin istenir (merak-izin); saat 21:15 → merak-ayar saat/dakika; kanal düğmesi → merak-kanal",
+   "ok": true,
+   "a": "{\"kapali\":[{\"tur\":\"merak-ayar\",\"acik\":false}],\"acildi\":{\"g\":[\"merak-ayar:true\",\"merak-izin\"],\"on\":\"true\"},\"saat\":[{\"tur\":\"merak-ayar\",\"saat\":21,\"dakika\":15},{\"tur\":\"merak-ayar\",\"saat\":21,\"dakika\":15},{\"tur\":\"merak-kanal\"}]}"
+  },
+  {
+   "ad": "S10 V62.4 günlük hatırlatma köprüsü aynı (bildirim-durum/ayar gönderiliyor, ayrı kanal/kimlik Android’de); “Bütün verilerimi sil” listesi Merak Köşesi’ni anıyor; editör kararları (dk-merak627-ed) kullanıcı silmesinde korunuyor, öğrencinin günlük kaydı korunmuyor",
+   "ok": true,
+   "a": "{\"bil\":[\"bildirim-durum\",\"bildirim-ayar\"],\"sil\":\"Günlük hatırlatma kapanır ve planlanmış hatırlatma iptal edilir. DKAB Merak Köşesi bildirimi kaldırılır; ilk kurulumdaki hâline (açık, 08:00, ilk soru) döner.\",\"kor\":true,\"korOgr\":false}"
+  },
+  {
+   "ad": "E1 editör (e-posta + şifre) Editör alanında “DKAB Merak Köşesi”: bütün sorular kaynak (kitap/ünite/konu/sayfa ya da sure/ayet), kaynak sınıfı, uygulamadaki metinle eşleşme, sorunlar ve sıra ile listelenir",
+   "ok": true,
+   "a": "{\"home\":{\"ok\":true,\"b\":true},\"n\":127,\"t\":\"Her soru ders kitabı anlatımından ya da Sureler ve Dualar mealinden birebir alınmış cevaba bağlıdır. Derleme cevabı kaynakta arar; bulamazsa, bölüm kitapla doğrulanmamışsa (kod “g” değilse), hadis/mezhep hükmü riski ya da içerik notu varsa soru yayımlanmaz.\\n\\nT\"}"
+  },
+  {
+   "ad": "E2 beklemedeki 3 soru gerekçesiyle görünür (bildirime çıkmaz); “Reddet” → soru bu cihazda yayından çıkar ve uygulamaya gizli listesiyle iletilir; “Kararları dışa aktar” derleme dosyası biçiminde JSON verir",
+   "ok": true,
+   "a": "{\"l2\":[\"MK-005 5. Sınıf İnanç Beklemede (gösterilmez) Bir şeyi bilmek, onu yapabilmek anlamına gelir mi? Bir şeyi bilmek onu yap\",\"MK-069 10. Sınıf Din ve Toplum Beklemede (gösterilmez) Doğaya yalnızca kendi çıkarı için bakan bir insan nelere yol açab\",\"MK-112 12. Sınıf İslam Düşüncesi Beklemede (gösterilmez) Tasavvufi düşünce hangi değişimler karşısında ortaya çıktı? Hz.\"],\"r\":{\"yay\":false,\"g\":[\"MK-091\"],\"ed\":\"{\\\"v\\\":1,\\\"k\\\":{\\\"MK-091\\\":{\\\"d\\\":\\\"red\\\",\\\"t\\\":\\\"2026-12-13T14:00:33.885Z\\\"}},\\\"yalnizOnayli\\\":false}\"},\"dosya\":\"{\\n \\\"v\\\": 1,\\n \\\"yalnizOnayli\\\": false,\\n \\\"k\\\": {\\n  \\\"MK-091\\\": {\\n   \\\"d\\\": \\\"red\\\",\\n   \\\"t\\\": \\\"2026-12-13T14:00:33.885Z\\\"\\n  }\\n }\\n}\"}"
+  },
+  {
+   "ad": "Z sayfa hatası yok",
+   "ok": true,
+   "a": "[]"
+  }
+ ]
+}

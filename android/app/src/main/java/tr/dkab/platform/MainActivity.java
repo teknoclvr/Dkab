@@ -80,7 +80,10 @@ public class MainActivity extends Activity {
 
     /** V62.4: bildirime dokunularak açıldıysa sayfaya iletilecek hedef ('yolculuk'); sayfa 'bildirim-durum' ile alır. */
     private String bekleyenHedef;
+    /** V62.7: Merak Köşesi bildirimine dokunularak açıldıysa sorunun kimliği; sayfa 'merak-durum' ile alır. */
+    private String bekleyenMerak;
     private JavaScriptReplyProxy izinYanit;
+    private boolean izinMerak;
 
     /** Sayfadaki "JSON olarak yedekle" gibi blob indirmelerini Android'e iletir. */
     private static final String DOWNLOAD_HOOK =
@@ -124,7 +127,9 @@ public class MainActivity extends Activity {
         applySystemBarInsets();
         geriKaydet();
         bekleyenHedef = hedefOku(getIntent());
+        bekleyenMerak = merakOku(getIntent());
         Hatirlatici.kanal(this);
+        MerakBildirim.kanal(this);
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -251,6 +256,7 @@ public class MainActivity extends Activity {
             if ("yedek-oku".equals(tur)) { yedekOku(yanit); return; }
             if ("zaman".equals(tur)) { zaman(yanit); return; }
             if (tur.startsWith("bildirim-")) { bildirimKopru(tur, o, yanit); return; }
+            if (tur.startsWith("merak-")) { merakKopru(tur, o, yanit); return; }
             if (!"kaydet".equals(tur)) return;
             String ad = o.optString("ad", "dosya");
             String veri = o.optString("veri", "");
@@ -518,6 +524,7 @@ public class MainActivity extends Activity {
             case "bildirim-sil":
                 Hatirlatici.iptal(this);
                 s.edit().clear().apply();
+                MerakBildirim.sil(this); // V62.7: “Bütün verilerimi sil” Merak Köşesi kaydını da siler
                 break;
             default:
                 return;
@@ -544,6 +551,79 @@ public class MainActivity extends Activity {
         } catch (Exception ignored) { }
     }
 
+    /* ---------- V62.7: DKAB Merak Köşesi köprüsü ---------- */
+    private void merakKopru(String tur, JSONObject o, JavaScriptReplyProxy yanit) {
+        SharedPreferences s = MerakBildirim.p(this);
+        switch (tur) {
+            case "merak-durum":
+                break;
+            case "merak-ayar": {
+                SharedPreferences.Editor e = s.edit();
+                if (o.has("acik")) e.putBoolean("acik", o.optBoolean("acik", true));
+                if (o.has("saat")) e.putInt("saat", Math.max(0, Math.min(23, o.optInt("saat", MerakBildirim.VARSAYILAN_SAAT))));
+                if (o.has("gizli")) e.putString("gizli", o.optString("gizli", "").replaceAll("[^A-Z0-9,-]", ""));
+                if (o.has("dakika")) e.putInt("dakika", Math.max(0, Math.min(59, o.optInt("dakika", MerakBildirim.VARSAYILAN_DAKIKA))));
+                // kullanıcı yeniden açtıysa bugün kaldırdığı bildirim de geri gelsin
+                if (o.optBoolean("acik", false) && !MerakBildirim.acik(this)) e.remove("kaldirilan").remove("kaldirilanGun");
+                e.commit();
+                break;
+            }
+            case "merak-izin":
+                if (Build.VERSION.SDK_INT >= 33
+                        && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                    izinYanit = yanit;
+                    izinMerak = true;
+                    Hatirlatici.p(this).edit().putBoolean("izinSoruldu", true).apply();
+                    requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_BILDIRIM);
+                    return; // yanıt onRequestPermissionsResult'ta
+                }
+                break;
+            case "merak-kanal":
+                merakKanalAyari();
+                return;
+            default:
+                return;
+        }
+        try { MerakBildirim.yenile(this); } catch (Exception ignored) { }
+        merakDurum(yanit);
+    }
+
+    private void merakDurum(JavaScriptReplyProxy yanit) {
+        if (yanit == null) return;
+        SharedPreferences s = MerakBildirim.p(this);
+        boolean izin = Hatirlatici.izinVar(this);
+        try {
+            JSONObject o = new JSONObject();
+            o.put("tur", "merak-durum");
+            o.put("acik", MerakBildirim.acik(this));
+            o.put("saat", s.getInt("saat", MerakBildirim.VARSAYILAN_SAAT));
+            o.put("dakika", s.getInt("dakika", MerakBildirim.VARSAYILAN_DAKIKA));
+            o.put("id", s.getString("id", ""));
+            o.put("gun", s.getString("gun", ""));
+            o.put("izin", izin);
+            o.put("sorulamaz", Build.VERSION.SDK_INT >= 33 && !izin && Hatirlatici.p(this).getBoolean("izinSoruldu", false)
+                    && !shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS));
+            o.put("kanalKapali", MerakBildirim.kanalKapali(this));
+            o.put("kaldirildi", s.getString("id", "").equals(s.getString("kaldirilan", null))
+                    && s.getString("gun", "").equals(s.getString("kaldirilanGun", null)));
+            o.put("sdk", Build.VERSION.SDK_INT);
+            if (bekleyenMerak != null) { o.put("hedef", bekleyenMerak); bekleyenMerak = null; }
+            yanit.postMessage(o.toString());
+        } catch (Exception ignored) { }
+    }
+
+    /** Merak Köşesi kanalının sistem ayarı (Android 8+); eski sürümlerde uygulamanın bildirim ayarları. */
+    private void merakKanalAyari() {
+        if (Build.VERSION.SDK_INT >= 26) {
+            MerakBildirim.kanal(this);
+            Intent i = new Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName())
+                    .putExtra(Settings.EXTRA_CHANNEL_ID, MerakBildirim.KANAL);
+            try { startActivity(i); return; } catch (ActivityNotFoundException ignored) { }
+        }
+        bildirimAyarlariniAc();
+    }
+
     private void bildirimAyarlariniAc() {
         Intent i;
         if (Build.VERSION.SDK_INT >= 26) {
@@ -559,9 +639,12 @@ public class MainActivity extends Activity {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode != REQ_BILDIRIM) return;
         JavaScriptReplyProxy y = izinYanit;
+        boolean merak = izinMerak;
         izinYanit = null;
+        izinMerak = false;
         Hatirlatici.planla(this);
-        bildirimDurum(y);
+        try { MerakBildirim.yenile(this); } catch (Exception ignored) { }
+        if (merak) merakDurum(y); else bildirimDurum(y);
     }
 
     /** Bildirimden gelindiyse hedef; son uygulamalar listesinden yeniden açılışta eski ek yok sayılır. */
@@ -571,9 +654,25 @@ public class MainActivity extends Activity {
         return "yolculuk".equals(h) ? h : null;
     }
 
+    /** V62.7: Merak Köşesi bildiriminden gelindiyse sorunun kimliği (yalnız MK-… biçimi; JavaScript'e güvenle verilir). */
+    private static String merakOku(Intent i) {
+        if (i == null || (i.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return null;
+        String m = i.getStringExtra(MerakBildirim.EK);
+        return m != null && MerakBildirim.KIMLIK.matcher(m).matches() ? m : null;
+    }
+
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
+        String m = merakOku(intent);
+        if (m != null) {
+            intent.removeExtra(MerakBildirim.EK);
+            setIntent(intent);
+            bekleyenMerak = m;
+            if (web != null) web.evaluateJavascript("(function(){if(window.V62&&V62.Merak&&V62.Merak.ac){V62.Merak.ac('" + m + "','bildirim');return true}return false})()",
+                    (sonuc) -> { if ("true".equals(sonuc)) bekleyenMerak = null; });
+            return;
+        }
         String h = hedefOku(intent);
         if (h == null) return;
         if (intent != null) intent.removeExtra(Hatirlatici.HEDEF);
@@ -679,6 +778,8 @@ public class MainActivity extends Activity {
         web.onResume();
         // V62.4: uygulama bugün açıldı → bugünün hatırlatması gönderilmez, gösterilmiş olan kalkar, yarın planlanır
         try { Hatirlatici.girisYapildi(this); } catch (Exception ignored) { }
+        // V62.7: Merak Köşesi — aynı gün aynı soru; yeni gün ve saat geldiyse yenisi (bildirim kimliği sabit, çoğalmaz)
+        try { MerakBildirim.yenile(this); } catch (Exception ignored) { }
     }
 
     @Override

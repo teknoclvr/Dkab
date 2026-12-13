@@ -1,0 +1,58 @@
+{
+ "tarih": "2026-12-13T13:58:10.353Z",
+ "not": "Masaüstü Java (JVM) + Node — Android cihaz/emülatör değil",
+ "sonuc": [
+  {
+   "ad": "T1 ilk kurulum: kayıt yokken bugünün sorusu hemen seçilir (saat beklenmez)",
+   "ok": true
+  },
+  {
+   "ad": "T2 aynı gün 07:10–23:59 arasında 153 kez yeniden hesaplandı: soru hep aynı",
+   "ok": true
+  },
+  {
+   "ad": "T3 yeniden başlatma (kayıt kalıcı): aynı günün sorusu korunur",
+   "ok": true
+  },
+  {
+   "ad": "T4 yeni gün: 08:00'dan önce önceki soru, 08:00'da yeni soru, akşam yine aynı",
+   "ok": true
+  },
+  {
+   "ad": "T5 saat bir gün geri alındı: soru değişmez (MK-002)",
+   "ok": true
+  },
+  {
+   "ad": "T6 üç gün sonra: sıradaki soru (MK-003), atlanmaz",
+   "ok": true
+  },
+  {
+   "ad": "T7 alarm: bugünün sorusu seçildiyse yarın 08:00; seçilmediyse bugün 08:00; saat geri alınmışsa ertesi gün",
+   "ok": true
+  },
+  {
+   "ad": "T8 130 gün benzetimi: gün içinde değişmez, 124 gün tekrar yok, 125. gün başa döner",
+   "ok": true
+  },
+  {
+   "ad": "T9 güncellemede sıra değişse de kayıtlı soru kimliğiyle bulunur; silinen soruda eski konumdan devam",
+   "ok": true
+  },
+  {
+   "ad": "T10 saat 23:30 ayarlıyken: 23:29'da dünkü, 23:30'da yeni soru",
+   "ok": true
+  },
+  {
+   "ad": "T11 yayında soru yoksa karar null (bildirim yok)",
+   "ok": true
+  },
+  {
+   "ad": "T12 bildirim etiketi ve genişletilmiş metin (124 yayındaki soru): “N. Sınıf · Alan”, müfredat dışında “Genel Bilgi · Alan”; soru ≤ 140 karakter",
+   "ok": true
+  },
+  {
+   "ad": "T13 JS–Java eşliği (400 girdi)",
+   "ok": true
+  }
+ ]
+}

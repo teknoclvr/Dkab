@@ -28,7 +28,13 @@ abstract class WebVarliklariniKopyala : DefaultTask() {
     @TaskAction fun calistir() {
         val d = hedef.get().asFile
         d.deleteRecursively(); d.mkdirs()
+        val html = kaynak.get().asFile.readText(Charsets.UTF_8)
         kaynak.get().asFile.copyTo(d.resolve("index.html"))
+        // V62.7: DKAB Merak Köşesi soru havuzu — sayfa ile bildirim aynı kaynaktan okusun diye index.html'deki
+        // seed-merak627 bloğu olduğu gibi ayrı bir varlığa çıkarılır (yerel bildirim WebView açılmadan da çalışır).
+        val m = Regex("""<script[^>]*\bid="seed-merak627"[^>]*>(.*?)</script>""", RegexOption.DOT_MATCHES_ALL).find(html)
+            ?: error("index.html içinde seed-merak627 bulunamadı")
+        d.resolve("merak627.json").writeText(m.groupValues[1], Charsets.UTF_8)
     }
 }
 val webKopyala = tasks.register<WebVarliklariniKopyala>("webVarliklariniKopyala") {

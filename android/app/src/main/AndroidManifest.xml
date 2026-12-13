@@ -35,6 +35,11 @@
             android:name=".HatirlaticiAlici"
             android:exported="false" />
 
+        <!-- V62.7: Merak Köşesi alarmı ve bildirimin kullanıcı tarafından kaldırılması (dışa kapalı) -->
+        <receiver
+            android:name=".MerakAlici"
+            android:exported="false" />
+
         <!-- V62.4: açılış, güncelleme ve saat değişiminde yeniden planlama -->
         <receiver
             android:name=".AcilisAlici"
