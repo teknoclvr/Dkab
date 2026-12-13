@@ -114,11 +114,17 @@ def kopya(src, dst, eski, ver, ekran, rehber=True, gecis=True, giris=True):
         x = "    for (const k of ['ogren', 'pek', 'dene']) {\n"
         assert x in s
         s = s.replace(x, x + "      if (k === 'ogren' && !(await p.$('.ops623-k[data-k=\"ogren\"]'))) { yol.push({k, view: 'yok (V62.4: Öğren kartı kaldırıldı)'}); continue; }\n")
+    # V62.8: giriş ekranındaki küçük editör bağlantısı (.g626-ed) üç eşit seçenekten biri olan tam boy düğmeye (.g628-e) dönüştü
+    s = s.replace("#gir523 .g626-ed", "#gir523 .g628-e")
+    # V62.8: seed-yayin626 artık sürüm bilgisi taşıyor ({"v":1,"surum":1,...}); test bloğu birebir arıyordu
+    s = s.replace("const govde = p6.replace(blok, ", "const govde = p6.replace(/<script type=\"application\\/json\" id=\"seed-yayin626\">[^<]*<\\/script>/, ")
+    # V62.8: editör girişi alt satırının başına "Giriş yapamıyor musun?" (.g628-tb) eklendi; ilk .pin37-x artık o
+    s = s.replace(".e626 .pin37-ft .pin37-x'", ".e626 .pin37-ft .pin37-x:not(.g628-tb)'")
     open(os.path.join(D, dst), 'w', encoding='utf-8').write(s)
 kopya('tests/v62_7/test_v627.js', 't627.js', 'v62.7', 'V62.7', 'ekran627', rehber=False, gecis=False, giris=False)
 kopya('tests/v62_6/test_v626.js', 't626.js', 'v62.6', 'V62.6', 'ekran626', rehber=False, gecis=False, giris=False)
 kopya('tests/v62_5/test_v625.js', 't625.js', 'v62.5', 'V62.5', 'ekran625', rehber=False, gecis=False, giris=False)
 for t in (sys.argv[1:] or ['t627.js', 't626.js', 't625.js']):
     r = subprocess.run(['node', os.path.join(D, t)], cwd=R, capture_output=True, text=True)
-    print(t); print('\n'.join(l[:260] for l in r.stdout.splitlines() if l.startswith(('✘', 'KALDI', 'Toplam')) or 'kontrol geçti' in l))
+    print(t); print('\n'.join(l[:260] for l in r.stdout.splitlines() if l.startswith(('✘', 'KALDI', 'Toplam')) or 'kontrol geçti' in l or ' geçti, ' in l))
     if r.returncode and not any('kontrol geçti' in l for l in r.stdout.splitlines()): print('  (çıkış kodu %d) %s' % (r.returncode, r.stderr.strip().splitlines()[-1:] if r.stderr.strip() else ''))
