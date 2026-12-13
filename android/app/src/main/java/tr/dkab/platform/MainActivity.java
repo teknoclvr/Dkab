@@ -2,7 +2,6 @@ package tr.dkab.platform;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
-import android.app.backup.BackupManager;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
@@ -27,39 +26,19 @@ import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.Toast;
 
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
 
-import androidx.credentials.ClearCredentialStateRequest;
-import androidx.credentials.Credential;
-import androidx.credentials.CredentialManager;
-import androidx.credentials.CredentialManagerCallback;
-import androidx.credentials.CustomCredential;
-import androidx.credentials.GetCredentialRequest;
-import androidx.credentials.GetCredentialResponse;
-import androidx.credentials.exceptions.ClearCredentialException;
-import androidx.credentials.exceptions.GetCredentialCancellationException;
-import androidx.credentials.exceptions.GetCredentialException;
-import androidx.credentials.exceptions.NoCredentialException;
 import androidx.webkit.JavaScriptReplyProxy;
 import androidx.webkit.WebMessageCompat;
 import androidx.webkit.WebViewAssetLoader;
 
-import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
-import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
 
 import org.json.JSONObject;
 
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.OutputStream;
-import java.nio.charset.StandardCharsets;
 import java.util.Collections;
-import java.util.concurrent.Executor;
 
 /**
  * Din Kültürü platformunu (assets/index.html) tam ekran bir WebView içinde açar.
@@ -104,10 +83,6 @@ public class MainActivity extends Activity {
 
     private ValueCallback<Uri[]> fileCallback;
     private byte[] pendingSaveBytes;
-
-    /** V51.6: Google ile giriş köprüsü (sayfa → {tur:'google', istemci} ; yanıt → {tur:'google', ok, idToken | hata}). */
-    private CredentialManager credentialManager;
-    private final Executor anaIs = new Handler(Looper.getMainLooper())::post;
 
     private View customView;
     private WebChromeClient.CustomViewCallback customViewCallback;
@@ -248,12 +223,8 @@ public class MainActivity extends Activity {
         try {
             JSONObject o = new JSONObject(data);
             String tur = o.optString("tur");
-            if ("google".equals(tur)) { googleGiris(o.optString("istemci", ""), o.optString("nonce", ""), o.optBoolean("dogrula", false), yanit); return; }
-            if ("google-cikis".equals(tur)) { googleCikis(); return; }
-            if ("hesap-sec".equals(tur)) { hesapSecKaldirildi(yanit); return; }
+            // V62.9: Google girişi (google, google-cikis, hesap-sec) ve Android bulut yedeği (yedek-yaz, yedek-oku) kaldırıldı.
             if ("yedek-sil".equals(tur)) { yedekSil(); return; }
-            if ("yedek-yaz".equals(tur)) { yedekYaz(o.optString("veri", "")); return; }
-            if ("yedek-oku".equals(tur)) { yedekOku(yanit); return; }
             if ("zaman".equals(tur)) { zaman(yanit); return; }
             if (tur.startsWith("bildirim-")) { bildirimKopru(tur, o, yanit); return; }
             if (tur.startsWith("merak-")) { merakKopru(tur, o, yanit); return; }
@@ -281,188 +252,12 @@ public class MainActivity extends Activity {
         }
     }
 
-    /**
-     * Google ile giriş: Android Credential Manager ("Google ile oturum aç" penceresi).
-     * istemci = Google Web istemci kimliği (gizli bilgi değildir; client secret kullanılmaz).
-     * dogrula = true (V62.5, sunucusuz yol): belge GoogleKimlik ile BU UYGULAMADA doğrulanır (imza, iss, aud, exp, nonce,
-     *   email_verified); sayfaya belge değil, yalnız doğrulanmış hesap bilgisi verilir.
-     * dogrula = false (V51.6 sunuculu yol, şu an kapalı): belge sayfaya verilir, sayfa sunucuya gönderir.
-     * Google Cloud'da bu paket adı (tr.dkab.platform) ve imza sertifikasının SHA-1'i ile bir "Android" OAuth istemcisi
-     * tanımlı olmalıdır (Play'den kurulanlar için Play uygulama imzalama anahtarı, elle kurulan APK için yükleme anahtarı).
-     */
-    private void googleGiris(String istemci, String nonce, boolean dogrula, JavaScriptReplyProxy yanit) {
-        if (istemci == null || !istemci.matches("[0-9]{6,}-[a-z0-9]+\\.apps\\.googleusercontent\\.com")) {
-            googleYanit(yanit, false, null, dogrula ? "Google ile giriş bu sürümde yapılandırılmamış." : "Sunucudan geçerli bir Google istemci kimliği gelmedi.");
-            return;
-        }
-        if (dogrula && (nonce == null || nonce.length() < 16)) {
-            googleYanit(yanit, false, null, "Giriş isteği geçersiz (nonce).");
-            return;
-        }
-        if (credentialManager == null) credentialManager = CredentialManager.create(this);
-        GetSignInWithGoogleOption.Builder b = new GetSignInWithGoogleOption.Builder(istemci);
-        if (nonce != null && !nonce.isEmpty()) b.setNonce(nonce);
-        GetCredentialRequest istek = new GetCredentialRequest.Builder().addCredentialOption(b.build()).build();
-        credentialManager.getCredentialAsync(this, istek, new CancellationSignal(), anaIs,
-                new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
-                    @Override
-                    public void onResult(GetCredentialResponse sonuc) {
-                        Credential c = sonuc.getCredential();
-                        if (c instanceof CustomCredential
-                                && GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL.equals(c.getType())) {
-                            try {
-                                GoogleIdTokenCredential g = GoogleIdTokenCredential.createFrom(c.getData());
-                                if (dogrula) googleDogrula(g.getIdToken(), istemci, nonce, yanit);
-                                else googleYanit(yanit, true, g.getIdToken(), null);
-                            } catch (Exception e) {
-                                googleYanit(yanit, false, null, "Google kimlik belgesi okunamadı.");
-                            }
-                        } else {
-                            googleYanit(yanit, false, null, "Beklenmeyen kimlik türü.");
-                        }
-                    }
-
-                    @Override
-                    public void onError(GetCredentialException e) {
-                        String m;
-                        if (e instanceof GetCredentialCancellationException) m = "iptal";
-                        else if (e instanceof NoCredentialException) m = "Bu telefonda kullanılabilir Google hesabı bulunamadı ya da bu uygulama sürümü Google Cloud'da (paket adı + imza sertifikası) tanımlı değil.";
-                        else m = "Google girişi başarısız: " + e.getClass().getSimpleName() + (e.getMessage() != null ? " — " + e.getMessage() : "");
-                        googleYanit(yanit, false, null, m);
-                    }
-                });
-    }
-
-    private void googleYanit(JavaScriptReplyProxy yanit, boolean ok, String idToken, String hata) {
-        try {
-            JSONObject o = new JSONObject();
-            o.put("tur", "google");
-            o.put("ok", ok);
-            if (idToken != null) o.put("idToken", idToken);
-            if (hata != null) o.put("hata", hata);
-            yanit.postMessage(o.toString());
-        } catch (Exception ignored) { }
-    }
-
-    /**
-     * V62.5: V52.1'in “telefondaki Google hesabını seç” yolu (AccountManager) KALDIRILDI: yalnız hesap adını veriyordu,
-     * kişinin o hesabın sahibi olduğunu doğrulamıyordu. Eski bir sayfa bu mesajı gönderirse açık hata döner.
-     */
-    private void hesapSecKaldirildi(JavaScriptReplyProxy yanit) {
-        try {
-            JSONObject o = new JSONObject();
-            o.put("tur", "hesap-sec");
-            o.put("ok", false);
-            o.put("hata", "Bu giriş yöntemi kaldırıldı. Google ile giriş artık Google tarafından doğrulanıyor.");
-            yanit.postMessage(o.toString());
-        } catch (Exception ignored) { }
-    }
-
-    /* ---------- V62.5: Google kimlik belgesini uygulamada doğrulama ---------- */
-    private static final String GOOGLE_PREF = "dk_google625";
-
-    /** Google'ın açık anahtarları: SharedPreferences önbelleği (Cache-Control max-age), kid bulunamazsa yeniden indirilir. */
-    private GoogleKimlik.Anahtarlar googleAnahtarlar() {
-        return (kid, yenile) -> {
-            SharedPreferences sp = getSharedPreferences(GOOGLE_PREF, MODE_PRIVATE);
-            String jwks = sp.getString("jwks", "");
-            long t = sp.getLong("t", 0), yas = sp.getLong("yas", 0);
-            boolean taze = !jwks.isEmpty() && System.currentTimeMillis() - t < yas && System.currentTimeMillis() >= t;
-            if (!yenile && taze) {
-                java.security.PublicKey k = GoogleKimlik.jwksAnahtar(jwks, kid);
-                if (k != null) return k;
-            }
-            if (yenile || !taze || GoogleKimlik.jwksAnahtar(jwks, kid) == null) {
-                java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(GoogleKimlik.JWKS_ADRESI).openConnection();
-                try {
-                    c.setConnectTimeout(10000); c.setReadTimeout(10000); c.setUseCaches(false);
-                    if (c.getResponseCode() != 200) throw new java.io.IOException("HTTP " + c.getResponseCode());
-                    java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream();
-                    try (java.io.InputStream is = c.getInputStream()) { byte[] buf = new byte[8192]; int r; while ((r = is.read(buf)) > 0 && b.size() < 200_000) b.write(buf, 0, r); }
-                    jwks = b.toString("UTF-8");
-                    sp.edit().putString("jwks", jwks).putLong("t", System.currentTimeMillis())
-                            .putLong("yas", GoogleKimlik.azamiYas(c.getHeaderField("Cache-Control"))).apply();
-                } finally { c.disconnect(); }
-            }
-            return GoogleKimlik.jwksAnahtar(jwks, kid);
-        };
-    }
-
-    /** Doğrulama ağ gerektirebilir: arka planda yapılır, yanıt ana iş parçacığında. Belgenin kendisi sayfaya verilmez. */
-    private void googleDogrula(String idToken, String istemci, String nonce, JavaScriptReplyProxy yanit) {
-        new Thread(() -> {
-            long simdi = System.currentTimeMillis();
-            if (Build.VERSION.SDK_INT >= 33) {
-                try { simdi = android.os.SystemClock.currentNetworkTimeClock().millis(); } catch (Exception ignored) { }
-            }
-            JSONObject o = new JSONObject();
-            try {
-                o.put("tur", "google");
-                try {
-                    GoogleKimlik.Sonuc r = GoogleKimlik.dogrula(idToken, istemci, nonce, googleAnahtarlar(), simdi / 1000L);
-                    o.put("ok", true);
-                    o.put("dogrulandi", true);
-                    o.put("sub", r.sub);
-                    o.put("eposta", r.eposta);
-                    o.put("ad", r.ad);
-                    o.put("aud", r.aud);
-                    o.put("nonce", r.nonce);
-                    o.put("exp", r.exp);
-                } catch (GoogleKimlik.Hata h) {
-                    o.put("ok", false);
-                    o.put("kod", h.kod);
-                    o.put("hata", h.getMessage());
-                }
-            } catch (Exception ignored) { }
-            runOnUiThread(() -> { try { yanit.postMessage(o.toString()); } catch (Exception ignored) { } });
-        }).start();
-    }
-
-    /**
-     * V52.2: uygulama verisinin yedeği. Sayfa verilerini tek bir dosyaya yazar (files/dkab-yedek.json); Android otomatik
-     * yedeği (res/xml/yedek_kurallari*.xml) yalnız bu dosyayı kişinin kendi Google hesabına yedekler. Yeniden kurulumda
-     * dosya geri gelir ve sayfa ilk açılışta onu okuyup verileri geri koyar.
-     */
-    private static final String YEDEK = "dkab-yedek.json";
-
-    private void yedekYaz(String veri) {
-        if (veri == null || veri.isEmpty() || veri.length() > 20_000_000) return;
-        File hedef = new File(getFilesDir(), YEDEK), gecici = new File(getFilesDir(), YEDEK + ".yeni");
-        try (FileOutputStream os = new FileOutputStream(gecici)) {
-            os.write(veri.getBytes(StandardCharsets.UTF_8));
-            os.getFD().sync();
-        } catch (Exception e) { return; }
-        if (!gecici.renameTo(hedef)) { hedef.delete(); if (!gecici.renameTo(hedef)) return; }
-        try { new BackupManager(this).dataChanged(); } catch (Exception ignored) { }
-    }
-
-    private void yedekOku(JavaScriptReplyProxy yanit) {
-        String veri = null;
-        File f = new File(getFilesDir(), YEDEK);
-        if (f.isFile() && f.length() > 0 && f.length() < 20_000_000) {
-            try (FileInputStream is = new FileInputStream(f)) {
-                byte[] b = new byte[(int) f.length()];
-                int n = 0, r;
-                while (n < b.length && (r = is.read(b, n, b.length - n)) > 0) n += r;
-                veri = new String(b, 0, n, StandardCharsets.UTF_8);
-            } catch (Exception ignored) { veri = null; }
-        }
-        try {
-            JSONObject o = new JSONObject();
-            o.put("tur", "yedek-oku");
-            o.put("ok", veri != null);
-            if (veri != null) o.put("veri", veri);
-            yanit.postMessage(o.toString());
-        } catch (Exception ignored) { }
-    }
-
-    /** V62.5: “Bütün verilerimi sil” — cihazdaki yedek dosyası da silinir ve Android yedeğine değişiklik bildirilir
-     *  (Google hesabındaki bulut yedeği Android'in bir sonraki yedeklemesinde güncellenir). */
+    /** “Bütün verilerimi sil”: önceki sürümlerden kalmış olabilecek yedek dosyası ve Google anahtar önbelleği de silinir.
+     *  V62.9'da Android bulut yedeği kapalıdır (allowBackup=false); uygulama bu dosyayı artık yazmaz. */
     private void yedekSil() {
-        new File(getFilesDir(), YEDEK).delete();
-        new File(getFilesDir(), YEDEK + ".yeni").delete();
-        getSharedPreferences(GOOGLE_PREF, MODE_PRIVATE).edit().clear().apply();
-        try { new BackupManager(this).dataChanged(); } catch (Exception ignored) { }
+        new File(getFilesDir(), "dkab-yedek.json").delete();
+        new File(getFilesDir(), "dkab-yedek.json.yeni").delete();
+        getSharedPreferences("dk_google625", MODE_PRIVATE).edit().clear().apply();
     }
 
     /* V62: güvenilir zaman. Önce cihazın ağ saati (Android 13+, NITZ/NTP; kullanıcı değiştiremez), yoksa
@@ -681,15 +476,6 @@ public class MainActivity extends Activity {
         if (web == null) return;
         web.evaluateJavascript("(function(){if(window.V62&&V62.Bildirim&&V62.Bildirim.ac){V62.Bildirim.ac('yolculuk');return true}return false})()",
                 (sonuc) -> { if ("true".equals(sonuc)) bekleyenHedef = null; });
-    }
-
-    private void googleCikis() {
-        if (credentialManager == null) credentialManager = CredentialManager.create(this);
-        credentialManager.clearCredentialStateAsync(new ClearCredentialStateRequest(), new CancellationSignal(), anaIs,
-                new CredentialManagerCallback<Void, ClearCredentialException>() {
-                    @Override public void onResult(Void r) { }
-                    @Override public void onError(ClearCredentialException e) { }
-                });
     }
 
     @Override

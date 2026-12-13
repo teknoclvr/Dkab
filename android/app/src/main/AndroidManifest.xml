@@ -12,9 +12,7 @@
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:theme="@style/Tema"
-        android:allowBackup="true"
-        android:fullBackupContent="@xml/yedek_kurallari_eski"
-        android:dataExtractionRules="@xml/yedek_kurallari"
+        android:allowBackup="false"
         android:supportsRtl="true"
         android:enableOnBackInvokedCallback="true">
 

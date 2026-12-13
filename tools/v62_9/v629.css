@@ -1,0 +1,53 @@
+/* ===================== V62.9 ===================== */
+/* ---------- tanışma ekranı #tn629 (takma ad + sınıf; sınıf kartları kendi renkleriyle) ---------- */
+html.tn629-acik{overflow:hidden}
+html.tn629-acik body>*:not(#tn629):not(script):not(style){visibility:hidden!important}
+html.tn629-acik body>#tn629:not(#tn629-a):not(#tn629-b):not(#tn629-c){visibility:visible!important}
+html.tn629-acik body>#uye39:not(#tn629-a):not(#tn629-b):not(#tn629-c){visibility:hidden!important}
+#tn629{position:fixed;inset:0;z-index:9750;display:flex;align-items:flex-start;justify-content:center;overflow:auto;outline:none;
+  padding:max(22px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom));
+  background:radial-gradient(120% 70% at 50% -12%,#1f3f86 0%,#0d1a3a 46%,#060c1d 100%);color:#eef4ff;font-family:var(--sans,system-ui,sans-serif)}
+#tn629 .tn629-k{width:100%;max-width:480px;margin:auto 0;text-align:center}
+#tn629 .tn629-ey{display:inline-flex;align-items:center;margin:0 0 10px;padding:5px 12px;border-radius:999px;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#a9c4f5;border:1px solid rgba(147,197,253,.3);background:rgba(147,197,253,.08)}
+#tn629 h1{margin:0 0 6px;font-size:1.65rem;letter-spacing:-.01em;color:#fff}
+#tn629 .tn629-a{margin:0 0 18px;color:#b8c8ea;font-size:.95rem;line-height:1.45}
+#tn629 .tn629-l{display:block;text-align:left;margin:0 0 6px;font-weight:700;font-size:.95rem;color:#dbe6fb}
+#tn629 .tn629-h2{margin-top:16px}
+#tn629 .tn629-i{width:100%;box-sizing:border-box;min-height:52px;padding:0 14px;border-radius:14px;border:1px solid rgba(147,197,253,.35);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:1.08rem}
+#tn629 .tn629-i::placeholder{color:#8ea6d4}
+#tn629 .tn629-i:focus{outline:3px solid #9ccaff;outline-offset:2px;border-color:#9ccaff}
+#tn629 .tn629-ip{margin:6px 0 0;text-align:left;font-size:.8rem;color:#a9bde6}
+#tn629 .tn629-d{min-height:1.2em;margin:4px 0 0;text-align:left;font-size:.86rem;font-weight:700;color:#fca5a5}
+#tn629 .tn629-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#tn629 .tn629-s{position:relative;min-height:86px;padding:10px 6px 8px;border-radius:18px;overflow:hidden;cursor:pointer;font:inherit;color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  border:1px solid color-mix(in srgb,var(--ca) 55%,rgba(255,255,255,.25));
+  background:linear-gradient(155deg,color-mix(in srgb,var(--ca) 92%,#000) 0%,color-mix(in srgb,var(--cb) 88%,#000) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 22px -14px rgba(0,0,0,.75);transition:transform .16s ease,box-shadow .2s ease}
+#tn629 .tn629-s::after{content:"";position:absolute;right:-18px;top:-18px;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.14);pointer-events:none}
+#tn629 .tn629-s b{font-size:1.9rem;font-weight:800;line-height:1;letter-spacing:-.03em;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+#tn629 .tn629-s small{font-size:.76rem;font-weight:700;opacity:.92}
+#tn629 .tn629-s .tn629-kd{font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-top:2px}
+#tn629 .tn629-s:active{transform:scale(.97)}
+#tn629 .tn629-s.on{border:2px solid #fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--ca) 60%,transparent),0 0 26px -2px color-mix(in srgb,var(--ca) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.35)}
+#tn629 .tn629-s.on::before{content:"✓";position:absolute;left:8px;top:6px;width:20px;height:20px;border-radius:50%;background:#fff;color:#0f1f45;font-size:.78rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+#tn629 .tn629-s:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#tn629 .tn629-b{width:100%;min-height:54px;margin:18px 0 8px;border-radius:16px;border:0;font:inherit;font-size:1.08rem;font-weight:800;cursor:pointer;
+  background:rgba(255,255,255,.14);color:#c7d5f1}
+#tn629 .tn629-b.hazir{background:linear-gradient(155deg,#3b7cf0 0%,#1f4fb8 100%);color:#fff;box-shadow:0 14px 30px -12px rgba(59,124,240,.8)}
+#tn629 .tn629-b:focus-visible{outline:3px solid #9ccaff;outline-offset:3px}
+#tn629 .tn629-n{margin:0;font-size:.8rem;color:#a9bde6}
+@media (min-width:700px){#tn629 .tn629-k{max-width:560px}#tn629 .tn629-s{min-height:100px}#tn629 .tn629-s b{font-size:2.3rem}#tn629 h1{font-size:1.9rem}}
+@media (prefers-reduced-motion:reduce){#tn629 .tn629-s{transition:none}}
+html.nomotion #tn629 .tn629-s{transition:none}
+
+/* ---------- Elmas “Sınıflar” kartları: V62.7 renkleri (V62.8 lacivert kart kaldırıldı); “Sınıfım” kartı belirgin ---------- */
+html[data-alan49="elmas"] .g30-grid .gc3.sn54-ben{border:2px solid color-mix(in srgb,var(--ca) 45%,#fff);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--ca) 40%,transparent),0 0 30px -4px color-mix(in srgb,var(--ca) 75%,transparent),inset 0 1px 0 rgba(255,255,255,.25)}
+
+/* ---------- Profilim › Verilerim ---------- */
+.yd629 h2{display:flex;align-items:center;gap:8px}
+.yd629-bb{display:flex;flex-wrap:wrap;gap:8px}.yd629-bb button{min-height:44px}
+
+/* ---------- editör girişleri yok ---------- */
+button[onclick*="go('editor')"],button[onclick*="V51.editorGiris"],.ed51-giris,.o44-ed,.ap51{display:none!important}
