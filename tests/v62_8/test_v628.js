@@ -402,8 +402,8 @@ const bosIstek = (taban) => ({tur: 'dkab-icerik-istegi', v: 1, islem: 'yayin', t
     await p.waitForFunction(() => typeof V38 !== 'undefined' && V38.isReady, null, {timeout: 30000});
     const s2 = await p.evaluate(([q, f]) => ({u: V62.Icerik.uygulanan, txt: Store.get('questions', q).text, fc: Store.get('flashcards', f).answer, ls: {p: localStorage.getItem('dk-profil53'), i: localStorage.getItem('dk-ilerleme39'), o: localStorage.getItem('dk-odul61')}}), [QID, ED_SONUC.fc]);
     await kapat(p); await p.evaluate((q) => go('topic', {t: Store.get('questions', q).topicId, tab: 'anlat'}), QID); await bek(p, 600);
-    ok('P8 “Şimdi uygula” → yeniden açılış: sürüm 2 etkin, soru ve kart yeni metinde; öğrencinin profil/sınıf, favori/son konu ve ödül kayıtları aynen korunur',
-      s2.u.surum === 2 && s2.u.kaynak === 'indirilen' && s2.txt === ED_SONUC.yeni && s2.fc === ED_SONUC.fcYeni && s2.ls.p === L1.p && s2.ls.i === L1.i && s2.ls.o === L1.o && /Öğrenci-A/.test(s2.ls.p) && /TPC-5-1-01/.test(s2.ls.i), {u: s2.u, txt: s2.txt === ED_SONUC.yeni, fc: s2.fc === ED_SONUC.fcYeni, fark: ['p', 'i', 'o'].filter((k) => s2.ls[k] !== L1[k])});
+    ok('P8 “Şimdi uygula” → yeniden açılış: sürüm 2 etkin, soru ve kart yeni metinde; öğrencinin profil/sınıf ve favori/son konu kayıtları aynen, ödül günleri korunur (ödül kaydının ziyaret saati her açılışta güncellenir)',
+      s2.u.surum === 2 && s2.u.kaynak === 'indirilen' && s2.txt === ED_SONUC.yeni && s2.fc === ED_SONUC.fcYeni && s2.ls.p === L1.p && s2.ls.i === L1.i && ['2026-12-01', '2026-12-02'].every((g) => (((JSON.parse(s2.ls.o || '{}').h || {}).misafir || {}).gunler || []).includes(g)) && /Öğrenci-A/.test(s2.ls.p) && /TPC-5-1-01/.test(s2.ls.i), {u: s2.u, txt: s2.txt === ED_SONUC.yeni, fc: s2.fc === ED_SONUC.fcYeni, fark: ['p', 'i', 'o'].filter((k) => s2.ls[k] !== L1[k]), odul: [L1.o, s2.ls.o]});
     // çevrimdışı: içerik korunur
     AG = false;
     await p.reload(); await bek(p, 3000);

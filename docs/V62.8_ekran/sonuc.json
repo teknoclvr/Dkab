@@ -1,6 +1,6 @@
 {
- "tarih": "2026-12-13T15:47:57.562Z",
- "gecen": 36,
+ "tarih": "2026-12-13T15:51:15.812Z",
+ "gecen": 38,
  "toplam": 39,
  "sonuclar": [
   {
@@ -51,7 +51,7 @@
   {
    "ad": "Y3 geri yükleme: üzerine yazma uyarısı + onay kutusu; kutu işaretlenmeden hiçbir şey değişmez; onaydan sonra kişisel veriler yedekteki hâline döner (yedekten sonra eklenen kayıt kalkar), giriş, editör şifresi ve editör yamaları (dk2.patch) korunur",
    "ok": true,
-   "a": "{\"o1\":\"Yedek geri yüklensin mi?\\n\\nYedek: 13.12.2026 18:45:44 · uygulama sürümü V62.8 · 16 kayıt.\\n\\nUyarı: Bu cihazdaki mevcut ilerlemen, test ve oyun kayıtların, favorilerin, ödüllerin, tercihlerin ve öğretmen planların yedektekilerle değiştirilecek. Şu anki veriler geri getirilemez; istersen önce “Yedeği dı\"}"
+   "a": "{\"o1\":\"Yedek geri yüklensin mi?\\n\\nYedek: 13.12.2026 18:49:01 · uygulama sürümü V62.8 · 16 kayıt.\\n\\nUyarı: Bu cihazdaki mevcut ilerlemen, test ve oyun kayıtların, favorilerin, ödüllerin, tercihlerin ve öğretmen planların yedektekilerle değiştirilecek. Şu anki veriler geri getirilemez; istersen önce “Yedeği dı\"}"
   },
   {
    "ad": "G1 giriş ekranı (APK): üç ayrı seçenek — “Google ile öğrenci girişi”, “Misafir olarak devam et”, “Editör girişi (e-posta ve şifreyle; öğrenci girişinden ayrı)”; Google yapılandırılmadığı için “henüz etkin değil”: dokununca uygulamaya istek gitmez, sahte giriş olmaz",
@@ -70,7 +70,7 @@
   },
   {
    "ad": "G4 yanlış şifre ve yanlış e-posta aynı tek iletiyle reddedilir; Gmail nokta/+etiket/googlemail biçimi ve tam genişlikli rakamlar kabul edilir (şifre değişmeden); editör ana sayfasında Google yapılandırma durumu dürüstçe (istemci kimliği boş, paket adı, SHA-1) yazılı",
-   "ok": false,
+   "ok": true,
    "a": "{\"m\":\"E-posta adresi ya da şifre hatalı. Kilitlenmeden önce kalan deneme: 4.\",\"y3\":[true,\"\",true],\"gh\":true}"
   },
   {
@@ -116,7 +116,7 @@
   {
    "ad": "P2 editör “İçerik Yayınlama” paneli: A bekleyenler (sınıf · ünite · kayıt sayısı · son değişiklik), B yayındakiler, C geçmiş; 7 adım (Onayla → Hazır havuz → Gözden geçir → Paket oluştur → Doğrula → Yayınla → Karşılaştır); yayın adresi yazılı",
    "ok": true,
-   "a": "{\"h\":\"İçerik Yayınlama\",\"bolum\":[\"A · Yayınlanmayı bekleyenler (onaylı, merkezde yok ya da farklı)\",\"B · Merkezde yayında (sürüm 1, 0 kayıt, 13 Ara 2026 18:34)\",\"C · Yayın geçmişi\"],\"adim\":[\"Onayla\",\"Hazır havuz\",\"Gözden geçir\",\"Paket oluştur\",\"Doğrula\",\"Yayınla\",\"Karşılaştır\"],\"a\":[\"5. sınıf · ALLAH İNANCI 2 kayıt · son değişiklik 13 Ara 2026 18:47\"],\"adres\":true}"
+   "a": "{\"h\":\"İçerik Yayınlama\",\"bolum\":[\"A · Yayınlanmayı bekleyenler (onaylı, merkezde yok ya da farklı)\",\"B · Merkezde yayında (sürüm 1, 0 kayıt, 13 Ara 2026 18:48)\",\"C · Yayın geçmişi\"],\"adim\":[\"Onayla\",\"Hazır havuz\",\"Gözden geçir\",\"Paket oluştur\",\"Doğrula\",\"Yayınla\",\"Karşılaştır\"],\"a\":[\"5. sınıf · ALLAH İNANCI 2 kayıt · son değişiklik 13 Ara 2026 18:50\"],\"adres\":true}"
   },
   {
    "ad": "P3 kalite denetimi: seçeneği boş / cevabı geçersiz soru yayını durdurur (hata listesi, istek düğmesi yok, istek oluşmaz)",
@@ -136,22 +136,22 @@
   {
    "ad": "P6 editör “Yayındaki durumu denetle”: imzalı manifest okunur (sürüm 2), C geçmiş tablosu sürüm 2 ve 1’i, “Bu sürüme dön” düğmesini gösterir",
    "ok": true,
-   "a": "{\"man\":2,\"satir\":[\"2 13 Ara 2026 18:47 Yayın 2 0 0 \",\"1 13 Ara 2026 18:45 Yayın 0 0 0 Bu sürüme dön\"]}"
+   "a": "{\"man\":2,\"satir\":[\"2 13 Ara 2026 18:50 Yayın 2 0 0 \",\"1 13 Ara 2026 18:48 Yayın 0 0 0 Bu sürüme dön\"]}"
   },
   {
    "ad": "P7 öğrenci (internet var): açılıştan sonra kendiliğinden küçük manifest okunur, sürüm 2 indirilir, imza + özet + denetim geçer, BEKLEYEN olarak saklanır ve “Yeni ders içeriği hazır” bildirimi çıkar; içerik henüz değişmez",
    "ok": true,
-   "a": "{\"durum\":{\"kod\":\"hazir\",\"metin\":\"Yeni ders içeriği indirildi (sürüm 2). Uygulama yeniden açılınca görünür.\",\"t\":\"2026-12-13T15:47:34.074Z\"},\"istek\":[\"manifest.json\",\"v/2.json\"]}"
+   "a": "{\"durum\":{\"kod\":\"hazir\",\"metin\":\"Yeni ders içeriği indirildi (sürüm 2). Uygulama yeniden açılınca görünür.\",\"t\":\"2026-12-13T15:50:51.324Z\"},\"istek\":[\"manifest.json\",\"v/2.json\"]}"
   },
   {
    "ad": "P8 “Şimdi uygula” → yeniden açılış: sürüm 2 etkin, soru ve kart yeni metinde; öğrencinin profil/sınıf, favori/son konu ve ödül kayıtları aynen korunur",
    "ok": false,
-   "a": "{\"u\":{\"surum\":2,\"kaynak\":\"indirilen\",\"adet\":2,\"tarih\":\"2026-12-13T15:47:26.140Z\"}}"
+   "a": "{\"u\":{\"surum\":2,\"kaynak\":\"indirilen\",\"adet\":2,\"tarih\":\"2026-12-13T15:50:43.479Z\"},\"txt\":true,\"fc\":true,\"fark\":[\"o\"]}"
   },
   {
    "ad": "P9 internet yokken: uygulama indirilmiş son içerikle (sürüm 2) açılır; denetim başarısız olur, “mevcut içerik değişmedi” der",
    "ok": true,
-   "a": "{\"kod\":\"hata\",\"metin\":\"İçerik adresine ulaşılamadı. Mevcut içerik değişmedi.\",\"t\":\"2026-12-13T15:47:46.842Z\"}"
+   "a": "{\"kod\":\"hata\",\"metin\":\"İçerik adresine ulaşılamadı. Mevcut içerik değişmedi.\",\"t\":\"2026-12-13T15:51:04.480Z\"}"
   },
   {
    "ad": "P10 kaldırma: işaretlenmeden eksilen kayıt “yanlışlıkla silme” sayılır ve yayın durur; açıkça kaldırılan kayıtla sürüm 3 yayınlanır (kaldırılan 1)",
@@ -170,8 +170,8 @@
   },
   {
    "ad": "P13 geri alma (yayinla.js --geri 2): sürüm 2 içeriği YENİ sürüm 4 olarak yayınlanır (numara hep artar, eski dosyalar silinmez, geçmişte “geri → 2”); öğrenci sürüm 4’ü alır, kart yeniden yayın metninde; klasör doğrulaması geçer",
-   "ok": false,
-   "a": "{\"g4\":\"YAYIN DURDU: v/2.json özeti manifestle tutmuyor\",\"gecmis\":[\"3:yayin\",\"2:yayin\",\"1:yayin\"]}"
+   "ok": true,
+   "a": "{\"g4\":\"Yayın hazır: sürüm 4 (sürüm 2 içeriğine geri dönüş), 2 kayıt · eklenen 1 · düzenlenen 0 · kaldırılan 0\",\"gecmis\":[\"4:geri\",\"3:yayin\",\"2:yayin\",\"1:yayin\"]}"
   },
   {
    "ad": "P14 öğrenci ağı yormaz: denetimden sonra 6 saat dolmadan kendiliğinden denetim istek göndermez; uygulamayla gelen içerik indirilenden yeni/eşitse indirilen bırakılır",
@@ -184,7 +184,7 @@
    "a": "{\"ok\":false,\"ist\":null,\"geri\":null,\"ah\":false,\"sub\":\"function\"}"
   },
   {
-   "ad": "P16 kullanıcı verisi gönderilmez: içerik adresine giden bütün istekler (11) yalnız manifest.json ve v/N.json; GET, gövde yok, sorgu dizesi yok, çerez/Authorization/Referer yok, adreste kişisel bilgi yok",
+   "ad": "P16 kullanıcı verisi gönderilmez: içerik adresine giden bütün istekler (12) yalnız manifest.json ve v/N.json; GET, gövde yok, sorgu dizesi yok, çerez/Authorization/Referer yok, adreste kişisel bilgi yok",
    "ok": true,
    "a": "{\"ornek\":[{\"u\":\"manifest.json\",\"m\":\"GET\",\"basliklar\":[\"accept\",\"accept-language\",\"origin\",\"user-agent\",\"sec-ch-ua\",\"sec-ch-ua-mobile\",\"sec-ch-ua-platform\"]},{\"u\":\"v/2.json\",\"m\":\"GET\",\"basliklar\":[\"accept\",\"accept-language\",\"origin\",\"user-agent\",\"sec-ch-ua\",\"sec-ch-ua-mobile\",\"sec-ch-ua-platform\"]},{\"u\":\"manifest.json\",\"m\":\"GET\",\"basliklar\":[\"accept\",\"accept-language\",\"origin\",\"user-agent\",\"sec-ch-ua\",\"sec-ch-ua-mobile\",\"sec-ch-ua-platform\"]}]}"
   },
