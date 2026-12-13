@@ -97,3 +97,7 @@ tests/v62_6/.gerileme/
 tools/v62_7/.okunur/
 tests/v62_7/.gerileme/
 __pycache__/
+# V62.8
+tools/v62_8/.okunur/
+tests/v62_8/.gerileme/
+*.pem

@@ -1,0 +1,15 @@
+{
+ "aciklama": "V62.8 merkezi içerik güncellemesi ayarları. adres = içerik paketlerinin yayınlandığı HTTPS klasörü (sonunda /). anahtarlar = paket manifestini imzalayan ECDSA P-256 GENEL anahtar(lar)ı; özel anahtar depoda DEĞİL, editörün bilgisayarında saklanır (tools/v62_8/yayinla.js --anahtar). adres boşsa otomatik güncelleme kapalıdır ve uygulama bunu açıkça yazar.",
+ "adres": "https://thrclvr1.github.io/Thrclvr/icerik/",
+ "aralikSaat": 6,
+ "enBuyukBayt": 3000000,
+ "anahtarlar": [
+  {
+   "kty": "EC",
+   "crv": "P-256",
+   "x": "21Z8eK2x5icLyoJKcQ7ASx7kSzWlV6SRa1mjr3lvclQ",
+   "y": "umhJN8uAcFikjNhUwy2BpYaMatxP_qLVYapQqTSU3zA",
+   "kid": "d2aa9881eae2"
+  }
+ ]
+}
