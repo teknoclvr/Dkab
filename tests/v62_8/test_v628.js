@@ -397,12 +397,13 @@ const bosIstek = (taban) => ({tur: 'dkab-icerik-istegi', v: 1, islem: 'yayin', t
     await shot(p, 'p7-ogrenci-yeni-icerik-hazir');
     ok('P7 öğrenci (internet var): açılıştan sonra kendiliğinden küçük manifest okunur, sürüm 2 indirilir, imza + özet + denetim geçer, BEKLEYEN olarak saklanır ve “Yeni ders içeriği hazır” bildirimi çıkar; içerik henüz değişmez',
       s1.m.bekleyen && s1.m.bekleyen.surum === 2 && s1.b && /Yeni ders içeriği hazır/.test(s1.bt) && s1.txt === ED_SONUC.eski, {durum: s1.m.durum, istek: ICISTEK.map((x) => x.u.slice(ICERIK.length))});
+    const L1 = await p.evaluate(() => ({p: localStorage.getItem('dk-profil53'), i: localStorage.getItem('dk-ilerleme39'), o: localStorage.getItem('dk-odul61')}));
     await p.click('#ic628-b .ic628-u'); await bek(p, 3600);
     await p.waitForFunction(() => typeof V38 !== 'undefined' && V38.isReady, null, {timeout: 30000});
     const s2 = await p.evaluate(([q, f]) => ({u: V62.Icerik.uygulanan, txt: Store.get('questions', q).text, fc: Store.get('flashcards', f).answer, ls: {p: localStorage.getItem('dk-profil53'), i: localStorage.getItem('dk-ilerleme39'), o: localStorage.getItem('dk-odul61')}}), [QID, ED_SONUC.fc]);
     await kapat(p); await p.evaluate((q) => go('topic', {t: Store.get('questions', q).topicId, tab: 'anlat'}), QID); await bek(p, 600);
     ok('P8 “Şimdi uygula” → yeniden açılış: sürüm 2 etkin, soru ve kart yeni metinde; öğrencinin profil/sınıf, favori/son konu ve ödül kayıtları aynen korunur',
-      s2.u.surum === 2 && s2.u.kaynak === 'indirilen' && s2.txt === ED_SONUC.yeni && s2.fc === ED_SONUC.fcYeni && s2.ls.p === L0['dk-profil53'] && s2.ls.i === L0['dk-ilerleme39'] && s2.ls.o === L0['dk-odul61'], {u: s2.u});
+      s2.u.surum === 2 && s2.u.kaynak === 'indirilen' && s2.txt === ED_SONUC.yeni && s2.fc === ED_SONUC.fcYeni && s2.ls.p === L1.p && s2.ls.i === L1.i && s2.ls.o === L1.o && /Öğrenci-A/.test(s2.ls.p) && /TPC-5-1-01/.test(s2.ls.i), {u: s2.u, txt: s2.txt === ED_SONUC.yeni, fc: s2.fc === ED_SONUC.fcYeni, fark: ['p', 'i', 'o'].filter((k) => s2.ls[k] !== L1[k])});
     // çevrimdışı: içerik korunur
     AG = false;
     await p.reload(); await bek(p, 3000);

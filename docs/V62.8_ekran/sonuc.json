@@ -1,0 +1,202 @@
+{
+ "tarih": "2026-12-13T15:47:57.562Z",
+ "gecen": 36,
+ "toplam": 39,
+ "sonuclar": [
+  {
+   "ad": "A1 sürüm V62.8, index.html aynı; ders/müfredat/Merak/müzik/görsel blokları V62.7 ile bayt bayt aynı (yalnız seed-icerik628 eklendi, seed-yayin626 imzalı içerik sürümü 1); editör hesabı özeti ve ilk şifre özeti değişmedi; eski sürüm dosyaları ve APK’lar değişmedi; açık PIN/e-posta/özel anahtar yok",
+   "ok": true,
+   "a": "{\"seed\":18,\"degisen\":[],\"yayin\":{\"surum\":1,\"adet\":0}}"
+  },
+  {
+   "ad": "A2 içerik ayarı: adres HTTPS, yalnız GENEL anahtar (EC P-256 x/y; “d” yok), aralık 6 sa, boyut sınırı; depodaki icerik/ imzası bu anahtarla geçerli",
+   "ok": true,
+   "a": "{\"adres\":\"https://thrclvr1.github.io/Thrclvr/icerik/\",\"aralikSaat\":6,\"enBuyukBayt\":3000000,\"anahtarlar\":[{\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"21Z8eK2x5icLyoJKcQ7ASx7kSzWlV6SRa1mjr3lvclQ\",\"y\":\"umhJN8uAcFikjNhUwy2BpYaMatxP_qLVYapQqTSU3zA\",\"kid\":\"d2aa9881eae2\"}]}"
+  },
+  {
+   "ad": "A3 gizlilik sayfaları V62.8: ders içeriği güncellemesi (yalnız içerik indirilir, kişisel veri gönderilmez) ve kişisel yedek dosyası anlatılıyor; kullanıcı adı/GitHub/kişisel e-posta yok",
+   "ok": true,
+   "a": ""
+  },
+  {
+   "ad": "A4 deneme düzeneği: yayinla.js deneme anahtarıyla sürüm 1 (boş) yayınladı; uygulama kopyasında yalnız genel anahtar değişti",
+   "ok": true,
+   "a": "Yayın hazır: sürüm 1 (yayın), 0 kayıt · eklenen 0 · düzenlenen 0 · kaldırılan 0\nŞimdi icerik/ klasörünü barındırmaya gönder (GitHub Pages dalı). Öğrenciler bir sonraki denetimde alır.\nuyarı:  Paket boş: yayınlanacak kayıt yok."
+  },
+  {
+   "ad": "L1 internet yokken (APK): ana sayfa, sınıflar, konu, Pekiştir, Kendini Dene, oyunlar, Profilim, Ayarlar, Sureler, Bilgi Atlası, Merak açılır; sayfa hatası yok; hiçbir /api isteği yok, sunucu adresi boşken /api çağrısı ağa çıkmadan reddedilir",
+   "ok": true,
+   "a": "{\"dis\":[],\"api\":{\"red\":\"Sunucu yapılandırılmamış (yerel mod).\",\"n\":1}}"
+  },
+  {
+   "ad": "L2 yeniden açılış (çevrimdışı): son çalışılan konu korunur, “Kaldığın yerden devam et” kartı görünür",
+   "ok": true,
+   "a": "{\"var\":true,\"t\":\"\\\"TPC-5-1-02\\\"\",\"metin\":\"Kaldığın yerden devam et · 5. sınıf\\nDüzenden Yaratıcıya: Allah'ın Varlığı ve Birliği\"}"
+  },
+  {
+   "ad": "L3 editör ana sayfası “Yerel çalışma durumu”: yerel çalışanlar ve sunucu gerektirenler (kapalı) açıkça yazılı; ekranda hiçbir sunucu isteği yok",
+   "ok": true,
+   "a": "Yerel çalışma durumu\n\nSunucu yapılandırılmamış — uygulama tamamen bu cihazda çalışıyor. Sunucu gerektiren işlevler kapalıdır; hiçbiri çalışıyormuş gibi gösterilmez ve ağa istek gönderilmez.\n\nBu cihazda çalışan\nİçerik havuzu, dersler, testler, oyunlar, Merak Köşesi\nuygulamanın içinde; internetsiz çalışır\nÖğrenci ilerlemesi, favoriler, ödüller, tercihler\nbu cihazda (localStorage)\nEditör onayları, sü"
+  },
+  {
+   "ad": "Y1 Ayarlar › Verilerim: “Kişisel yedek” (dışa aktar / geri yükle) ve “Ders içeriği güncellemesi” bölümleri; dışa aktarılan dosya biçimli ve özetli; kişisel kayıtlar var; giriş/hesap, editör şifresi, editör yamaları (dk2.patch) ve içerik önbelleği YOK",
+   "ok": true,
+   "a": "{\"ad\":\"dkab-kisisel-yedek-2026-12-13.json\",\"anahtar\":[\"dk-deneyim39\",\"dk-theme\",\"dk-tema54\",\"dk-ptema43\",\"dk-ilerleme39\",\"dk-yedek-test628\",\"dk-lite\",\"dk-gorunum54\",\"dk-odul61\",\"dk-rehber517\",\"dk-mod50\",\"dk2\",\"dk-profil53\"],\"idb\":[\"notlar\",\"sinavlar\",\"sablonlar\"]}"
+  },
+  {
+   "ad": "Y2 bozuk/yabancı yedek reddedilir (özet tutmuyor, başka dosya, JSON değil, boş); cihazdaki veri değişmez",
+   "ok": true,
+   "a": "{\"b1\":\"Yedek geri yüklenemedi\\n\\nYedek dosyası bozulmuş ya da değiştirilmiş (özet tutmuyor). Hiçbir şey değiştirilmedi.\\n\\nBu cihazdaki verilerin değişmedi.\\n\\nTamam\",\"b2\":[\"Dosya boş.\",\"Bu dosya bu uygulamanın kişisel yedeği değil.\",\"Dosya okunamadı (JSON değil).\"]}"
+  },
+  {
+   "ad": "Y3 geri yükleme: üzerine yazma uyarısı + onay kutusu; kutu işaretlenmeden hiçbir şey değişmez; onaydan sonra kişisel veriler yedekteki hâline döner (yedekten sonra eklenen kayıt kalkar), giriş, editör şifresi ve editör yamaları (dk2.patch) korunur",
+   "ok": true,
+   "a": "{\"o1\":\"Yedek geri yüklensin mi?\\n\\nYedek: 13.12.2026 18:45:44 · uygulama sürümü V62.8 · 16 kayıt.\\n\\nUyarı: Bu cihazdaki mevcut ilerlemen, test ve oyun kayıtların, favorilerin, ödüllerin, tercihlerin ve öğretmen planların yedektekilerle değiştirilecek. Şu anki veriler geri getirilemez; istersen önce “Yedeği dı\"}"
+  },
+  {
+   "ad": "G1 giriş ekranı (APK): üç ayrı seçenek — “Google ile öğrenci girişi”, “Misafir olarak devam et”, “Editör girişi (e-posta ve şifreyle; öğrenci girişinden ayrı)”; Google yapılandırılmadığı için “henüz etkin değil”: dokununca uygulamaya istek gitmez, sahte giriş olmaz",
+   "ok": true,
+   "a": "{\"g\":{\"b\":[\"Google ile öğrenci girişi Bu sürümde henüz etkin değil\",\"Misafir olarak devam et Hesap gerekmez; ilerlemen bu telefonda saklanır\",\"Editör girişi E-posta ve şifreyle; öğrenci girişinden ayrı\"],\"metin\":\"Din Kültürü ve Ahlak Bilgisi\\n\\nNasıl devam etmek istersin?\\n\\nGoogle ile öğrenci girişi\\nBu sürümde henüz etkin değil\\nMisafir olarak devam et\\nHesap gerekmez; ilerlemen bu telefonda saklanır\\nEditör girişi\\nE-posta ve şifreyle; öğrenci girişinden ayrı\\n\\nVerilerin şimdilik yalnız bu cihazda saklanır; bulut eşitleme kapalıdır. Google hesabın yalnız kimliğini doğrulamak için kullanılır.\"},\"gg\":{\"google\":0,\"acik\":true,\"hesap\":\"\"}}"
+  },
+  {
+   "ad": "G2 giriş ekranındaki “Editör girişi” ayrı e-posta + şifre formunu açar; “Giriş yapamıyor musun?” bu cihazdaki şifre kaydının türünü (kendi şifren) ve kilit durumunu söyler, e-postanın doğruluğunu söylemez; büyük harf/boşluk/görünmez karakterli e-posta kabul edilir; öğrenci girişi (dk-giris523) oluşmaz",
+   "ok": true,
+   "a": "{\"tani\":\"Giriş yapamıyor musun?\\nBu telefonda kendi belirlediğin editör şifren kayıtlı (son değişiklik: 01.11.2026 12:00:00). Giriş için bu şifreyi kullan.\\nGiriş kilitli değil.\\nE-posta adresi büyük/küçük harf, baştaki/sondaki boşluk ve Gmail'deki nokta farkı gözetilmeden karşılaştırılır. Telefonun önerdiği (o\",\"e2\":{\"edOk\":true,\"form\":false,\"yeni\":false,\"edHome\":true,\"mesaj\":\"\",\"pin\":true,\"giris\":\"\",\"v1\":\"\"}}"
+  },
+  {
+   "ad": "G3 çıkışlar bağımsız: editör çıkışı misafir/öğrenci girişini bırakır; öğrenci çıkışı editör oturumunu kapatmaz",
+   "ok": true,
+   "a": "{\"c1\":\"false/true\",\"c2\":\"true/false\"}"
+  },
+  {
+   "ad": "G4 yanlış şifre ve yanlış e-posta aynı tek iletiyle reddedilir; Gmail nokta/+etiket/googlemail biçimi ve tam genişlikli rakamlar kabul edilir (şifre değişmeden); editör ana sayfasında Google yapılandırma durumu dürüstçe (istemci kimliği boş, paket adı, SHA-1) yazılı",
+   "ok": false,
+   "a": "{\"m\":\"E-posta adresi ya da şifre hatalı. Kilitlenmeden önce kalan deneme: 4.\",\"y3\":[true,\"\",true],\"gh\":true}"
+  },
+  {
+   "ad": "G5 öğrenci Google hesabı (editör e-postasıyla aynı adres olsa bile) editör yetkisi vermez: editör alanı yine e-posta + şifre ister",
+   "ok": true,
+   "a": "{\"edOk\":false,\"yh\":false,\"form\":true}"
+  },
+  {
+   "ad": "G6 eski (V38) editör PIN’i: tanı “eski PIN yedeği” der; aynı PIN kabul edilir ve AYNI şifre yeni biçime taşınır (yeni tuz, goc v1, kaynak yonetici); eski yedek silinmez; sonraki girişler yeni kayıtla",
+   "ok": true,
+   "a": "{\"R\":{\"v\":2,\"goc\":\"v1\",\"kaynak\":\"yonetici\"}}"
+  },
+  {
+   "ad": "G7 cihazda kendi şifresi yoksa: tanı “ilk şifre” der; ilk şifre editör alanını açmaz, yeni şifre ister; yeni şifreyle editör alanı açılır (şifre rastgele değiştirilmez/sıfırlanmaz)",
+   "ok": true,
+   "a": "{\"t0\":\"ilk\"}"
+  },
+  {
+   "ad": "C1 sınıf seçimi (6 görünüm): 4–12 dokuz kart, radiogroup/radio + aria-checked, her kartta “N. sınıf, kademe” etiketi, dokunma alanı ≥ 64 px, numara “sınıf” yazısından büyük, seçili sınıf (5) işaretli, yatay taşma yok",
+   "ok": true,
+   "a": "{\"elmas-koyu-telefon\":{\"min\":95,\"fs\":[32,12.48],\"kolon\":3,\"sec\":[5]},\"elmas-acik-telefon\":{\"min\":95,\"fs\":[32,12.48],\"kolon\":3,\"sec\":[5]},\"elmas-koyu-tablet\":{\"min\":112,\"fs\":[40,12.48],\"kolon\":3,\"sec\":[5]},\"altin-gece-telefon\":{\"min\":95,\"fs\":[32,12.48],\"kolon\":3,\"sec\":[5]},\"altin-gunduz-telefon\":{\"min\":95,\"fs\":[32,12.48],\"kolon\":3,\"sec\":[5]},\"altin-gece-tablet\":{\"min\":112,\"fs\":[40,12.48],\"kolon\":3,\"sec\":[5]}}"
+  },
+  {
+   "ad": "C2 mod kimliği: Elmas ekranı sn628-e (lacivert/mavi), Altın ekranı sn628-a (koyu zemin üzerinde altın); telefonda ve dikey/yatay tablette 3 sütun (tablette kartlar büyür), alçak yatay ekranda 5 sütun",
+   "ok": true,
+   "a": "{\"elmas-koyu-telefon\":\"sn53 sn628 sn628-e | linear-gradient(155deg, rgb(59, 124, 240) 0%, rgb(31, 79, 184) 60%, rgb(24, 60, 142) 100%) | rgb(183, 215, 255) | rgb(255, 255, 255)\",\"elmas-acik-telefon\":\"sn53 sn628 sn628-e | linear-gradient(155deg, rgb(59, 124, 240) 0%, rgb(31, 79, 184) 60%, rgb(24, 60, 142) 100%) | rgb(31, 79, 184) | rgb(255, 255, 255)\",\"elmas-koyu-tablet\":\"sn53 sn628 sn628-e | linear-gradient(155deg, rgb(59, 124, 240) 0%, rgb(31, 79, 184) 60%, rgb(24, 60, 142) 100%) | rgb(183, 215, 255) | rgb(255, 255, 255)\",\"altin-gece-telefon\":\"sn53 sn628 sn628-a | linear-gradient(155deg, rgba(233, 207, 138, 0.32) 0%, rgba(150, 108, 30, 0.32) 100%) | rgb(236, 208, 138) | rgba(0, 0, 0, 0)\",\"altin-gunduz-telefon\":\"sn53 sn628 sn628-a | linear-gradient(155deg, rgba(233, 207, 138, 0.32) 0%, rgba(150, 108, 30, 0.32) 100%) | rgb(236, 208, 138) | rgba(0, 0, 0, 0)\",\"altin-gece-tablet\":\"sn53 sn628 sn628-a | linear-gradient(155deg, rgba(233, 207, 138, 0.32) 0%, rgba(150, 108, 30, 0.32) 100%) | rgb(236, 208, 138) | rgba(0, 0, 0, 0)\"}"
+  },
+  {
+   "ad": "C3 seçim kaydedilir ve değiştirilebilir: ok tuşlarıyla odak gezinir; 7 seçilince dk-profil53’e yazılır, yeniden açılışta 7 işaretli; Sınıflar ekranında 7. sınıf kartı “senin sınıfın” (aria-current)",
+   "ok": true,
+   "a": "{\"odak\":7,\"kayit\":7,\"sec\":[7],\"kart\":{\"n\":\"7\",\"aria\":\"true\",\"etiket\":\"7. sınıf, 20 konunun 20 tanesinde içerik var, senin sınıfın\"}}"
+  },
+  {
+   "ad": "M1 Merak kartı: öğrencide (ana sayfa ve konu kartı) uzun “Kaynak:” satırı yok; editör oturumunda görünür; kaynak bilgisi veride duruyor",
+   "ok": true,
+   "a": "{\"m1\":\"DKAB MERAK KÖŞESİ\\n4. Sınıf\\nİslam Tarihi\\nHz. Muhammed'in (sav) çocukluk yıllarında Mekke'de çocuklar neden sütannelere verilirdi?\\nCevabı keşfet\\n›\",\"m3\":1}"
+  },
+  {
+   "ad": "P1 onay ≠ yayın: iki kayıt (soru + kart) düzenlenip onaylandı; onaydan sonra içerik bu telefonda bile değişmedi (Store eski metin)",
+   "ok": true,
+   "a": "{\"fc\":\"FC-DKAB-5-0001\"}"
+  },
+  {
+   "ad": "P2 editör “İçerik Yayınlama” paneli: A bekleyenler (sınıf · ünite · kayıt sayısı · son değişiklik), B yayındakiler, C geçmiş; 7 adım (Onayla → Hazır havuz → Gözden geçir → Paket oluştur → Doğrula → Yayınla → Karşılaştır); yayın adresi yazılı",
+   "ok": true,
+   "a": "{\"h\":\"İçerik Yayınlama\",\"bolum\":[\"A · Yayınlanmayı bekleyenler (onaylı, merkezde yok ya da farklı)\",\"B · Merkezde yayında (sürüm 1, 0 kayıt, 13 Ara 2026 18:34)\",\"C · Yayın geçmişi\"],\"adim\":[\"Onayla\",\"Hazır havuz\",\"Gözden geçir\",\"Paket oluştur\",\"Doğrula\",\"Yayınla\",\"Karşılaştır\"],\"a\":[\"5. sınıf · ALLAH İNANCI 2 kayıt · son değişiklik 13 Ara 2026 18:47\"],\"adres\":true}"
+  },
+  {
+   "ad": "P3 kalite denetimi: seçeneği boş / cevabı geçersiz soru yayını durdurur (hata listesi, istek düğmesi yok, istek oluşmaz)",
+   "ok": true,
+   "a": "{\"id\":\"Q25-TPC-6-1-01-01\",\"hata\":[\"Seçenekler eksik ya da boş.\"],\"ist\":true,\"dugme\":false}"
+  },
+  {
+   "ad": "P4 hatalı kayıt pakete alınmayınca denetim geçer; “yayın isteği” dosyası (sürüm 2, taban 1, özetli, 2 kayıt) indirilir; dosyada imza/anahtar ya da kişisel veri yok",
+   "ok": true,
+   "a": "{\"s2\":{\"h\":0,\"n\":2,\"e\":[\"flashcards:FC-DKAB-5-0001\",\"questions:Q-DKAB-5-0008\"]},\"ad\":\"dkab-icerik-istegi-s2.json\"}"
+  },
+  {
+   "ad": "P5 yayinla.js: özeti tutmayan istek ve uygulamada genel anahtarı olmayan anahtar reddedilir (dosya yazılmaz); doğru istek imzalanıp sürüm 2 yazılır; aynı istek ikinci kez (taban 1 ≠ yayındaki 2) reddedilir",
+   "ok": true,
+   "a": "{\"y0\":\"YAYIN DURDU: istek dosyasının özeti tutmuyor (dosya değişmiş ya da bozulmuş)\",\"y1\":\"Yayın hazır: sürüm 2 (yayın), 2 kayıt · eklenen 2 · düzenlenen 0 · kaldırılan 0\"}"
+  },
+  {
+   "ad": "P6 editör “Yayındaki durumu denetle”: imzalı manifest okunur (sürüm 2), C geçmiş tablosu sürüm 2 ve 1’i, “Bu sürüme dön” düğmesini gösterir",
+   "ok": true,
+   "a": "{\"man\":2,\"satir\":[\"2 13 Ara 2026 18:47 Yayın 2 0 0 \",\"1 13 Ara 2026 18:45 Yayın 0 0 0 Bu sürüme dön\"]}"
+  },
+  {
+   "ad": "P7 öğrenci (internet var): açılıştan sonra kendiliğinden küçük manifest okunur, sürüm 2 indirilir, imza + özet + denetim geçer, BEKLEYEN olarak saklanır ve “Yeni ders içeriği hazır” bildirimi çıkar; içerik henüz değişmez",
+   "ok": true,
+   "a": "{\"durum\":{\"kod\":\"hazir\",\"metin\":\"Yeni ders içeriği indirildi (sürüm 2). Uygulama yeniden açılınca görünür.\",\"t\":\"2026-12-13T15:47:34.074Z\"},\"istek\":[\"manifest.json\",\"v/2.json\"]}"
+  },
+  {
+   "ad": "P8 “Şimdi uygula” → yeniden açılış: sürüm 2 etkin, soru ve kart yeni metinde; öğrencinin profil/sınıf, favori/son konu ve ödül kayıtları aynen korunur",
+   "ok": false,
+   "a": "{\"u\":{\"surum\":2,\"kaynak\":\"indirilen\",\"adet\":2,\"tarih\":\"2026-12-13T15:47:26.140Z\"}}"
+  },
+  {
+   "ad": "P9 internet yokken: uygulama indirilmiş son içerikle (sürüm 2) açılır; denetim başarısız olur, “mevcut içerik değişmedi” der",
+   "ok": true,
+   "a": "{\"kod\":\"hata\",\"metin\":\"İçerik adresine ulaşılamadı. Mevcut içerik değişmedi.\",\"t\":\"2026-12-13T15:47:46.842Z\"}"
+  },
+  {
+   "ad": "P10 kaldırma: işaretlenmeden eksilen kayıt “yanlışlıkla silme” sayılır ve yayın durur; açıkça kaldırılan kayıtla sürüm 3 yayınlanır (kaldırılan 1)",
+   "ok": true,
+   "a": "{\"yy\":\"la silme: önceki sürümde yayında, bu pakette yok (kaldırmak için “Merkezden kaldır” ile açıkça işaretle).\\nYAYIN DURDU: 1 denetim hatası; hiçbir dosya yazılmadı.\",\"y3\":\"Yayın hazır: sürüm 3 (yayın), 1 kayıt · eklenen 0 · düzenlenen 0 · kaldırılan 1\"}"
+  },
+  {
+   "ad": "P11 güvenlik: özeti tutmayan paket, gövdesi değiştirilmiş manifest, bilinmeyen anahtar ve sahte imza reddedilir; hiçbiri bekleyen olmaz, etkin içerik (sürüm 2) değişmez",
+   "ok": true,
+   "a": "[\"İndirilen paket doğrulanamadı (özet tutmuyor); mevcut içerik korunuyor. Mevcut içerik değişmedi.\",\"Yayın imzası doğrulanamadı; kabul edilmedi. Mevcut içerik değişmedi.\",\"Yayın bilinmeyen bir anahtarla imzalanmış; kabul edilmedi. Mevcut içerik değişmedi.\",\"Yayın imzası doğrulanamadı; kabul edilmedi. Mevcut içerik değişmedi.\"]"
+  },
+  {
+   "ad": "P12 sürüm 3 (kaldırma) indirilir ve yeniden açılışta uygulanır: soru yeni metinde kalır, kaldırılan kart gömülü (yayın öncesi) hâline döner",
+   "ok": true,
+   "a": "{\"u\":3,\"txt\":\"Tevhit ne demektir? (V62.8 merkezi yayın denemesi)\",\"fc\":\"Düzen.\"}"
+  },
+  {
+   "ad": "P13 geri alma (yayinla.js --geri 2): sürüm 2 içeriği YENİ sürüm 4 olarak yayınlanır (numara hep artar, eski dosyalar silinmez, geçmişte “geri → 2”); öğrenci sürüm 4’ü alır, kart yeniden yayın metninde; klasör doğrulaması geçer",
+   "ok": false,
+   "a": "{\"g4\":\"YAYIN DURDU: v/2.json özeti manifestle tutmuyor\",\"gecmis\":[\"3:yayin\",\"2:yayin\",\"1:yayin\"]}"
+  },
+  {
+   "ad": "P14 öğrenci ağı yormaz: denetimden sonra 6 saat dolmadan kendiliğinden denetim istek göndermez; uygulamayla gelen içerik indirilenden yeni/eşitse indirilen bırakılır",
+   "ok": true,
+   "a": "{\"r7\":{\"kod\":\"erken\"},\"r8\":{\"a\":null}}"
+  },
+  {
+   "ad": "P15 öğrenci yayın yapamaz: editör oturumu olmadan istek/geri alma oluşmaz; uygulamada yalnız genel anahtar var (özel anahtar ve erişim jetonu yok)",
+   "ok": true,
+   "a": "{\"ok\":false,\"ist\":null,\"geri\":null,\"ah\":false,\"sub\":\"function\"}"
+  },
+  {
+   "ad": "P16 kullanıcı verisi gönderilmez: içerik adresine giden bütün istekler (11) yalnız manifest.json ve v/N.json; GET, gövde yok, sorgu dizesi yok, çerez/Authorization/Referer yok, adreste kişisel bilgi yok",
+   "ok": true,
+   "a": "{\"ornek\":[{\"u\":\"manifest.json\",\"m\":\"GET\",\"basliklar\":[\"accept\",\"accept-language\",\"origin\",\"user-agent\",\"sec-ch-ua\",\"sec-ch-ua-mobile\",\"sec-ch-ua-platform\"]},{\"u\":\"v/2.json\",\"m\":\"GET\",\"basliklar\":[\"accept\",\"accept-language\",\"origin\",\"user-agent\",\"sec-ch-ua\",\"sec-ch-ua-mobile\",\"sec-ch-ua-platform\"]},{\"u\":\"manifest.json\",\"m\":\"GET\",\"basliklar\":[\"accept\",\"accept-language\",\"origin\",\"user-agent\",\"sec-ch-ua\",\"sec-ch-ua-mobile\",\"sec-ch-ua-platform\"]}]}"
+  },
+  {
+   "ad": "P17 deneme dışı derleme: gömülü merkezi içerik depodaki imzalı icerik/ sürüm 1’in birebir kopyası (aynı özet)",
+   "ok": true,
+   "a": ""
+  },
+  {
+   "ad": "Z1 bütün senaryolarda sayfa hatası yok; içerik adresi dışında dış istek yok",
+   "ok": true,
+   "a": "{\"HATA\":[],\"DIS\":[]}"
+  }
+ ]
+}

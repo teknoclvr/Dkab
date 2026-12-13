@@ -58,7 +58,7 @@ if (arg.includes('--dogrula')) {
   const {g} = r; paketOku(g.surum, g);
   const S = (g.gecmis || []).map((x) => x.surum);
   for (let i = 1; i < S.length; i++) if (!(S[i - 1] > S[i])) dur('geçmişte sürüm sırası bozuk');
-  S.forEach((n) => { if (!fs.existsSync(path.join(KLASOR, 'v', n + '.json'))) dur('geçmişteki sürüm dosyası eksik: v/' + n + '.json'); });
+  (g.gecmis || []).forEach((x) => { if (!fs.existsSync(path.join(KLASOR, 'v', x.surum + '.json'))) dur('geçmişteki sürüm dosyası eksik: v/' + x.surum + '.json'); if (x.sha256) paketOku(x.surum, x); });
   console.log('Tamam: imza geçerli, yayında sürüm ' + g.surum + ' (' + g.adet + ' kayıt), geçmişte ' + S.length + ' sürüm.');
   process.exit(0);
 }
@@ -93,7 +93,9 @@ let kayitlar, islem = 'yayin', kaldir = [], hedef = null;
 if (geri != null) {
   hedef = +geri; if (!Number.isInteger(hedef) || hedef < 1 || hedef >= simdi) dur('geri alınacak sürüm geçersiz: ' + geri + ' (yayında ' + simdi + ')');
   const gg = (onc.g.gecmis || []).find((x) => x.surum === hedef); if (!gg) dur('sürüm ' + hedef + ' geçmişte yok');
-  kayitlar = paketOku(hedef, gg).p.kayitlar; islem = 'geri';
+  // geçmiş satırı paketin özetini taşır (V62.8 ilk sürümlerinde yoksa yalnız biçim denetlenir ve uyarılır)
+  if (!gg.sha256) console.warn('uyarı: geçmişte sürüm ' + hedef + ' için özet yok; paket yalnız biçim olarak denetlendi');
+  kayitlar = paketOku(hedef, gg.sha256 ? gg : null).p.kayitlar; islem = 'geri';
 } else {
   kayitlar = ist.kayitlar; kaldir = ist.kaldir || [];
   if (!Array.isArray(kayitlar) || sha(D.kararli(kayitlar)) !== ist.sha256) dur('istek dosyasının özeti tutmuyor (dosya değişmiş ya da bozulmuş)');
@@ -109,7 +111,7 @@ const paket = {tur: 'dkab-icerik-paketi', v: 1, surum, tarih: t, onceki: simdi, 
   ozet: d.ozet, degisim: d.degisim, kayitlar};
 const metin = JSON.stringify(paket);
 if (Buffer.byteLength(metin) > (ayar.enBuyukBayt || 3e6)) dur('paket çok büyük: ' + Buffer.byteLength(metin) + ' bayt');
-const gecmis = [{surum, tarih: t, islem, hedef: islem === 'geri' ? hedef : undefined, adet: kayitlar.length, eklenen: d.degisim.eklenen.length, duzenlenen: d.degisim.duzenlenen.length, kaldirilan: d.degisim.kaldirilan.length, not: sec('--not', '') || undefined}]
+const gecmis = [{surum, tarih: t, islem, hedef: islem === 'geri' ? hedef : undefined, sha256: sha(metin), boyut: Buffer.byteLength(metin), adet: kayitlar.length, eklenen: d.degisim.eklenen.length, duzenlenen: d.degisim.duzenlenen.length, kaldirilan: d.degisim.kaldirilan.length, not: sec('--not', '') || undefined}]
   .concat(onc ? onc.g.gecmis || [] : []).slice(0, 200);
 const govde = JSON.stringify({surum, tarih: t, paket: 'v/' + surum + '.json', sha256: sha(metin), boyut: Buffer.byteLength(metin), adet: kayitlar.length, gecmis});
 const imza = crypto.sign('sha256', Buffer.from(govde, 'utf8'), {key: ozel, dsaEncoding: 'ieee-p1363'}).toString('base64');

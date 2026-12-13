@@ -2,6 +2,6 @@
  "tur": "dkab-icerik-manifest",
  "v": 1,
  "anahtar": "d2aa9881eae2",
- "govde": "{\"surum\":1,\"tarih\":\"2026-12-13T15:34:32.974Z\",\"paket\":\"v/1.json\",\"sha256\":\"8104adf95affe5e2fdb5885e98b80a2d0299f043d0e65be11e20422562dacc7e\",\"boyut\":393,\"adet\":0,\"gecmis\":[{\"surum\":1,\"tarih\":\"2026-12-13T15:34:32.974Z\",\"islem\":\"yayin\",\"adet\":0,\"eklenen\":0,\"duzenlenen\":0,\"kaldirilan\":0,\"not\":\"Başlangıç: merkezi yayın yok (boş paket)\"}]}",
- "imza": "OklxqXRXF7ThYXL7DcknFi66GpB6aAev1hb7fMrN0aC8CMSfRqdOWhfT3baehT+Ovn8I2WvjpGuK+M5QTIGy6w=="
+ "govde": "{\"surum\":1,\"tarih\":\"2026-12-13T15:48:24.460Z\",\"paket\":\"v/1.json\",\"sha256\":\"d5e0ce44a05c15c4636cf4c89d8c901ccf201c41ae5cae414e833600b8351763\",\"boyut\":393,\"adet\":0,\"gecmis\":[{\"surum\":1,\"tarih\":\"2026-12-13T15:48:24.460Z\",\"islem\":\"yayin\",\"sha256\":\"d5e0ce44a05c15c4636cf4c89d8c901ccf201c41ae5cae414e833600b8351763\",\"boyut\":393,\"adet\":0,\"eklenen\":0,\"duzenlenen\":0,\"kaldirilan\":0,\"not\":\"Başlangıç: merkezi yayın yok (boş paket)\"}]}",
+ "imza": "DH2Ubdh9NvKriafr9v1DaZvUDkaAIJ5jANtIiXCl46Q2PyKY34PU6abHP/dD4W0eHZomO6SAUAOxivLkhQ+7FA=="
 }
