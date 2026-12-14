@@ -1,0 +1,157 @@
+{
+ "tarih": "2026-12-14T20:10:18.144Z",
+ "gecen": 30,
+ "toplam": 30,
+ "S": [
+  {
+   "ad": "A1 sürüm V62.14, index.html aynı; bütün veri blokları (ders içeriği, oyunlar, yıllık plan, Merak) V62.13 ile bayt bayt aynı; eski sürüm dosyaları/APK'lar değişmedi; HTML'de PIN, açık gmail adresi, özel anahtar yok",
+   "ok": true,
+   "a": "{\"blok\":20,\"fark\":[],\"degisen\":[]}"
+  },
+  {
+   "ad": "A2 gizlilik politikası metni V62.13 ile AYNEN aynı (silinmedi, değişmedi); Kullanım Koşulları ve Fikrî Mülkiyet ayrı belge (11 başlık), iki belge birbirinin başlıklarını içermez",
+   "ok": true,
+   "a": "{\"kkEksik\":[]}"
+  },
+  {
+   "ad": "A3 koşullar: korunan unsurların hepsi (ders, özet, test, soru havuzu, oyun, veri yapıları, Elmas/Altın arayüzleri, 3B koridor, harita, görsel/simge/animasyon/logo, kaynak kod, veri tabanı, öğretmen araçları) ve yasaklanan davranışların hepsi (toplu kopyalama, başka uygulamaya aktarma, soru havuzu, arayüz taklidi, kaynak kod, başka ürünün parçası, yeniden dağıtım, ticari kullanım) yazılı; üçüncü taraf hakları ayrıca belirtilmiş; oyun fikirlerine münhasır hak iddiası yok (sınır bölümü var)",
+   "ok": true,
+   "a": "{\"unsur\":[],\"dav\":[]}"
+  },
+  {
+   "ad": "A4 telif yılı TEK YERDE (V62.Genel.YIL; derleme web sayfaları için de buradan okur); HTML'de telif satırı; açık kaynak lisans metinleri (Inter/Literata OFL 1.1, pako MIT + Zlib) telif bildirimleriyle gömülü",
+   "ok": true,
+   "a": "{\"yilYer\":1}"
+  },
+  {
+   "ad": "A5 web sayfaları: gizlilik politikası aynı adreste duruyor (8 başlık); yeni kullanim-kosullari.html (kök + politika sitesi) 11 başlık; her sayfada üç belgeye bağlantı; yalnız report.clvr adresi; kullanıcı adı/GitHub yok",
+   "ok": true,
+   "a": "{\"mails\":[[\"report.clvr@gmail.com\"],[\"report.clvr@gmail.com\"],[\"report.clvr@gmail.com\"],[\"report.clvr@gmail.com\"],[\"report.clvr@gmail.com\"],[\"report.clvr@gmail.com\"]],\"uzunluk\":[13758,4838,11929,13747,4816,11907]}"
+  },
+  {
+   "ad": "A6 Android: izinler aynı üç izin (INTERNET, POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED); tek bağımlılık androidx.webkit (reklam/analiz/ödeme SDK'sı yok); hedef API 36; yedekleme kapalı",
+   "ok": true,
+   "a": "{\"perm\":[\"android.permission.INTERNET\",\"android.permission.POST_NOTIFICATIONS\",\"android.permission.RECEIVE_BOOT_COMPLETED\"],\"bag\":[\"androidx.webkit:webkit:1.12.1\"]}"
+  },
+  {
+   "ad": "B1 açılış seçim ekranı 320/360/390/430/yatay telefon ve 768/820/1024/yatay tablet: dişli sol üstte (≥44 px, “Genel Ayarlar” etiketli), Öğretmen girişi sağ üstte, çakışma yok; telif satırı en altta, ortalı, 11–14 px, hiçbir öğeyle çakışmıyor, metin aynen; yatay taşma yok",
+   "ok": true,
+   "a": "[]"
+  },
+  {
+   "ad": "G1 dişli → Genel Ayarlar (mod seçmeden, seçim ekranının üstünde tam ekran, iletişim kutusu rolü): 3 grup, 9 bölüm sırasıyla (Genel ayarlar · Görünüm ve tema · Ses ve bildirimler · Gizlilik politikası · Kullanım koşulları · Fikrî mülkiyet ve telif hakları · Uygulama hakkında · Sürüm bilgisi · Sorun bildir); seçim ekranı arkada açık; mod seçilmedi",
+   "ok": true,
+   "a": "{\"h\":\"Genel Ayarlar\",\"gr\":[\"Ayarlar\",\"Belgeler\",\"Uygulama\"],\"s\":[\"genel\",\"tema\",\"ses\",\"gizlilik\",\"kosullar\",\"telif\",\"hakkinda\",\"surum\",\"sorun\"],\"ad\":[\"Genel ayarlar\",\"Görünüm ve tema\",\"Ses ve bildirimler\",\"Gizlilik politikası\",\"Kullanım koşulları\",\"Fikrî mülkiyet ve telif hakları\",\"Uygulama hakkında\",\"Sürüm bilgisi\",\"Sorun bildir\"],\"uye\":true,\"ustte\":true,\"tam\":true,\"tl\":\"© 2026 Din Kültürü Öğrenme Platformu. Tüm hakları saklıdır.\",\"st\":{\"ga614\":1},\"mod\":false,\"rol\":\"dialog\",\"sw\":390,\"cw\":390}"
+  },
+  {
+   "ad": "G2 her bölüm açılır (geçmişe {ga614:2}), yatay taşma yok; Android geri tuşu bölümden Genel Ayarlar listesine döner, seçim ekranı açık kalır",
+   "ok": true,
+   "a": "{\"genel\":{\"h\":\"Genel ayarlar\",\"st\":{\"ga614\":2},\"geri\":{\"ga\":true,\"k\":null,\"uye\":true,\"h\":\"Genel Ayarlar\"},\"sw\":390,\"osw\":390},\"tema\":{\"h\":\"Görünüm ve tema\",\"st\":{\"ga614\":2},\"geri\":{\"ga\":true,\"k\":null,\"uye\":true,\"h\":\"Genel Ayarlar\"},\"sw\":390,\"osw\":390},\"ses\":{\"h\":\"Ses ve bildirimler\",\"st\":{\"ga614\":2},\"geri\":{\"ga\":true,\"k\":null,\"uye\":true,\"h\":\"Genel Ayarlar\"},\"sw\":390,\"osw\":390},\"gizlilik\":{\"h\":\"Gizlilik politikası\",\"st\":{\"ga614\":2},\"geri\":{\"ga\":true,\"k\":null,\"uye\":true,\"h\":\"Genel Ayarlar\"},\"sw\":390,\"osw\":390},\"kosullar\":{\"h\":\"Kullanım koşulları\",\"st\":{\"ga614\":2},\"geri\":{\"ga\":true,\"k\":null,\"uye\":true,\"h\":\"Genel Ayarlar\"},\"sw\":390,\"osw\":390},\"telif\":{\"h\":\"Fikrî mülkiyet ve telif hakları\",\"st\":{\"ga614\":2},\"geri\":{\"ga\":true,\"k\":null,\"uye\":true,\"h\":\"Genel Ayarlar\"},\"sw\":390,\"osw\":390},\"hakkinda\":{\"h\":\"Uygulama hakkında\",\"st\":{\"ga614\":2},\"geri\":{\"ga\":true,\"k\":null,\"uye\":true,\"h\":\"Genel Ayarlar\"},\"sw\":390,\"osw\":390},\"surum\":{\"h\":\"Sürüm bilgisi\",\"st\":{\"ga614\":2},\"geri\":{\"ga\":true,\"k\":null,\"uye\":true,\"h\":\"Genel Ayarlar\"},\"sw\":390,\"osw\":390}}"
+  },
+  {
+   "ad": "G3 Genel ayarlar: takma ad (Deneme) ve sınıf (5. sınıf) mevcut profilden; “Açılışta mod seçim ekranını göster” anahtarı; hareket ve performans ayarları (mevcut Ayarlar bileşeni)",
+   "ok": true,
+   "a": "Profil\n\nTakma adın ve sınıfın yalnız bu cihazda saklanır.\n\nTakma ad\nDeneme\nDeğiştir\nSınıfım\n5. sınıf\nDeğiştir\nAçılış\nAçılışta mod seçim ekranını göster\nKapalıyken uygulama, en son kullandığın öğrenme alanıyla (Elmas ya da Altın) doğrudan açılır.\nHareket ve performans\nAnimasyonlar\nGeçişler, kaydırma ve parallax efektleri. Kapalıyken her şey aynen çalışır.\nDüşük donanım modu\nCam ve bulanıklık efektlerini kapatır, yüzeyleri sadeleştirir. Eski telefonlarda daha akıcı.\nKoridorda sade görünüm\nAltın al"
+  },
+  {
+   "ad": "G4 Görünüm ve tema: Elmas Açık/Koyu/Otomatik, Altın Gündüz/Gece/Otomatik, Altın temaları düğmesi",
+   "ok": true,
+   "a": "Elmas Öğrenme Alanı\n\nElmas alanının açık ya da koyu görünümü.\n\nAçık\nKoyu\nOtomatik\nAltın Öğrenme Alanı\n\nAltın alanının gündüz ya da gece görünümü.\n\nGündüz\nGece\nOtomatik\nAltın temalarını ve renkleri seç\n\n“Otomatik”, telefonun açık/koyu ayarını izler. Elmas renk koleksiyonu Elmas alanında Profilim › Ayarlar › Tema, Öğretmen Modu teması öğretmen panelinde bulunur."
+  },
+  {
+   "ad": "G5 Ses ve bildirimler: mevcut ses paneli (Ses ve müzik) + bildirim/hatırlatma ve Merak Köşesi ayarları",
+   "ok": true,
+   "a": "Ses ve müzik\nSES KAPALI\nSes seçilmedi\n\nOynat düğmesi Derin Odak karışımını başlatır; aşağıdan müzik veya odak sesi de seçebilirsin.\n\n%75\nZamanlayıcı\nKapalı\n15 dk\n25 dk\n45 dk\n60 dk\nOdak sesleri\nKahverengi gürültü\nDerin, yumuşak gürültü (brown noise)\nBeyaz gürültü\nYumuşatılmış beyaz gürültü\nMüzikler\nKutsal Eşikte\n1:06\nSessiz Dua\n1:05\nNeyin Nefesi\n1:06\nNeyin Duası\n3:00\nIşığın Dinlendiği Yer\n1:03\nKubbeli Çalışma Odası\n1:57\nCama Vuran Yağmur\n0:57\n\nMüziklerin sanatçı ve lisans bilgisi kaynakta bulunmuyor.\n\nHazır karışımlar\nDers Atmosferi’ni aç\n\nSesler varsayılan olarak kapalıdır; sen başlatırsın. Od"
+  },
+  {
+   "ad": "G6 Gizlilik politikası: uygulamadaki politikanın kendisi (8 başlık) + Verilerim (yedekle / geri yükle / sil); koşullar başlıkları YOK",
+   "ok": true,
+   "a": "[]"
+  },
+  {
+   "ad": "G7 Kullanım koşulları: “Kullanım Koşulları ve Fikrî Mülkiyet Hakları” 11 başlık + iletişim adresi; gizlilik başlıkları YOK; Fikrî mülkiyet girişi aynı belgenin “Fikrî Mülkiyet” bölümüne kaydırır",
+   "ok": true,
+   "a": "{\"fm\":64,\"eksik\":[]}"
+  },
+  {
+   "ad": "G8 Uygulama hakkında (açık kaynak bileşenler + açılır lisans metinleri, telif satırı) ve Sürüm bilgisi (62.14, Web sürümü, ders içeriği sürümü, belgelerin yürürlük tarihleri)",
+   "ok": true,
+   "a": "Uygulama sürümü\n62.14\nPlatform\nWeb sürümü\nDers içeriği\nSürüm 1 (uygulamayla gelen)\nBelgelerin yürürlük tarihi\nGizlilik politikası\n14 Aralık 2026\nKullanım koşulları\n14 Aralık 2026\n\n© 2026 Din Kültürü Öğrenme Platformu. Tüm hakları saklıdır."
+  },
+  {
+   "ad": "G9 Sorun bildir: ortak sorun bildirme formu (V62.Sorun) Genel Ayarların üstünde açılır, alıcı report.clvr; kapatınca Genel Ayarlar ve seçim ekranı yerinde",
+   "ok": true,
+   "a": "{\"b\":\"Sorun bildir\",\"ustte\":true,\"so2\":{\"ga\":true,\"uye\":true,\"ov\":0}}"
+  },
+  {
+   "ad": "G10 “Açılışta mod seçim ekranını göster” kapatılınca mevcut “Seçimimi hatırla” kaydı (dk-deneyim39.hatirla) ve seçim ekranındaki kutu birlikte değişir; geri açılınca eski hâline döner (yeni kayıt anahtarı yok)",
+   "ok": true,
+   "a": "{\"ac1\":{\"h\":true,\"kutu\":true,\"aria\":\"false\"},\"ac2\":{\"h\":false,\"kutu\":false}}"
+  },
+  {
+   "ad": "G11 Takma ad penceresi ve sınıf seçimi (mevcut Profilim işlevleri) Genel Ayarların ÜSTÜNDE görünür ve dokunulabilir",
+   "ok": true,
+   "a": "{\"tk\":{\"var\":true,\"t\":\"Takma ad\",\"ustte\":true},\"sn\":{\"var\":true,\"ustte\":true,\"vis\":\"visible\"}}"
+  },
+  {
+   "ad": "G12 tema seçimleri mevcut kayıtlara yazılır (Elmas Açık → dk-theme light, Altın Gündüz → dk-ptema43 gunduz), seçili düğme işaretlenir, mod değişmez; geri alınabilir",
+   "ok": true,
+   "a": "{\"tm\":{\"th\":\"light\",\"t47\":null,\"pt\":\"gunduz\",\"html\":\"light\",\"on\":[\"Açık\",\"Gündüz\"],\"mod\":false},\"tm2\":{\"th\":\"dark\",\"pt\":\"gece\"}}"
+  },
+  {
+   "ad": "G13 Esc ve görünür “Kapat” düğmesi Genel Ayarları kapatır, geçmiş kaydı geri alınır, seçim ekranı açık; odak dişliye döner",
+   "ok": true,
+   "a": "{\"es\":{\"ga\":false,\"uye\":true,\"st\":{\"v30\":0}},\"kp\":{\"ga\":false,\"uye\":true,\"st\":{\"v30\":0},\"fokus\":\"ga614-d\"}}"
+  },
+  {
+   "ad": "G14 Genel Ayarlar açılıp kapandıktan sonra “Elmas Öğrenme Alanı’na gir” normal çalışır (Elmas ana sayfası)",
+   "ok": true,
+   "a": "{\"uye\":false,\"view\":\"home\",\"on\":false,\"ga\":false}"
+  },
+  {
+   "ad": "G15 Genel Ayarlarda bütün bölümler gezilip ayarlar geri alındıktan sonra ilerleme, test sonuçları, oyun puanları, ödüller/Altın Yolculuk, Kütüphane oyunu, öğretmen yıllık planları, Merak, profil ve tema kayıtları bayt bayt AYNI; yeni kayıt anahtarı yok",
+   "ok": true,
+   "a": "{\"deg\":[],\"yeni\":[]}"
+  },
+  {
+   "ad": "M-elmas uygulama içinden açılan seçim ekranı (Elmas): “Geri dön” + dişli + Öğretmen girişi çakışmadan; telif en altta; Genel Ayarlar bölüm → liste → kapanır (seçim ekranı açık); bir geri daha → seçim ekranı kapanır, Elmas ekranına dönülür, mod değişmez",
+   "ok": true,
+   "a": "{\"m\":{\"rd\":{\"x\":16,\"y\":14,\"r\":60,\"b\":58,\"w\":44,\"h\":44},\"rg\":{\"x\":68,\"y\":14,\"r\":182,\"b\":58,\"w\":114,\"h\":44},\"ro\":{\"x\":213,\"y\":14,\"r\":374,\"b\":58,\"w\":161,\"h\":44},\"cak\":false,\"tl\":\"© 2026 Din Kültürü Öğrenme Platformu. Tüm hakları saklıdır.\"},\"v0\":{\"view\":\"home\",\"on\":false},\"a1\":{\"ga\":false,\"uye\":true,\"view\":\"home\",\"on\":false},\"a2\":{\"ga\":false,\"uye\":false,\"view\":\"home\",\"on\":false}}"
+  },
+  {
+   "ad": "M-altin uygulama içinden açılan seçim ekranı (Altın): “Geri dön” + dişli + Öğretmen girişi çakışmadan; telif en altta; Genel Ayarlar bölüm → liste → kapanır (seçim ekranı açık); bir geri daha → seçim ekranı kapanır, Altın ekranına dönülür, mod değişmez",
+   "ok": true,
+   "a": "{\"m\":{\"rd\":{\"x\":16,\"y\":14,\"r\":60,\"b\":58,\"w\":44,\"h\":44},\"rg\":{\"x\":68,\"y\":14,\"r\":182,\"b\":58,\"w\":114,\"h\":44},\"ro\":{\"x\":213,\"y\":14,\"r\":374,\"b\":58,\"w\":161,\"h\":44},\"cak\":false,\"tl\":\"© 2026 Din Kültürü Öğrenme Platformu. Tüm hakları saklıdır.\"},\"v0\":{\"view\":\"pdunya\",\"on\":true},\"a1\":{\"ga\":false,\"uye\":true,\"view\":\"pdunya\",\"on\":true},\"a2\":{\"ga\":false,\"uye\":false,\"view\":\"pdunya\",\"on\":true}}"
+  },
+  {
+   "ad": "M-altin2 Altın açıkken Elmas “Açık” seçimi yalnız Elmas tercihine yazılır (dk-theme light); sayfadaki Altın görünümü değişmez",
+   "ok": true,
+   "a": "{\"once\":{\"th\":\"dark\",\"pt\":\"gece\"},\"sonra\":{\"th\":\"dark\",\"pt\":\"gece\",\"ls\":\"light\",\"on\":true}}"
+  },
+  {
+   "ad": "T1 tablet 1024: Genel Ayarlar ortalı okunur genişlikte (liste ≤ 760 px, iki yandan eşit boşluk), yatay taşma yok",
+   "ok": true,
+   "a": "{\"sol\":156,\"sag\":156,\"w\":712,\"usol\":132,\"sw\":1024,\"cw\":1024}"
+  },
+  {
+   "ad": "P1 APK (sahte köprü): Sürüm bilgisinde Android paketi “62.14 (6214)” ve Android 14 köprüden okunur; Ses ve bildirimlerde Android hatırlatma ve Merak ayarları; Sorun bildir e-postası (ACTION_SENDTO) report.clvr adresine, metinde “Genel Ayarlar” modülü",
+   "ok": true,
+   "a": "{\"sv\":\"Uygulama sürümü\\n62.14\\nPlatform\\nAndroid uygulaması\\nAndroid paketi\\n62.14 (6214)\\nAndroid sürümü\\n14\\nDers içeriği\\nSürüm 1 (uygulamayla gelen)\\nBelgelerin yürürlük tarihi\\nGizlilik politikası\\n14 Aralık 2026\\nKullanım koşulları\\n14 Aralık 2026\\n\\n© 2026 Din Kültürü Öğrenme Platformu. Tüm hakları saklıdır.\",\"konu\":\"[DKAB] Öğrenci (Elmas Mod) – Ana Sayfa\",\"metin\":\"Genel Ayarlar denemesi.\\n\\n— Otomatik eklenen bilgiler —\\nBildirim türü: Uygulama hatası\\nBölüm (modül): Genel Ayarlar\\nRol: Öğrenci\\nMod: Elmas Mod\\nSınıf: 5. sınıf · 2026 Türkiye Yüzyılı Maarif Modeli (TYMM)\\nUygulama: Din Kültürü V62.14\\nAndroid: 14 (API 34)\\nCihaz: Deneme Telefon X1\\nUygulama paketi sürümü\"}"
+  },
+  {
+   "ad": "U1 Ayarlar › Verilerim: gizlilik politikası bağlantısı duruyor + yeni “Kullanım koşulları” bağlantısı; dokununca uygulama içinde (çevrimdışı) koşullar açılır, sayfa değişmez; geri tuşu Ayarlar ekranına döner",
+   "ok": true,
+   "a": "{\"v\":{\"kk\":true,\"giz\":true},\"k\":{\"ga\":true,\"k\":\"kosullar\",\"url\":\"https://dkab-deneme.test/index.html\",\"view\":\"ayar47\"},\"k2\":{\"ga\":false,\"view\":\"ayar47\",\"url\":\"https://dkab-deneme.test/index.html\"}}"
+  },
+  {
+   "ad": "W1 web: kullanim-kosullari.html ve gizlilik.html telefonda taşmadan açılır; sayfalar birbirine bağlı (koşullar → gizlilik çalışır)",
+   "ok": true,
+   "a": "{\"wr\":[{\"t\":\"Kullanım Koşulları ve Fikrî Mülkiyet Hakları — Din Kültürü ve Ahlak Bilgisi\",\"sw\":360,\"cw\":360,\"nav\":[\"gizlilik.html\",\"gizlilik.html\",\"kullanim-kosullari.html\",\"hesap-silme.html\"]},{\"t\":\"Gizlilik Politikası — Din Kültürü ve Ahlak Bilgisi\",\"sw\":360,\"cw\":360,\"nav\":[\"hesap-silme.html\",\"gizlilik.html\",\"kullanim-kosullari.html\",\"hesap-silme.html\"]},{\"t\":\"Kullanım Koşulları ve Fikrî Mülkiyet Hakları — Din Kültürü ve Ahlak Bilgisi\",\"sw\":360,\"cw\":360,\"nav\":[\"./\",\"./\",\"kullanim-kosullari.html\",\"hesap-silme.html\"]}],\"gecis\":\"/gizlilik.html\"}"
+  },
+  {
+   "ad": "Z1 sayfa hatası yok; içerik güncelleme denetimi (imzalı manifest — testte engellendi) dışında hiçbir dış istek yok (Genel Ayarlar ve belgeler çevrimdışı)",
+   "ok": true,
+   "a": "{\"HATA\":[],\"DIS\":[]}"
+  }
+ ]
+}

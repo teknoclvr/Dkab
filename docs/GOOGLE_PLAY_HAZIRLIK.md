@@ -1,127 +1,158 @@
-# Google Play'e yükleme rehberi (V62.2)
+# Google Play'e yükleme rehberi (V62.14)
 
-Bu rehber, uygulamayı Google Play'de yayımlamak için **sizin** Play Console'da yapacağınız adımları sırayla anlatır. Kod tarafında gerekenler hazır.
+Bu rehber, uygulamayı Google Play'de yayımlamak için **sizin** Play Console'da yapacağınız adımları sırayla anlatır.
+Kod tarafındaki denetimin sonucu `docs/V62.14_rapor.md` 3. bölümdedir; orada “eksik” ya da “düzeltilmeli” yazan maddeler bu rehberde de belirtildi.
+
+> **Not:** Play Console'da, Google Cloud'da ya da GitHub ayarlarında hiçbir şey yapılmadı. Aşağıdakilerin hepsi sizin yapacağınız işlemlerdir.
+
+> **V62.2 rehberinden farklar.** Aşağıdakiler artık yok, bu yüzden rehberden çıkarıldı:
+> - Google ile giriş
+> - Android otomatik yedeği (`allowBackup=false`, V62.9)
+> - Google Fonts isteği
+> - “Misafir olarak devam et” ekranı (yerine ilk açılışta takma ad + sınıf soran tanışma ekranı geldi)
+> - 15 gün koşulu: Altın Öğrenme Alanı V62.9'dan beri herkese açık.
 
 ## Hazır dosyalar
 
-| Ne | Dosya | Play Console'da nereye |
+| Ne | Dosya / adres | Play Console'da nereye |
 |---|---|---|
-| Uygulama paketi (AAB) | `apk/play/din-kulturu-v62.2.aab` (versionCode 6202, hedef API 36 / Android 16) | Test ya da Üretim › Yeni sürüm |
+| Uygulama paketi (AAB) | `apk/play/din-kulturu-v62.14.aab` — versionCode 6214, sürüm adı 62.14, hedef API 36 (Android 16), en düşük API 24 | Test ya da Üretim › Yeni sürüm |
 | Uygulama simgesi 512×512 | `docs/play/simge-512.png` | Mağaza girişi › Grafikler |
 | Tanıtım görseli 1024×500 | `docs/play/tanitim-1024x500.png` | Mağaza girişi › Grafikler |
-| Telefon ekran görüntüleri 1080×1920 (8 adet) | `docs/play/ekran/01…08-*.png` | Mağaza girişi › Telefon ekran görüntüleri |
-| Gizlilik politikası | `https://thrclvr1.github.io/Thrclvr/gizlilik.html` | Uygulama içeriği › Gizlilik politikası |
-| Hesap ve veri silme | `https://thrclvr1.github.io/Thrclvr/hesap-silme.html` | Uygulama içeriği › Veri güvenliği › Hesap silme |
+| Telefon ekran görüntüleri | `docs/play/ekran/*.png` — **V62.2 döneminden. Uygulama o zamandan beri değişti; yenilenmeli** (aşağıda) | Mağaza girişi › Telefon ekran görüntüleri |
+| Gizlilik politikası | `https://thrclvr1.github.io/Thrclvr/gizlilik.html` (adres değişmedi) | Uygulama içeriği › Gizlilik politikası |
+| Kullanım Koşulları ve Fikrî Mülkiyet Hakları (YENİ, V62.14) | `https://thrclvr1.github.io/Thrclvr/kullanim-kosullari.html` | Zorunlu alan değil. İsterseniz tam açıklamanın sonuna ya da web sitesine yazılabilir. |
+| Hesap ve veri silme | `https://thrclvr1.github.io/Thrclvr/hesap-silme.html` | Veri güvenliği › veri silme (sorulursa) |
 
-> **Önce gizlilik sayfaları yayında olmalı.** Bu iki sayfa depoda (`gizlilik.html`, `hesap-silme.html`). GitHub Pages'in yayınladığı dala (genellikle `main`) birleştirilince yukarıdaki adreslerde açılır. Play Console'a girmeden önce adresleri tarayıcıda açıp kontrol edin.
->
-> Görselleri yeniden üretmek için: `node tools/v62_1/play/magaza.js` (ekran görüntüleri) ve `python3 tools/v62_1/play/gorsel.py` (simge + tanıtım görseli).
+> **Önce sayfalar yayında olmalı.** `gizlilik.html`, `kullanim-kosullari.html` ve `hesap-silme.html` depoda duruyor. GitHub Pages'in yayınladığı dala ulaşınca yukarıdaki adreslerde açılırlar.
+> - Play Console'a girmeden önce üç adresi de tarayıcıda açıp kontrol edin.
+> - Ayrı bir politika deposu kullanıyorsanız `yayin/gizlilik-sitesi/` klasörünün içeriğini oraya kopyalayın. Bu klasörde üç sayfa var: `index.html`, `kullanim-kosullari.html`, `hesap-silme.html`.
+
+**Ekran görüntülerini yenilemek için:**
+- Ekran görüntüsü betiği: `node tools/v62_1/play/magaza.js`. V62.2 için yazıldı. V62.9'dan sonra ilk açılışta tanışma ekranı çıktığı için betiğin uyarlanması gerekebilir.
+- Simge ve tanıtım görseli: `python3 tools/v62_1/play/gorsel.py`.
+- Telefonunuzdan çekilmiş gerçek ekran görüntüleri de kullanılabilir. Play, görüntülerin uygulamayı doğru göstermesini ister.
 
 ## 1. Geliştirici hesabı
 
-1. https://play.google.com/console → Google hesabınızla kaydolun. Tek seferlik **25 $** kayıt ücreti, kimlik doğrulaması (kimlik belgesi) ve telefon doğrulaması istenir.
+1. https://play.google.com/console adresinden Google hesabınızla kaydolun. İstenenler:
+   - tek seferlik kayıt ücreti
+   - kimlik doğrulaması
+   - telefon doğrulaması
 2. Hesap türü: kendi adınıza yayımlayacaksanız **Kişisel**.
-3. **Önemli kural (kişisel hesaplar):** yeni kişisel hesaplarda uygulama Üretim'e çıkmadan önce **kapalı test** zorunludur: en az **12 test kullanıcısı** testi kabul etmiş olmalı ve test **14 gün kesintisiz** sürmeli. Sonra Play Console'dan “Üretime erişim başvurusu” yapılır. (Kurallar değişebilir; Play Console'da “Kontrol paneli” bu adımları sırayla gösterir.)
-   - Test kullanıcıları: meslektaşlarınız, öğrenci velileri vb. (Gmail adreslerini Play Console'da bir e-posta listesine eklersiniz; bu adresleri bana yazmayın.)
+3. **Kişisel hesaplarda kapalı test zorunlu:** Uygulama Üretim'e çıkmadan önce kapalı test yapılır.
+   - En az 12 test kullanıcısı katılmalı ve test 14 gün kesintisiz sürmeli. (Kurallar değişebilir; Play Console'daki Kontrol paneli adımları gösterir.)
+   - Test kullanıcılarının Gmail adreslerini Play Console'daki listeye siz eklersiniz. Bu adresleri bana yazmayın.
 
 ## 2. Uygulama oluştur
 
-Play Console › **Uygulama oluştur**:
-- Uygulama adı: **Din Kültürü ve Ahlak Bilgisi** (28 karakter; sınır 30)
-- Varsayılan dil: **Türkçe – tr-TR**
-- Uygulama / Oyun: **Uygulama** · Ücretsiz / Ücretli: **Ücretsiz**
-- Beyanlar: Geliştirici Program Politikaları ve ABD ihracat yasaları kutuları.
+- **Uygulama adı:** Örneğin “Din Kültürü ve Ahlak Bilgisi” (sınır 30 karakter). Adlar şu an üç yerde farklı:
+  - telefondaki uygulama adı: “Din Kültürü”
+  - telif satırındaki ad: “Din Kültürü Öğrenme Platformu”
+  - mağaza adı (önerilen): “Din Kültürü ve Ahlak Bilgisi”
 
-## 3. Mağaza girişi (Ana mağaza girişi)
+  Bu bir kural ihlali değildir; tek ad isterseniz söyleyin, uygulamayı ona göre değiştireyim.
+- **Varsayılan dil:** Türkçe – tr-TR.
+- **Tür:** Uygulama. **Fiyat:** Ücretsiz.
+- **Beyanlar:** Geliştirici Program Politikaları ve ABD ihracat yasaları kutuları.
 
-**Kısa açıklama** (80 karakter sınırı):
+## 3. Mağaza girişi
+
+**Kısa açıklama** (en çok 80 karakter):
 ```
 4–12. sınıf Din Kültürü: dersler, testler, oyunlar. Çevrimdışı ve reklamsız.
 ```
 
-**Tam açıklama** (4000 karakter sınırı):
+**Tam açıklama** (en çok 4000 karakter):
 ```
-Din Kültürü ve Ahlak Bilgisi dersi için 4–12. sınıf dijital öğrenme platformu. Ders kitaplarına ve öğretim programına dayalı içerik; hesap açmadan, internetsiz ve reklamsız kullanılır.
+Din Kültürü ve Ahlak Bilgisi dersi için 4–12. sınıf dijital öğrenme platformu. Öğretim programına ve ders kitaplarına dayalı içerik; hesap açmadan, internetsiz ve reklamsız kullanılır.
+
+İKİ ÖĞRENME ALANI
+• Elmas: sade ve hızlı
+• Altın: 3B okul koridorları, sınıf merkezleri, keşif haritası ve oyun dünyaları
+• İçerikler ve ilerleme kaydı iki alanda aynı
 
 DERSLERİM
 • 4’ten 12’ye kadar her sınıfın üniteleri ve konuları
 • 2026 Türkiye Yüzyılı Maarif Modeli ve 2018 programı ayrı ayrı
-• Her konuda Öğren, Pekiştir, Kendini Dene adımları: anlatım, özet, kavram kartları, mini test ve sınav
+• Her konuda Öğren, Pekiştir, Kendini Dene: anlatım, özet, kavram kartları, mini test
 
 OYUNLAR
 • Konulara bağlı etkinlik oyunları: eşleştirme, sıralama, boşluk doldurma, Çark Çevirme ve daha fazlası
-• Sınıfına ya da bütün sınıflara göre oyun bulma
 
-SURELER VE DUALAR
-• Sureler ve dualar: Arapça metin, okunuş ve meal
-• Dinleme Merkezi
-
-KALDIĞIN YERDEN DEVAM
-• Son açtığın konuya tek dokunuşla dön
-• Favori konular
-
-ALTIN YOLCULUK
-• Düzenli giriş yapan öğrenciler için görsel koleksiyon: avatarlar, çerçeveler, rozetler, renk paletleri
-• 15 gün art arda giriş yapan öğrenciye Altın Öğrenme Alanı açılır
-• Ödüller yalnız görseldir; satın alma yoktur
+SURELER VE DUALAR · DKAB MERAK KÖŞESİ
+• Arapça metin, okunuş ve meal; Dinleme Merkezi
+• Her gün bir merak sorusu (isteğe bağlı bildirim)
 
 ÖĞRETMENLER İÇİN
-• Yıllık plana göre haftalık konu listesi
-• Sınıflarım ve içerik hata bildirimi
+• Yıllık plana göre haftalık konu listesi; kendi yıllık plan dosyanı (Excel/CSV) ekleme
+• Sınıflarım ve e-postayla sorun bildirme
 
 GİZLİLİK
-• Misafir olarak, hesap açmadan kullanılabilir
-• Reklam yok, uygulama içi satın alma yok
-• Çalışma takibi ve istatistik yok; ayarlar ve ödüller yalnız telefonunuzda saklanır
-• İsterseniz uygulama içinden tamamen silebilirsiniz
+• Hesap ve giriş yok; reklam ve uygulama içi satın alma yok
+• Bütün kayıtlar yalnız telefonunda saklanır; hiçbir sunucuya gönderilmez
+• İstersen uygulama içinden yedekleyebilir ya da tamamen silebilirsin
 ```
+Mağaza metinlerinde şunları kullanmayın:
+- MEB ya da başka bir resmî kurumun logosu
+- “resmî uygulama” ifadesi
+- sınav başarısı vaadi
 
-**Grafikler:** simge, tanıtım görseli ve 8 telefon ekran görüntüsü (yukarıdaki tablo). Tablet ekran görüntüsü zorunlu değil.
+Uygulama resmî bir kurum uygulaması değildir. Bu, Play'in yanıltıcı beyan politikası açısından önemlidir.
 
-**Kategori:** Uygulama › **Eğitim**. **İletişim bilgileri:** geliştirici e-posta adresi (zorunlu; mağazada herkese görünür — ayrı bir iletişim adresi açmanız önerilir). Web sitesi isteğe bağlı: `https://thrclvr1.github.io/Thrclvr/`
+**Kategori:** Uygulama › Eğitim.
+
+**İletişim e-postası:** Zorunludur ve mağazada herkese görünür. Uygulamadaki sorun bildirme adresi (report.clvr) kullanılabilir.
 
 ## 4. Uygulama içeriği (Politika › Uygulama içeriği)
 
-| Bölüm | Yanıt |
+| Bölüm | Yanıt (koddaki duruma göre) |
 |---|---|
 | **Gizlilik politikası** | `https://thrclvr1.github.io/Thrclvr/gizlilik.html` |
-| **Reklamlar** | Hayır, reklam içermiyor |
-| **Uygulama erişimi** | “Tüm işlevler özel erişim olmadan kullanılabilir” — öğrenci ve öğretmen bölümleri Misafir olarak açılır. (Yönetici/editör alanı yalnız uygulamayı hazırlayan kişinin iç aracıdır.) İnceleme ekibi sorarsa not: “Uygulama açılınca ‘Misafir olarak devam et’e dokunun.” |
-| **İçerik derecelendirmesi** | Anketi doldurun: kategori **Eğitim / Referans**; şiddet, cinsellik, küfür, kumar, uyuşturucu: hayır; kullanıcılar birbiriyle iletişim kuramaz; konum paylaşılmaz; dijital satın alma yok. Beklenen sonuç: “Herkes / 3+”. |
-| **Hedef kitle ve içerik** | Yaş grupları: **9–12, 13–15, 16–17 ve 18+** (öğretmenler de kullanıyor). 13 yaş altı seçildiği için Google'ın **Aileler politikası** geçerli olur — uygulama buna uygun: reklam ve reklam kitaplığı yok, üçüncü taraf analiz kitaplığı yok, hesap gerekmez (Google ile giriş isteğe bağlı), konum vb. izin yok. “Çocuklara hitap eden öğeler” sorusu: Evet (eğitim içeriği). |
-| **Veri güvenliği** | Aşağıdaki 5. bölüm |
+| **Reklamlar** | Hayır, reklam içermiyor (reklam SDK'sı yok; tek kitaplık `androidx.webkit`). |
+| **Uygulama erişimi** | “Tüm işlevler özel erişim olmadan kullanılabilir.” Hesap/giriş yok. Öğretmen Modu, mod seçim ekranının sağ üstündeki “Öğretmen girişi” ile şifresiz açılır (V62.14 testinde doğrulandı). İnceleme ekibi için not: “İlk açılışta bir takma ad yazıp sınıf seçin; Öğretmen Modu için seçim ekranında sağ üstteki ‘Öğretmen girişi’ne dokunun.” |
+| **İçerik derecelendirmesi** | IARC anketini doldurun. Kategori: Eğitim / Referans. Şiddet, cinsellik, küfür, kumar, uyuşturucu: hayır. Kullanıcılar birbiriyle iletişim kuramaz, konum paylaşılmaz, dijital satın alma yok. Sonuç anketi doldurunca belli olur. |
+| **Hedef kitle ve içerik** | Yaş gruplarını siz seçersiniz. 4. sınıf öğrencisi 13 yaşın altındadır; 13 yaş altı bir grup seçerseniz Google'ın **Aileler politikası** geçerli olur. Koddaki durum bu politikayla uyumludur: reklam/analiz kitaplığı yok, hesap yok, konum ve kişi izinleri yok, kişisel veri gönderilmiyor. Dikkat edilecek iki nokta var: (1) Dinleme Merkezi'nde kullanıcı dokununca YouTube oynatıcısı açılır (`youtube-nocookie.com`); (2) sorun bildirme kullanıcının e-posta uygulamasını açar. İkisi de kullanıcının açık eylemiyle olur ve gizlilik politikasında yazılıdır. |
+| **Veri güvenliği** | 5. bölüm |
 | **Kamu / devlet uygulaması** | Hayır |
 | **Finans, sağlık, haber, VPN** | Hayır / ilgili değil |
-| **Hesap silme** | `https://thrclvr1.github.io/Thrclvr/hesap-silme.html` (uygulama içi: Profilim › Gizlilik ve verilerim) |
+| **Hesap silme** | Uygulamada hesap oluşturma yok. Form sorarsa: uygulama içinde **Ayarlar › Verilerim › Bu cihazdaki bütün verilerimi sil** (Genel Ayarlar › Gizlilik politikası › Verilerim'de de var) ve `hesap-silme.html`. |
 
 ## 5. Veri güvenliği formu
 
-V62.2'den itibaren uygulamanın **sunucusu yoktur** (Render kullanılmıyor) ve kullanım istatistiği tutulmaz:
+Koddaki durum (V62.14):
+- Sunucu, hesap, giriş, analiz ve reklam yok.
+- Kayıtlar yalnız telefonda tutulur. Android yedeği kapalı (`allowBackup=false`).
+- Uygulamadan dışarı çıkan istekler:
+  1. **Ders içeriği güncellemesi:** imzalı içerik paketi indirilir (`…/icerik/manifest.json`). Bu bir GET isteğidir ve kişisel veri taşımaz.
+  2. **Saat denetimi:** Android 13 ve sonrasında telefonun ağ saati kullanılır. Daha eski sürümlerde `google.com/generate_204` adresine bir HEAD isteği gider; kişisel veri taşımaz.
+  3. **YouTube:** Yalnız kullanıcı dokununca açılır.
+  4. **Sorun bildirme:** Kullanıcının kendi e-posta uygulaması açılır, e-postayı kullanıcı kendisi gönderir.
 
-- “Uygulamanız gerekli kullanıcı verisi türlerinden herhangi birini topluyor ya da paylaşıyor mu?” → **Hayır.**
-- Gerekçe (inceleme ekibi sorarsa):
-  - Ayarlar, sınıf, favoriler, ödüller ve Kütüphane keşifleri yalnız telefonda saklanır; geliştiriciye hiçbir veri gelmez.
-  - Android otomatik yedeği kullanıcının kendi Google hesabına gider (Google'ın “veri toplama” tanımına girmez: geliştirici erişemez).
-  - Google ile girişte seçilen e-posta adresi telefonda kalır, hiçbir yere gönderilmez.
-  - Saat kontrolü isteği (Android ağ saati / `google.com/generate_204`) ve Google Fonts yazı tipi isteği kişisel veri içermez.
-- Ayrıca: “Kullanıcılar verilerinin silinmesini isteyebilir mi” sorusu sorulursa → uygulama içi silme ve `hesap-silme.html` sayfası.
+Bu durumda koda uygun cevap şöyledir:
+- “Uygulamanız gerekli kullanıcı verisi türlerinden herhangi birini topluyor ya da paylaşıyor mu?” → **Hayır**.
+- Temkinli seçmek isterseniz sorun bildirme e-postası için şunları **isteğe bağlı** ve amacı **Uygulama işlevselliği / destek** olarak işaretleyebilirsiniz:
+  - “Kişisel bilgiler › E-posta adresi”
+  - “Uygulama bilgileri ve performans › Diğer” (e-postaya eklenen cihaz modeli ve Android sürümü)
 
-> İleride bir sunucu (V62.1'deki Render yapılandırması) yeniden açılırsa bu form güncellenmelidir: o durumda uygulama etkileşimleri, cihaz kimliği ve hata bildirimi metni “toplanıyor” olarak işaretlenir (V62.1 rehberinin 5-B bölümü, git geçmişinde).
+Karar sizindir.
+
+> `dk-anon61` adlı rastgele bir kimlik telefonda oluşabilir (V61'den kalan kod; bildirim ayarları açılınca oluşur). Hiçbir yere gönderilmez, bu yüzden “toplama” sayılmaz.
 
 ## 6. Sürüm yükleme
 
-1. **Test › Kapalı test** › parça oluşturun › test kullanıcı listesini ekleyin.
-2. **Yeni sürüm oluştur** → ilk yüklemede **Play Uygulama İmzalama**'yı kabul edin (önerilen). Sizin anahtarınız “yükleme anahtarı” olur; Google uygulamayı kendi anahtarıyla imzalar.
-3. `apk/play/din-kulturu-v62.2.aab` dosyasını yükleyin. Sürüm adı: `62.2`. Sürüm notu örneği:
-   ```
-   İlk sürüm: 4–12. sınıf dersler, testler, oyunlar, sureler ve dualar; Altın Yolculuk koleksiyonu; çevrimdışı, reklamsız, veri toplamaz.
-   ```
-4. İncelemeye gönderin (ilk inceleme birkaç gün sürebilir). 14 gün + 12 test kullanıcısı tamamlanınca **Üretim** için başvurun.
-5. Sonraki her sürüm: yeni AAB (versionCode her seferinde büyür; derleme bunu `V31.VER`'den otomatik yapar) — **aynı yükleme anahtarıyla** imzalanmalı (anahtar depoda değil; yedeğini güvenli bir yerde iki kopya tutun).
+1. **Test › Kapalı test** bölümünde bir test kanalı (parça) oluşturun ve test kullanıcı listesini ekleyin.
+2. **Yeni sürüm oluştur.** İlk yüklemede **Play Uygulama İmzalama**'yı kabul edin. Sizin anahtarınız “yükleme anahtarı” olur, Google uygulamayı kendi anahtarıyla imzalar.
+3. `apk/play/din-kulturu-v62.14.aab` dosyasını yükleyin (sürüm adı `62.14`).
+4. Yüklemeden sonra **Ön lansman raporu**nu (Google'ın test cihazlarındaki otomatik denemeler) inceleyin. Çökme ya da erişilebilirlik uyarısı varsa bana iletin.
+5. İncelemeye gönderin. Kapalı test koşulları tamamlanınca **Üretim** için başvurun.
+6. Sonraki her sürüm **aynı yükleme anahtarıyla** imzalanmalı. versionCode derlemede `V31.VER`'den kendiliğinden büyür. Anahtar depoda değil; yedeğini güvenli bir yerde iki kopya tutun.
 
 ## 7. Bilmeniz gerekenler
 
-- **Elle kurulmuş APK ile Play sürümü birbirinin üzerine kurulamaz:** Play, uygulamayı Google'ın imza anahtarıyla dağıtır. Telefonunda `apk/` klasöründeki APK kurulu olan kişi, Play sürümünü kurmadan önce eskisini kaldırmalıdır. Kaldırmadan önce Android yedeğinin alındığından emin olun (Ayarlar › Google › Yedekleme › Şimdi yedekle); veriler yeni kurulumda geri gelir. Bu, gerçek cihazda denenmedi.
-- **Google ile giriş:** APK, telefondaki hesap listesini (Android hesap seçici) kullanır; Google Cloud OAuth gerekmez. İleride sunucuda Google ile giriş (Credential Manager) açılırsa, Google Cloud'daki Android OAuth istemcisine Play Console › **Uygulama imzalama** sayfasındaki **uygulama imzalama anahtarı SHA-1** değeri de eklenmelidir (şu an kayıtlı olan, yükleme anahtarının SHA-1'i).
-- **Hedef API 36 (Android 16):** Google Play 31 Ağustos 2026'dan beri yeni uygulama ve güncellemelerde bunu istiyor. V62.1'de geri tuşu Android 13+ için yeni “öngörülü geri” yöntemine taşındı; gerçek cihazda denenmedi (bkz. rapor).
-- **İçerik:** Uygulama dinî eğitim içeriği taşır; Play politikalarına aykırı değildir. Mağaza metinlerinde sınav başarısı vaadi, resmî kurum adı/logosu (MEB vb.) kullanmayın — uygulama resmî bir kurum uygulaması değildir.
+- **Elle kurulmuş APK ile Play sürümü birbirinin üzerine kurulamaz.** Play, uygulamayı Google'ın imza anahtarıyla dağıtır.
+  - Telefonunda `apk/` klasöründeki APK kurulu olan kişi, Play sürümünü kurmadan önce eskisini kaldırmalıdır.
+  - **Android yedeği kapalı olduğu için kaldırınca veriler silinir.** Kaldırmadan önce uygulamada **Profilim › Verileri yedekle** (ya da Genel Ayarlar › Gizlilik politikası › Verilerim › Verileri yedekle) ile yedek dosyası alınmalı. Play sürümü kurulduktan sonra “Yedekten geri yükle” ile geri yüklenir.
+  - Bu yol gerçek cihazda denenmedi.
+- **Hedef API 36 (Android 16):** Hedef API 36'dır; Google Play'in yeni sürümler için istediği hedef API düzeyi zamanla yükselir, yükleme sırasında Play Console uyarır. Uygulamada yerel (native) kitaplık yok, bu yüzden 16 KB sayfa boyutu koşulu sorun çıkarmaz.
+- **İçerik hakları:** Ders anlatımları öğretim programlarına ve ders kitaplarına dayanır; sure/dua mealleri de kaynaklardan alınmıştır. Bu kaynakların hakları ilgili hak sahiplerine aittir (Kullanım Koşulları 7. madde). Müzik kayıtlarının ve seçim ekranındaki iki büyük görselin kaynağı ve lisansı depoda belgelenmemiş. Ayrıntı: `docs/V62.14_rapor.md` 3. bölüm.
