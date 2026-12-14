@@ -2,45 +2,39 @@ package tr.dkab.platform;
 
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
-import android.content.ClipData;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
 import android.net.Uri;
 import android.os.Build;
-import android.util.Base64;
-import android.webkit.WebView;
 
 import org.json.JSONObject;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.FileOutputStream;
 
 /**
- * V62.12: sunucusuz sorun bildirme. Sayfa ({@code V62.Sorun}) köprü iletileriyle çağırır:
+ * V62.12 / V62.13: sunucusuz sorun bildirme. Sayfa ({@code V62.Sorun}) köprü iletileriyle çağırır:
  * <ul>
  *   <li>{@code {tur:'cihaz'}} → Android sürümü, API düzeyi, cihaz modeli, uygulama paket sürümü (başka bilgi yok).</li>
- *   <li>{@code {tur:'eposta', alici, konu, metin, ekran}} → cihazın e-posta uygulaması (ACTION_SENDTO mailto:) alıcı, konu ve
- *       metin hazır açılır; ekran görüntüsü varsa ACTION_SEND + mailto seçicisi (yalnız e-posta uygulamaları) ile ek olarak.
- *       E-posta uygulaması yoksa {@code hata:'uygulama-yok'}. E-postayı kullanıcı gönderir; uygulama gönderildiğini bilmez.</li>
- *   <li>{@code {tur:'ekran-al'}} → yalnız kullanıcı formda “Ekran görüntüsü ekle”yi işaretleyince: WebView'in o anki görüntüsü
- *       uygulamanın özel önbelleğine (cache/sorun/ekran.jpg) yazılır, küçük önizleme sayfaya döner.</li>
- *   <li>{@code {tur:'ekran-sil'}} → dosya silinir. Uygulama her açılışta da siler.</li>
+ *   <li>{@code {tur:'eposta', alici, konu, metin}} → cihazın e-posta uygulaması (ACTION_SENDTO mailto:) alıcı, konu ve
+ *       metin hazır açılır. E-posta uygulaması yoksa {@code hata:'uygulama-yok'}. E-postayı kullanıcı gönderir; uygulama
+ *       gönderildiğini bilmez.</li>
  * </ul>
+ * V62.13: ekran görüntüsü alma ve e-postaya ekleme KALDIRILDI (köprü iletileri ekran-al/ekran-sil, ACTION_SEND eki,
+ * EkranSaglayici). Kullanıcı isterse görseli e-posta uygulamasında kendisi ekler.
  * İnternet, sunucu, izin ya da e-posta API'si kullanılmaz.
  */
 final class SorunBildir {
     private SorunBildir() {}
 
-    static File ekranDosyasi(Activity a) {
-        return new File(new File(a.getCacheDir(), "sorun"), "ekran.jpg");
-    }
-
-    static void temizle(Activity a) {
-        //noinspection ResultOfMethodCallIgnored
-        ekranDosyasi(a).delete();
+    /** V62.12'nin uygulamanın kendi önbelleğine yazdığı geçici ekran görüntüsü kaldıysa siler (yalnız bu tek dosya). */
+    static void eskiEkraniSil(Activity a) {
+        try {
+            File d = new File(a.getCacheDir(), "sorun");
+            //noinspection ResultOfMethodCallIgnored
+            new File(d, "ekran.jpg").delete();
+            //noinspection ResultOfMethodCallIgnored
+            d.delete();   // klasör boşsa kaldırılır; değilse dokunulmaz
+        } catch (Exception ignored) { }
     }
 
     static JSONObject cihaz(Activity a) throws Exception {
@@ -75,23 +69,10 @@ final class SorunBildir {
         if (metin.length() > 6000) metin = metin.substring(0, 6000);
         if (!adresGecerli(alici)) { y.put("ok", false); y.put("hata", "adres"); return y; }
 
-        Intent secici = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"));
-        if (secici.resolveActivity(a.getPackageManager()) == null) {   // manifest <queries> mailto
+        Intent i = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + Uri.encode(alici)
+                + "?subject=" + Uri.encode(konu) + "&body=" + Uri.encode(metin)));
+        if (i.resolveActivity(a.getPackageManager()) == null) {   // manifest <queries> mailto
             y.put("ok", false); y.put("hata", "uygulama-yok"); return y;
-        }
-        File f = ekranDosyasi(a);
-        Intent i;
-        if (istek.optBoolean("ekran", false) && f.isFile()) {
-            Uri u = EkranSaglayici.uri(a);
-            i = new Intent(Intent.ACTION_SEND);
-            i.setType("image/jpeg");
-            i.putExtra(Intent.EXTRA_STREAM, u);
-            i.setClipData(ClipData.newRawUri("ekran", u));
-            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            i.setSelector(secici);   // yalnız e-posta uygulamaları
-        } else {
-            i = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + Uri.encode(alici)
-                    + "?subject=" + Uri.encode(konu) + "&body=" + Uri.encode(metin)));
         }
         i.putExtra(Intent.EXTRA_EMAIL, new String[]{alici});
         i.putExtra(Intent.EXTRA_SUBJECT, konu);
@@ -104,34 +85,6 @@ final class SorunBildir {
         } catch (Exception e) {
             y.put("ok", false); y.put("hata", "acilamadi");
         }
-        return y;
-    }
-
-    /** Ana iş parçacığında çağrılmalı. */
-    static JSONObject ekranAl(Activity a, WebView web) throws Exception {
-        JSONObject y = new JSONObject();
-        y.put("tur", "ekran-al");
-        int w = web.getWidth(), h = web.getHeight();
-        if (w <= 0 || h <= 0) { y.put("ok", false); return y; }
-        Bitmap tam = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
-        web.draw(new Canvas(tam));
-        float olcek = Math.min(1f, 1080f / w);
-        Bitmap b = olcek < 1f ? Bitmap.createScaledBitmap(tam, Math.round(w * olcek), Math.round(h * olcek), true) : tam;
-        File f = ekranDosyasi(a);
-        //noinspection ResultOfMethodCallIgnored
-        f.getParentFile().mkdirs();
-        try (FileOutputStream os = new FileOutputStream(f)) {
-            b.compress(Bitmap.CompressFormat.JPEG, 82, os);
-        }
-        int kw = 240, kh = Math.max(1, Math.round(240f * h / w));
-        Bitmap k = Bitmap.createScaledBitmap(b, kw, kh, true);
-        ByteArrayOutputStream bo = new ByteArrayOutputStream();
-        k.compress(Bitmap.CompressFormat.JPEG, 70, bo);
-        y.put("ok", true);
-        y.put("onizleme", "data:image/jpeg;base64," + Base64.encodeToString(bo.toByteArray(), Base64.NO_WRAP));
-        if (k != b) k.recycle();
-        if (b != tam) b.recycle();
-        tam.recycle();
         return y;
     }
 }

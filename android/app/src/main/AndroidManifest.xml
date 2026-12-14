@@ -36,13 +36,6 @@
             </intent-filter>
         </activity>
 
-        <!-- V62.12: sorun bildirimi e-postasına eklenen tek ekran görüntüsü (salt okunur, dışa kapalı, tek seferlik izinle) -->
-        <provider
-            android:name=".EkranSaglayici"
-            android:authorities="${applicationId}.sorun"
-            android:exported="false"
-            android:grantUriPermissions="true" />
-
         <!-- V62.4: hatırlatma alarmı (yalnız uygulamanın kendi PendingIntent'i; dışa kapalı) -->
         <receiver
             android:name=".HatirlaticiAlici"

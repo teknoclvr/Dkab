@@ -1,0 +1,71 @@
+/* ===================== V62.12 (V62.13: ekran görüntüsü kuralları çıkarıldı) ===================== */
+/* 1. Oyun merkezi — KÖK NEDEN düzeltmesi: ızgara öğeleri içeriklerinin en küçük genişliğine göre büyümesin
+      (V62.11 sınıf şeridi .ao55 ızgarasını ve bütün sayfayı ≈1050 px'e genişletiyordu). */
+.ao55{grid-template-columns:minmax(0,1fr)}
+.ao55>*,.ao55-g>*,.os611-al>*{min-width:0}
+.ao55-l>*{min-width:0}
+
+/* Telefon (≤599 px): oyun kartları tek sütun, tam genişlik; simge solda, ad + açıklama + sınıf etiketi sağda */
+@media (max-width:599.98px){
+  html body .ao55-l,html body .ao56-l{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  html body .ao56-k{flex-direction:row!important;align-items:stretch!important;width:100%;min-height:96px!important}
+  html body .ao56-k .og56-r{flex:none;width:104px;height:auto;min-height:96px;border-bottom:0;border-right:1px solid color-mix(in srgb,var(--p-line,var(--line)) 80%,transparent)}
+  html body .ao56-k .og56-s{width:76px;height:54px}
+  html body .ao56-k .og56-t{flex:1 1 auto;min-width:0;justify-content:center;padding:12px 14px}
+  html body .ao56-k .og56-t b{font-size:1rem}
+  html body .ao56-k .og56-t small{font-size:.8rem}
+  .ao55-g h3{margin:0 0 10px}
+  .ao55{gap:22px}
+}
+/* Tablet (600–1023 px): iki sütun */
+@media (min-width:600px) and (max-width:1023.98px){
+  html body .ao55-l,html body .ao56-l{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+}
+/* Geniş ekran (≥1024 px): V62.11 düzeni aynen (auto-fill) */
+
+/* Sınıf seçici: telefonda dikey liste (Sınıfım, Tüm sınıflar, 4…12); yalnız seçili satır görünür, “Başka sınıf seç” ile açılır */
+.os612-ac{display:none}
+@media (max-width:699.98px){
+  .os611-al .os611-c{flex-direction:column;flex-wrap:nowrap;overflow:visible;scroll-snap-type:none;margin:0;padding:0;gap:6px}
+  .os611-al .os611-k{flex-direction:row;justify-content:space-between;align-items:center;gap:10px;width:100%;min-width:0;min-height:48px;padding:8px 14px;text-align:left;scroll-snap-align:none}
+  .os611-al .os611-k span{font-size:.95rem;white-space:normal}
+  .os611-al .os611-k small{font-size:.74rem;white-space:normal;text-align:right;flex:0 1 auto}
+  .os611-al .os611-k.on{box-shadow:0 0 0 2px var(--p-gold,#d4a94e) inset,0 6px 16px -10px color-mix(in srgb,var(--p-gold,#d4a94e) 80%,transparent)}
+  .os611-al:not(.os612-acik) .os611-k:not(.on){display:none}
+  .os612-ac{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:46px;margin:8px 0 2px;padding:8px 14px;border-radius:14px;
+    border:1px dashed color-mix(in srgb,var(--p-gold,#d4a94e) 55%,transparent);background:transparent;color:var(--p-gold-t,var(--p-gold,var(--pri)));font:600 .9rem inherit;font-family:inherit;cursor:pointer;text-align:left}
+  .os612-ac small{margin-left:auto;font-weight:500;font-size:.75rem;color:var(--p-mut,var(--mut))}
+  .os612-ac i{flex:none;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s ease}
+  .os612-acik .os612-ac i{transform:translateY(2px) rotate(-135deg)}
+  .os612-ac:focus-visible{outline:2px solid var(--p-gold,var(--pri));outline-offset:2px}
+  .os611-ust{margin-bottom:10px}
+}
+
+/* 2. Ortak sorun bildirme */
+.sb612-alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;margin:26px 0 8px;padding:14px 10px;border-top:1px dashed var(--line);color:var(--mut);font-size:.86rem;text-align:center}
+.sb612-ab,.mk612-b{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .86rem var(--sans);cursor:pointer}
+.sb612-ab:hover,.mk612-b:hover{border-color:var(--pri);color:var(--pri)}
+.sb612-ab:focus-visible,.mk612-b:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+body[data-prem39] .sb612-alt{border-color:var(--p-line);color:var(--p-mut)}
+body[data-prem39] .sb612-ab,body[data-prem39] .mk612-b{border-color:var(--p-line);background:var(--p-card);color:var(--p-ink)}
+body[data-prem39] .sb612-ab:hover,body[data-prem39] .mk612-b:hover{border-color:var(--p-gold);color:var(--p-gold-t,var(--p-gold))}
+body[data-ogrt37] .sb612-alt{border-color:var(--t37-line,var(--line));color:var(--t37-mut,var(--mut))}
+body[data-ogrt37] .sb612-ab{border-color:var(--t37-line,var(--line));background:var(--t37-card,var(--surface));color:var(--t37-ink,var(--ink))}
+.sb612-o41{margin-top:8px}
+.sb612-gir{display:inline-flex;align-items:center;gap:6px}
+.sb612-not{margin:0;font-size:.82rem;line-height:1.45;color:var(--mut)}
+.sb612-bil{margin:0;padding:10px 12px;border-radius:12px;background:var(--soft,rgba(127,127,127,.1));font-size:.84rem;line-height:1.45}
+.sb612-sn h3{margin:0 0 6px;font-size:1.05rem}
+.sb612-sn p{margin:0 0 10px;line-height:1.5}
+.sb612-ok h3{color:var(--ok,#2e9e6b)}
+.sb612-kt h3{color:var(--bad,#c0392b)}
+.sb612-kop{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.sb612-kop button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 .86rem var(--sans);cursor:pointer}
+body[data-prem39] .sb612-not{color:var(--p-mut)}
+body[data-prem39] .sb612-bil{background:color-mix(in srgb,var(--p-gold) 10%,var(--p-card2))}
+body[data-prem39] .sb612-kop button{border-color:var(--p-line);background:var(--p-card2);color:var(--p-ink)}
+body[data-prem39] .sb612-ok h3{color:var(--p-ok-t,#a6e3c4)}
+body[data-prem39] .sb612-kt h3{color:var(--p-kt-t,#f6a8a0)}
+.mk612-b{margin-left:auto}
+.sb613-gor{margin-top:2px}
+.sb51-f .sb613-gor{margin:8px 0 0}

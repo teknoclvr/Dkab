@@ -1,0 +1,212 @@
+{
+ "tarih": "2026-12-14T16:54:47.718Z",
+ "gecen": 41,
+ "toplam": 41,
+ "S": [
+  {
+   "ad": "A1 sürüm V62.13, index.html aynı; bütün veri blokları (seed-yp hazır yıllık plan dahil) V62.12 ile bayt bayt aynı; eski sürüm dosyaları/APK'lar değişmedi; HTML'de PIN, açık gmail adresi, özel anahtar yok; alıcı adresi parçalardan kurulur",
+   "ok": true,
+   "a": "{\"blok\":20,\"fark\":[],\"degisen\":[]}"
+  },
+  {
+   "ad": "A2 HTML'de etkin ekran görüntüsü kodu (köprü iletileri ekran-al/ekran-sil, önizleme, onay kutusu) ve “Çevrimiçi sürümü aç” bağlantısı yok; bilgilendirme cümlesi var",
+   "ok": true,
+   "a": "[]"
+  },
+  {
+   "ad": "A3 Android: EkranSaglayici (dosya sağlayıcı) silindi, manifest'te <provider> yok; köprüde ekran-al/ekran-sil yok; SorunBildir yalnız ACTION_SENDTO mailto (ACTION_SEND/ek/Bitmap yok); izinler aynı üç izin; mailto sorgusu duruyor",
+   "ok": true,
+   "a": "[\"android.permission.INTERNET\",\"android.permission.POST_NOTIFICATIONS\",\"android.permission.RECEIVE_BOOT_COMPLETED\"]"
+  },
+  {
+   "ad": "A4 çevrimiçi politika sayfaları silinmedi, aynı adreslerde; 8 başlık; iletişim report.clvr adresi açıkça yazılı; Google girişi, editör, ekran görüntüsü ekleme, eski sunucu yok; kullanıcı adı/GitHub yok",
+   "ok": true,
+   "a": "[]"
+  },
+  {
+   "ad": "S1 eski bildirim geçmişi güvenle temizlendi: e-posta uygulamasında açılmış/gönderilmiş 2 kayıt silindi, gönderilmemiş taslak durur (gösterilmez); ilerleme, test, puan, ödül, sorun taslağı ve oyun kayıtları değişmedi",
+   "ok": true,
+   "a": "{\"b48\":{\"v\":1,\"liste\":[{\"id\":\"b3\",\"tur\":\"oyun\",\"kategori\":\"Diğer\",\"aciklama\":\"yarım kalan\",\"tarih\":\"2026-12-03T10:00:00Z\",\"durum\":\"taslak\"}]},\"sayi\":2,\"dk2\":[],\"odul\":true,\"oyun\":true}"
+  },
+  {
+   "ad": "S2 konu sonu “İçerik hatası bildir” (Altın): ortak form; ekran görüntüsü kutusu/önizlemesi YOK; bilgilendirme cümlesi var; alıcı report.clvr",
+   "ok": true,
+   "a": "{\"n\":1,\"b\":\"İçerik hatası bildir\",\"ek\":false,\"img\":false,\"not\":\"Ekran görüntüsü paylaşmak isterseniz e-posta uygulaması açıldıktan sonra görselinizi oradan kendiniz ekleyebilirsiniz.\",\"oz\":\"Alıcıreport.clvr@gmail.comKonu[DKAB] Öğrenci (Altın Mod) – Ders İçeriğiBölüm (modül)Ders İçeriğiRolÖğrenciModAltın ModSınıf5. sınıf · 2026 Türkiye Yüzyılı Maarif Modeli (TYMM)Ünite1. ALLAH İNANCIKonuEvrendeki Düzeni Fark EtmekKonu kimliğiTPC-5-1-01İçerik bölümüAnlatımUygulamaDin Kültürü V62.13Android14 (API 34)CihazDeneme Telefon X1Uygulama paketi sürümü62.13 (6213)Ekran390×844Tarih14 Ara 2026 19:53\",\"ta\":\"\"}"
+  },
+  {
+   "ad": "S3 köprüye yalnız e-posta (ACTION_SENDTO) isteği: alıcı + konu + metin; “ekran” alanı yok, ekran-al/ekran-sil iletisi yok; metinde modül, rol, mod, sınıf, konu, sürüm, Android, model; takma ad ve “Ekran görüntüsü” satırı yok",
+   "ok": true,
+   "a": "{\"tur\":\"eposta\",\"alici\":\"report.clvr@gmail.com\",\"konu\":\"[DKAB] Öğrenci (Altın Mod) – Ders İçeriği\",\"metin\":\"İkinci paragrafta yazım hatası var.\\n\\n— Otomatik eklenen bilgiler —\\nBildirim türü: Yazım hatası\\nBölüm (modül): Ders İçeriği\\nRol: Öğrenci\\nMod: Altın Mod\\nSınıf: 5. sınıf · 2026 Türkiye Yüzyılı Maarif Modeli (TYMM)\\nÜnite: 1. ALLAH İNANCI\\nKonu: Evrendeki Düzeni Fark Etmek\\nKonu kimliği: TPC-5-1-01\\nİçerik bölümü: Anlatım\\nUygulama: Din Kültürü V62.13\\nAndroid: 14 (API 34)\\nCihaz: Deneme Telefon X1\\nUygulama paketi sürümü: 62.13 (6213)\\nEkran: 390×844\\nTarih: 14 Ara 2026 19:53\\n\"}"
+  },
+  {
+   "ad": "S4 sonuç “gönderildi” DEMEZ (“henüz gönderilmedi”); geçmiş kaydı yazılmaz (dk-bildirim48’e yeni kayıt eklenmez); taslak “Gönderdim, taslağı sil”e kadar saklı",
+   "ok": true,
+   "a": "{\"son\":\"İçerik hatası bildir\\nE-posta uygulaman açıldı\\n\\nAlıcı, konu ve metin hazır. Bildirimin henüz gönderilmedi: göndermek için e-posta uygulamasında Gönder'e dokun. Uygulama e-postanın gönderilip gönderilmediğini göremez.\\n\\nGönderdiysen taslağı silebilirsin; göndermediysen taslak bu cihazda saklanır ve for\",\"b48\":{\"v\":1,\"liste\":[{\"id\":\"b3\",\"tur\":\"oyun\",\"kategori\":\"Diğer\",\"aciklama\":\"yarım kalan\",\"tarih\":\"2026-12-03T10:00:00Z\",\"durum\":\"taslak\"}]}}"
+  },
+  {
+   "ad": "S4b “Gönderdim, taslağı sil” sonrası taslak yok",
+   "ok": true,
+   "a": "0"
+  },
+  {
+   "ad": "S5 Altın Profilim: “Bildirimlerim”/“Önceki bildirimlerim” listesi, “E-posta uygulamasında açıldı”, kayıt no, sayaç YOK; tek “Sorun bildir” girişi (ekranın altındaki ortak satır)",
+   "ok": true,
+   "a": "{\"pl\":0,\"gir\":1}"
+  },
+  {
+   "ad": "S6 Altın: her ekranda TEK “Sorun bildir” girişi (koridor tam sahne hariç; ders ekranında konu sonu girişi); gözlemci döngüsü yok",
+   "ok": true,
+   "a": "[[\"pdunya\",\"pdunya\",0,0,0],[\"psinif\",\"psinif\",1,0,0],[\"pders\",\"pders\",0,1,0],[\"poyun\",\"poyun\",1,0,0],[\"games\",\"games\",1,0,0],[\"merak627\",\"merak627\",1,0,0],[\"profil46\",\"profil46\",1,0,0],[\"ayar47\",\"ayar47\",1,0,0],[\"atlas57\",\"atlas57\",1,0,0],[\"sd\",\"sd\",1,0,0],[\"pek\",\"pek\",1,0,0],[\"dene\",\"dene\",1,0,0]]"
+  },
+  {
+   "ad": "S7 Elmas Profilim: bildirim geçmişi, “E-posta uygulamasında açıldı”, kayıt no, sayaç YOK; tek “Sorun bildir” girişi (ekranın altındaki ortak satır)",
+   "ok": true,
+   "a": "{\"pl\":0,\"gir\":1}"
+  },
+  {
+   "ad": "S8 Ayarlar › Verilerim: “önceki bildirim listen” ifadesi yok; silinecekler arasında yalnız gönderilmemiş sorun taslakları; öğretmen kayıtlarında eklenen yıllık plan dosyaları",
+   "ok": true,
+   "a": "[\"Günlük hatırlatma ve Merak Köşesi bildirimi kapanır, planlanmış hatırlatma iptal edilir.\",\"Bu cihazdaki öğretmen planları, notları ve eklediğin yıllık plan dosyaları.\",\"Sorun bildirimi taslakları\",\"Yazıp göndermediğin sorun bildirimi taslakları (önceki sürümlerden kalan gönderilmemiş bildirimler dahil). Gönderd\"]"
+  },
+  {
+   "ad": "S9 Oyunlar ekranındaki “Sorun bildir” ortak formu açar (ekran görüntüsü kutusu yok, bilgilendirme var); konu “[DKAB] Öğrenci (Elmas Mod) – Oyun Hatası”",
+   "ok": true,
+   "a": "{\"og\":{\"b\":\"Sorun bildir\",\"ek\":false,\"not\":true},\"konu\":\"[DKAB] Öğrenci (Elmas Mod) – Oyun Hatası\"}"
+  },
+  {
+   "ad": "S10 test/soru “Soruyu bildir” ortak forma bağlı (Soru Hatası, soru kimliği; ekran görüntüsü kutusu yok)",
+   "ok": true,
+   "a": "{\"b\":\"Soruyu bildir\",\"oz\":\"Alıcıreport.clvr@gmail.comKonu[DKAB] Öğrenci (Elmas Mod) – Soru HatasıBölüm (modül)Oyun Merkezi › SoruRolÖğrenciModElmas ModSınıf5. sınıf · 2026 Türkiye Yüzyılı Maarif Modeli (TYMM)Ünite1. ALLAH İNANCIKonuEvrendeki Düzeni Fark EtmekKonu kimliğiTPC-5-1-01İçerik bölümüMini TestSoru kimliğiQ-DKAB-5-0008UygulamaDin Kültürü V62.13Android14 (API 34)CihazDeneme Telefon X1Uygulama paketi sürümü62.13 (6213)Ekran390×844Tarih14 Ara 2026 19:53\",\"ek\":false}"
+  },
+  {
+   "ad": "S11 Elmas ders ekranı konu sonu girişi ortak formu açar (ekran görüntüsü kutusu yok)",
+   "ok": true,
+   "a": "{\"b\":\"İçerik hatası bildir\",\"ek\":false}"
+  },
+  {
+   "ad": "S12 Öğretmen › Araçlar › Sorun Bildir: menü ve form alanları aynen; “Bildirimlerim” listesi, “E-posta uygulamasında açıldı”, kayıt no YOK (önce ve sonra); bilgilendirme cümlesi var, ekran görüntüsü kutusu yok",
+   "ok": true,
+   "a": "{\"liste\":0,\"sonra\":0,\"not\":true}"
+  },
+  {
+   "ad": "S13 öğretmen e-postası: alıcı, konu “[DKAB] Öğretmen – Araçlar Sorunu (Haftalık plan)”, rol Öğretmen; ekran alanı yok; “henüz gönderilmedi”",
+   "ok": true,
+   "a": "[DKAB] Öğretmen – Araçlar Sorunu (Haftalık plan)"
+  },
+  {
+   "ad": "S14 web: Merak kartı “Sorun bildir” → mailto (alıcı, konu “[DKAB] Öğrenci (Elmas Mod) – Merak Köşesi”, Merak kimliği); bilgilendirme cümlesi; “henüz gönderilmedi”",
+   "ok": true,
+   "a": "{\"b\":true,\"not\":true,\"href\":\"mailto:report.clvr@gmail.com?subject=[DKAB] Öğrenci (Elmas Mod) – Merak Köşesi&body=Cevap metni eksik görünüyor.\\n\\n— Otomatik eklenen bilgiler —\\nBildirim türü: Cevap hatalı\\nBölüm (modül): Merak Köşesi \",\"son\":\"Sorun bildir\\nE-posta hazırlandı\\n\\nTarayıcın, cihazındaki e-posta uygulamasını açmayı denedi. Bildirimin henüz gönderilmed\"}"
+  },
+  {
+   "ad": "G1 (telefon) Ayarlar › Verilerim › Gizlilik politikası uygulama İÇİNDE açılır (internet kapalı, dış istek yok); 8 başlık sırayla; iletişim report.clvr; “Çevrimiçi sürümü aç” yok; Google girişi/editör/ekran görüntüsü/eski sunucu ve kod terimleri yok",
+   "ok": true,
+   "a": "{\"h\":[\"Gizlilik politikası\",\"1. Uygulama ve geliştirici bilgileri\",\"2. Hangi veriler işleniyor?\",\"3. Veriler nerede saklanıyor?\",\"4. İnternet bağlantısı ve içerik güncellemeleri\",\"5. Sorun bildirimi ve e-posta ile iletişim\",\"6. Bildirimler ve izinler\",\"7. Verilerin saklanma süresi ve silinmesi\",\"8. Kullanıcı hakları ve iletişim\"],\"link\":[\"mailto:report.clvr@gmail.com\",\"mailto:report.clvr@gmail.com\",\"#veri625\",\"mailto:report.clvr@gmail.com\"],\"dis\":[]}"
+  },
+  {
+   "ad": "G2 (tablet) Ayarlar › Verilerim › Gizlilik politikası uygulama İÇİNDE açılır (internet kapalı, dış istek yok); 8 başlık sırayla; iletişim report.clvr; “Çevrimiçi sürümü aç” yok; Google girişi/editör/ekran görüntüsü/eski sunucu ve kod terimleri yok",
+   "ok": true,
+   "a": "{\"h\":[\"Gizlilik politikası\",\"1. Uygulama ve geliştirici bilgileri\",\"2. Hangi veriler işleniyor?\",\"3. Veriler nerede saklanıyor?\",\"4. İnternet bağlantısı ve içerik güncellemeleri\",\"5. Sorun bildirimi ve e-posta ile iletişim\",\"6. Bildirimler ve izinler\",\"7. Verilerin saklanma süresi ve silinmesi\",\"8. Kullanıcı hakları ve iletişim\"],\"link\":[\"mailto:report.clvr@gmail.com\",\"mailto:report.clvr@gmail.com\",\"#veri625\",\"mailto:report.clvr@gmail.com\"],\"dis\":[]}"
+  },
+  {
+   "ad": "Y1 haftalık planda “Evet, yıllık plana göre kur” yerine “Yıllık plan” penceresi: Hazır yıllık planı kullan · Kendi yıllık planımı ekle · Eklediğim planları yönet; dokunma alanları ≥ 44 px",
+   "ok": true,
+   "a": "{\"c\":[5,\"2026\",\"2026-2027\"],\"dug\":[\"Yıllık plan: hazır plan ya da kendi planın\"],\"k\":[\"Hazır yıllık planı kullan\",\"Kendi yıllık planımı ekle\",\"Eklediğim planları yönet\"],\"kucuk\":[]}"
+  },
+  {
+   "ad": "Y2 .xlsx (resmî 5. sınıf TYMM dosyası) doğru okunur ve önce ÖNİZLENİR: dosya adı, 5. sınıf, 2026 (TYMM), 2026-2027; 37 hafta, tarihler takvim haftalarıyla eşleşti, bütün kazanım kodları bulundu; ilk hafta kazanımı dosyadaki metinle",
+   "ok": true,
+   "a": "{\"bilgi\":\"Dosya\\n2026-2027dkab5_TYMM.xlsx (xlsx)\\nSınıf\\n5. sınıf\\nProgram\\n2026 (TYMM)\\nEğitim yılı\\n2026-2027\\nİçerik\\n37 hafta · 34 haftada kazanım · 18 kazanım · 3 tatil · 3 özel hafta\",\"ilk\":\"1. hafta\\n14 Eylül – 18 Eylül · 2 saat\\n\\nÜnite1. ALLAH İNANCI\\n\\nKonuEvrendeki Mükemmel Düzen\\n\\n5.1.1Evrendeki mükemmel düzene ilişkin akıl yürütebilme\",\"hf\":37}"
+  },
+  {
+   "ad": "Y3 önizleme haftalık planı ve kayıtları DEĞİŞTİRMEZ (dosya henüz kaydedilmedi)",
+   "ok": true,
+   "a": "{\"o\":false}"
+  },
+  {
+   "ad": "Y4 “Planı kaydet”: plan kitaplığa eklenir (ad, dosya, sınıf, program, yıl, eklenme tarihi görünür); haftalık plan, notlar ve durumlar DEĞİŞMEZ",
+   "ok": true,
+   "a": "Yıllık plan\n\nEklediğim planlar 1 plan\n\nResmî plan 5\n2026-2027dkab5_TYMM.xlsx · 5. sınıf · 2026 (TYMM) · 2026-2027\nEklendi: 5 Ekim 2026 · 37 hafta\nÖnizle\nHaftalık plana uygula\nYeniden adlandır\nYeni dosyayla değiştir\nSil\n\nBir planı silmek ya da değiştirmek haftalık planını değiştirmez; haftalık plan s"
+  },
+  {
+   "ad": "Y5 CSV (ayraç “;”, tırnaklı çok satırlı hücreler) okunur; okunamayan satır (hafta bilgisi yok) ve uygulamada karşılığı olmayan kod (DKAB.5.9.9) önizlemede satır numarasıyla LİSTELENİR, sessizce atlanmaz; onay kutusu istenir",
+   "ok": true,
+   "a": "{\"ok\":[{\"r\":9,\"metin\":\"Okul gezisi notu (hafta bilgisi yok)\"}],\"es\":[\"DKAB.5.9.9\"]}"
+  },
+  {
+   "ad": "Y6 sorunlar işaretlenmeden kayıt yapılmaz (açık uyarı; kitaplık değişmez)",
+   "ok": true,
+   "a": "{\"h\":\"Kaydetmeden önce “okunamayan satırları gördüm” kutusunu işaretle.\",\"n\":1}"
+  },
+  {
+   "ad": "Y7 “Kaydet ve uygula…” önce DEĞİŞECEK HAFTALARI gösterir (1. ve 5. hafta yer değiştirdi, 7. hafta kodu yok) ve onay ister; onaydan önce haftalık plan değişmez",
+   "ok": true,
+   "a": "{\"d\":[1,5,7],\"onay\":[\"Vazgeç\",\"Evet, haftalık planı bu plana göre kur\"]}"
+  },
+  {
+   "ad": "Y8 “Vazgeç” → hiçbir şey değişmez",
+   "ok": true,
+   "a": ""
+  },
+  {
+   "ad": "Y9 onaydan sonra haftalık plan öğretmenin planına göre kurulur (1. hafta ↔ 5. hafta kazanımları yer değiştirdi); notlar, kazanım durumları ve diğer sınıfın planı DEĞİŞMEZ; plan notu “Kendi yıllık planına göre … “Benim planım””",
+   "ok": true,
+   "a": "{\"H\":{\"w1\":[\"DKAB-5-U01-O03\"],\"w5\":[\"DKAB-5-U01-O01\"],\"p1\":[\"DKAB-5-U01-O03\"],\"p5\":[\"DKAB-5-U01-O01\"],\"src\":\"benim_planim_5.csv\"},\"pn\":\"Kendi yıllık planına göre. Haftalar “Benim planım” (benim_planim_5.csv) planından dağıtıldı. Yıllık plan: hazır plan ya da kendi planın\"}"
+  },
+  {
+   "ad": "Y10 planlar arasında geçiş: “Hazır yıllık planı kullan” (onaylı) → haftalık plan ilk hâline (gömülü plan) birebir döner; eklenen planlar kitaplıkta durur; notlar aynen",
+   "ok": true,
+   "a": "{\"src6\":\"2026-2027dkab5_TYMM.xlsx\"}"
+  },
+  {
+   "ad": "Y11 “Önceki yerleşime dön” son uygulamayı geri alır (öğretmen planının yerleşimi ve etkin plan geri gelir); notlar aynen",
+   "ok": true,
+   "a": "{\"aktif\":\"Benim planım\"}"
+  },
+  {
+   "ad": "Y12 “Eklediğim planları yönet”: iki plan; her birinde ad, dosya adı, sınıf, program, yıl, eklenme tarihi; kullanılan plan işaretli; Önizle / Uygula / Yeniden adlandır / Yeni dosyayla değiştir / Sil",
+   "ok": true,
+   "a": "Yıllık plan\n\nEklediğim planlar 2 plan\n\nBenim planım\nHaftalık planda kullanılıyor\nbenim_planim_5.csv · 5. sınıf · 2026 (TYMM) · 2026-2027\nEklendi: 5 Ekim 2026 · 37 hafta · 2 kontrol notu\nÖnizle\nHaftalık plana uygula\nYeniden adlandır\nYeni dosyayla değiştir\nSil\nResmî plan 5\n2026-2027dkab5_TYMM.xlsx · 5. sınıf · 2026 (TYMM) · 2026-2027\nEklendi: 5 Ekim 2026 · 37 hafta\nÖnizle\nHaftalık plana uygula\nYenid"
+  },
+  {
+   "ad": "Y13 yeniden adlandırma ve “Yeni dosyayla değiştir”: aynı plan kimliği yeni dosyayı taşır (ad korunur); haftalık plan son UYGULANAN hâliyle kalır (yeniden uygulanana kadar değişmez)",
+   "ok": true,
+   "a": "{\"ad\":\"Benim planım (Ekim)\",\"dosya\":\"2026-2027dkab5_TYMM.xlsx\"}"
+  },
+  {
+   "ad": "Y14 kullanılan planı silmek: önce açık uyarı (haftalık plan değişmez); silince yalnız kitaplıktan gider, haftalık plan/notlar/durumlar ve uygulanan kopya durur; hazır plan silinmez",
+   "ok": true,
+   "a": "Yıllık plan\n\n“Benim planım (Ekim)” silinsin mi?\n\n2026-2027dkab5_TYMM.xlsx · 5. sınıf · 2026 (TYMM) · 2026-2027\n\nPlan yalnız kitaplıktan silinir. Bu plan şu an haftalık planında kullanılıyor; haftalık "
+  },
+  {
+   "ad": "Y15 8. sınıf 2018 dosyası (5. sınıf açıkken): doğru sınıf/program/yıl okunur (8 · 2018 · 2026-2027, 37 hafta); dosyanın sonundaki açıklama notu “okunamayan satır” olarak gösterilir; sınıf uyuşmazlığı uyarısı; kaydedilir ama bu sınıfa uygulanamaz",
+   "ok": true,
+   "a": "{\"on8\":{\"R\":[8,\"2018\",\"2026-2027\"],\"ok\":[\"Bu çerçeve yıllık plan; (1) (1) 19.09.20\"],\"hf\":37},\"yon8\":{\"t\":\"2026-2027dkab8\\n2026-2027dkab8.xlsx · 8. sınıf · 2018 programı · 2026-2027\\nEklendi: 5 Ekim 2026 · 37 hafta · 1 kontrol notu\\nÖnizle\\nBaşka sınıf/yıl\\nYeniden adlandır\\nYeni dosyayla değiştir\\nSil\",\"dis\":[\"Başka sınıf/yıl\"]}}"
+  },
+  {
+   "ad": "Y16 hatalı dosyalar açık hata iletisiyle reddedilir, kitaplık ve haftalık plan değişmez: .xls (Excel 97-2003 → “.xlsx olarak kaydet”), bozuk/rastgele .xlsx, PDF, boş CSV, resim, 5 MB üstü",
+   "ok": true,
+   "a": "{\"eski_plan.xls\":{\"ekran\":\"ekle\",\"h\":\"Bu dosya eski Excel 97-2003 (.xls) biçiminde ve bu biçim okunamıyor. Dosyayı Excel ya da Google E-Tablolar ile açıp “Excel Çalışma Kitabı (.xlsx)” olarak kaydedin, sonra o dosyayı ekleyin.\",\"n\":2},\"bozuk.xlsx\":{\"ekran\":\"ekle\",\"h\":\"Excel dosyası açılamadı: Dosya bir Excel (.xlsx) arşivi değil. Dosyayı Excel ile açıp yeniden kaydetmeyi deneyin.\",\"n\":2},\"rastgele.xlsx\":{\"ekran\":\"ekle\",\"h\":\"Dosya biçimi tanınmadı. Yıllık planı Excel (.xlsx) ya da CSV (.csv) olarak ekleyin.\",\"n\":2},\"plan.pdf\":{\"ekran\":\"ekle\",\"h\":\"Bu bir PDF dosyası. Yıllık planın Excel (.xlsx) ya da CSV hâlini ekleyin.\",\"n\":2},\"bos.csv\":{\"ekran\":\"ekle\",\"h\":\"Dosya boş: içinde okunacak satır yok. Yıllık plan dosyasını yeniden seçin.\",\"n\":2},\"resim.png\":{\"ekran\":\"ekle\",\"h\":\"Dosya biçimi tanınmadı. Yıllık planı Excel (.xlsx) ya da CSV (.csv) olarak ekleyin.\",\"n\":2},\"buyuk.xlsx\":{\"ekran\":\"ekle\",\"h\":\"Dosya çok büyük (en çok 5 MB). Yıllık plan dosyası olduğundan emin olun.\",\"n\":2}}"
+  },
+  {
+   "ad": "Y17 başlıkları tanınmayan dosya → sütun eşleştirme ekranı (dosyanın ilk satırları + başlık satırı, hafta, tarih, ünite, konu, kazanım, sınıf, program, yıl seçimi); eşleştirince 3 hafta tarihleriyle okunur, kodlar bulunur, haftasız satır KAYNAK satır numarasıyla bildirilir",
+   "ok": true,
+   "a": "{\"es\":{\"ekran\":\"esle\",\"k\":{\"bas\":2,\"hafta\":1,\"tarih\":0,\"saat\":0,\"unite\":4,\"konu\":5,\"kaz\":6,\"ac\":0,\"g\":5,\"py\":\"2026\",\"sy\":\"2026-2027\"},\"oto\":1,\"sel\":[\"bas\",\"hafta\",\"tarih\",\"saat\",\"unite\",\"konu\",\"kaz\",\"ac\",\"g\",\"py\",\"sy\"]},\"es2\":{\"ekran\":\"onizle\",\"hata\":\"\",\"w\":[[1,\"2026-09-14\",1],[2,\"2026-09-21\",1],[3,\"2026-09-28\",1]],\"ok\":[[6,\"Not: bu satırda hafta yok\"]],\"es\":[]}}"
+  },
+  {
+   "ad": "Y18 eklenen planlar kişisel yedeğe girer; yeniden açılışta planlar, etkin plan (benim_planim_5.csv) ve notlar durur; öğrenci ilerlemesi, ödüller, profil, oyun kayıtları ve öğretmen kayıtları (sınıflar, durumlar, ders planları) DEĞİŞMEDİ",
+   "ok": true,
+   "a": "{\"yed\":{\"var\":true,\"plan\":2},\"son\":{\"n\":2,\"src\":\"benim_planim_5.csv\"},\"degisenAnahtar\":[]}"
+  },
+  {
+   "ad": "Y19 tablet 1024: pencere ve önizleme yatay taşmadan çizilir",
+   "ok": true,
+   "a": "{\"ekran\":\"onizle\",\"sw\":1024,\"cw\":1024}"
+  },
+  {
+   "ad": "Z1 sayfa hatası yok; içerik güncelleme denetimi (imzalı manifest — testte engellendi) dışında hiçbir dış istek yok",
+   "ok": true,
+   "a": "{\"HATA\":[],\"DIS\":[],\"icerikDenetimi\":3}"
+  }
+ ]
+}
