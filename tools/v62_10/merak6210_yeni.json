@@ -1,0 +1,1204 @@
+{
+ "v": 1,
+ "aciklama": "V62.10 ile eklenen DKAB Merak Köşesi soruları. Cevap parçaları (c) uygulamadaki ders kitabı anlatım metninden BİREBİR alınır; t = konu kimliği, h = anlatım bölümü başlığı (konuda tek), a = alan.",
+ "sorular": [
+  {
+   "id": "MK-128",
+   "t": "TPC18-4-1-01a",
+   "h": "Tekbir: “Allahüekber”",
+   "s": "Her gün minarelerden duyduğumuz ezan hangi sözle başlar ve bu söz ne anlama gelir?",
+   "c": [
+    "“Allahüekber” sözüne tekbir denir. Anlamı “Allah en büyüktür”dür.",
+    "Her namaz vaktinde minarelerden okunan ezan da “Allahüekber” sözüyle başlar."
+   ],
+   "a": "Dinî Kavramlar"
+  },
+  {
+   "id": "MK-129",
+   "t": "TPC18-4-1-01a",
+   "h": "Bayram tekbirleri",
+   "s": "Kurban Bayramı’nda namazlardan sonra okunan tekbirin özel bir adı var mıdır?",
+   "c": [
+    "Kurban Bayramı'nda farz namazların ardından okunan tekbire teşrik tekbiri denir."
+   ],
+   "a": "İbadetler"
+  },
+  {
+   "id": "MK-130",
+   "t": "TPC18-4-1-01a",
+   "h": "Salavat: Peygamberimize selam ve dua",
+   "s": "Peygamberimizin adını duyunca “sallallahü aleyhi vesellem” deriz. Bu sözle ne dileriz?",
+   "c": [
+    "bu sözle Allah'ın ona rahmet ve esenlik vermesini dileriz."
+   ],
+   "a": "Dinî Kavramlar"
+  },
+  {
+   "id": "MK-131",
+   "t": "TPC18-4-2-03",
+   "h": "Ayet",
+   "s": "Kur’an’daki bir ayet ne kadar kısa ya da ne kadar uzun olabilir?",
+   "c": [
+    "Kimi ayet tek bir harften, kimi ise koca bir sayfadan oluşabilir.",
+    "bu işarete durak denir."
+   ]
+  },
+  {
+   "id": "MK-132",
+   "t": "TPC18-4-2-01",
+   "h": "İman nedir?",
+   "s": "“İman” kelimesi hangi anlamlara gelir?",
+   "c": [
+    "“İnanmak, doğruluğunu kabul etmek, güvende olmak” anlamına gelir.",
+    "İman aynı zamanda kulun Allah'a dayanıp güvenmesidir."
+   ]
+  },
+  {
+   "id": "MK-133",
+   "t": "TPC18-4-2-01",
+   "h": "Allah'a iman ve tevhit",
+   "s": "Tevhit ne demektir, karşıtına ne ad verilir?",
+   "c": [
+    "Allah'ın birliğine tevhit, tevhidin karşıtına şirk denir"
+   ]
+  },
+  {
+   "id": "MK-134",
+   "t": "TPC18-4-3-01",
+   "h": "Davranışlarımız bizi anlatır",
+   "s": "Ahlak dediğimiz şey tam olarak nedir?",
+   "c": [
+    "İnsanın alışkanlık hâline getirdiği iyi ya da kötü davranışlarına ahlak denir."
+   ]
+  },
+  {
+   "id": "MK-135",
+   "t": "TPC18-4-3-01",
+   "h": "İman ve güzel davranış birlikte",
+   "s": "İman yalnızca kalpte kalan bir duygu mudur?",
+   "c": [
+    "Demek ki iman yalnızca kalpte kalan bir duygu değildir; davranışlarımıza da yansır."
+   ],
+   "a": "İnanç"
+  },
+  {
+   "id": "MK-136",
+   "t": "TPC18-4-3-03",
+   "h": "Fâtiha nedir?",
+   "s": "Fâtiha suresinin adı ne anlama gelir ve kaç ayettir?",
+   "c": [
+    "Sözcük olarak “açmak, açıklığa kavuşturmak, başlamak” anlamlarına gelir.",
+    "Yedi ayettir ve namazların her rekâtında okunur."
+   ],
+   "a": "Kur'an-ı Kerim"
+  },
+  {
+   "id": "MK-137",
+   "t": "TPC18-4-5-02",
+   "h": "Kişisel temizliğin etkisi",
+   "s": "Kişisel temizlik, insanın çevresindekilerle ilişkisini nasıl etkiler?",
+   "c": [
+    "kişisel temizliğe özen göstermek insanın sosyal hayatını olumlu etkiler; çevresinde saygı görmesini ve kendine güvenini artırır."
+   ]
+  },
+  {
+   "id": "MK-138",
+   "t": "TPC18-4-4-01",
+   "h": "Doğumu ve ailesi",
+   "s": "“Muhammed” adı ne anlama gelir?",
+   "c": [
+    "Annesi Âmine'nin isteğiyle ona “Muhammed” adı verildi; bu isim “çok övülen” anlamına gelir."
+   ]
+  },
+  {
+   "id": "MK-139",
+   "t": "TPC18-4-4-01",
+   "h": "Gençlik yılları: güvenilir insan",
+   "s": "Hz. Muhammed’e gençliğinde neden “el-Emin” denirdi?",
+   "c": [
+    "Hz. Muhammed gençliğinde dürüstlüğü ve güvenilirliğiyle tanındı; insanlar eşyalarını ona emanet etmekten çekinmezdi ve ona “güvenilir” anlamına gelen “el-Emin” derlerdi."
+   ]
+  },
+  {
+   "id": "MK-140",
+   "t": "TPC18-4-4-02",
+   "h": "Medine'ye hicret",
+   "s": "Hicri takvim hangi olayla başlar?",
+   "c": [
+    "Hz. Peygamber de 622'de Mekke'den ayrılıp Medine'ye gitti. Bu olay hicri takvimin başlangıcı kabul edilir."
+   ]
+  },
+  {
+   "id": "MK-141",
+   "t": "TPC18-4-1-02",
+   "h": "İnşallah ve Maşallah",
+   "s": "“İnşallah” ile “Maşallah” arasındaki fark nedir?",
+   "c": [
+    "“İnşallah”, “Allah dilerse” demektir; ileride olmasını istediğimiz bir şey için söylenir.",
+    "“Maşallah” ise “Allah'ın dilediği oldu” anlamında, güzel bir şey gördüğümüzde söylediğimiz bir sözdür."
+   ],
+   "a": "Dinî Kavramlar"
+  },
+  {
+   "id": "MK-142",
+   "t": "TPC-5-1-01",
+   "h": "Evren ve kâinat",
+   "s": "“Kâinat” kelimesi tam olarak neyi kapsar?",
+   "c": [
+    "Kâinat, Allah'ın yarattığı varlıkların ve olayların tamamı demektir."
+   ]
+  },
+  {
+   "id": "MK-143",
+   "t": "TPC-5-1-03",
+   "h": "İnsan ile Allah arasındaki fark",
+   "s": "İnsan da görür ve işitir; peki Allah’ın görmesi ve işitmesi insanınkinden nasıl ayrılır?",
+   "c": [
+    "Allah'ın bilmesi, görmesi ve işitmesi ise sınırsızdır; O'nun bunlar için göze ya da kulağa ihtiyacı yoktur."
+   ]
+  },
+  {
+   "id": "MK-144",
+   "t": "TPC-5-2-01a",
+   "h": "Vaktinde kılınamazsa",
+   "s": "Uyuyakalıp vaktinde kılınamayan bir farz namaz ne olur?",
+   "c": [
+    "Uyku ya da unutma gibi geçerli bir mazeretle vaktinde kılınamayan farz namaz, ilk fırsatta kaza edilir; yani sonradan kılınır."
+   ],
+   "a": "İbadetler"
+  },
+  {
+   "id": "MK-145",
+   "t": "TPC-5-2-01a",
+   "h": "Vacip namazlar",
+   "s": "Bayram namazı farz mıdır, vacip midir?",
+   "c": [
+    "Ramazan ve Kurban bayramı sabahı kılınan bayram namazları ile yatsının ardından kılınan vitir namazı vaciptir."
+   ],
+   "a": "İbadetler"
+  },
+  {
+   "id": "MK-146",
+   "t": "TPC-5-2-02",
+   "h": "Önce hazırlık",
+   "s": "Namaza başlamadan önce yerine getirilen şartlara neden “namazın dışındaki farzlar” denir?",
+   "c": [
+    "namaza başlamadan önce altı hazırlık şartı yerine getirilir. Bunlara namazın dışındaki farzlar da denir."
+   ],
+   "a": "İbadetler"
+  },
+  {
+   "id": "MK-147",
+   "t": "TPC-5-2-02",
+   "h": "Abdest",
+   "s": "Abdestin kaç farzı vardır ve bunlar nelerdir?",
+   "c": [
+    "Abdestin dört farzı vardır: yüzü yıkamak, elleri ve kolları dirseklerle birlikte yıkamak, başı mesh etmek, ayakları topuklarla birlikte yıkamak."
+   ],
+   "a": "İbadetler"
+  },
+  {
+   "id": "MK-148",
+   "t": "TPC-5-2-05",
+   "h": "Çocukların ilk öğrendiği dualardan biri",
+   "s": "Tahiyyat duası namazın hangi anında okunur ve hangi sözle biter?",
+   "c": [
+    "Namazlarda oturduğumuz zaman, yani son oturuşta (kadeiahire) okunur. Dua, kelime-i şehadet ile biter."
+   ],
+   "a": "İbadetler"
+  },
+  {
+   "id": "MK-149",
+   "t": "TPC-5-3-02",
+   "h": "1. İyiye, doğruya ve güzele yönlendirir",
+   "s": "Doğruyu söylemek ve çevreyi kirletmemek gibi güzel davranışlara Kur’an’da hangi ad verilir?",
+   "c": [
+    "Bu davranışların hepsine Kur'an'da salih amel denir ve salih amel işleyenler övülür."
+   ],
+   "a": "Kur'an-ı Kerim"
+  },
+  {
+   "id": "MK-150",
+   "t": "TPC-5-3-03",
+   "h": "Kur'an neleri anlatır?",
+   "s": "Kur’an’ın ana konuları kaç başlıkta toplanabilir?",
+   "c": [
+    "Kur'an'ın ana konularını beş başlıkta toplayabiliriz: inanç, ibadet, ahlak, sosyal hayat ve kıssalar."
+   ],
+   "a": "Kur'an-ı Kerim"
+  },
+  {
+   "id": "MK-151",
+   "t": "TPC-5-3-04",
+   "h": "Kevser suresi",
+   "s": "Kur’an’ın en kısa suresi hangisidir ve kaç ayettir?",
+   "c": [
+    "Kevser suresi üç ayettir ve Kur'an'ın en kısa suresidir."
+   ],
+   "a": "Kur'an-ı Kerim"
+  },
+  {
+   "id": "MK-152",
+   "t": "TPC-5-4-02",
+   "h": "Kıssadan hisse",
+   "s": "“Kıssadan hisse çıkarmak” deyimi ne anlatır?",
+   "c": [
+    "“Böyle yapmasaydı ne olurdu?” diye sorarız ve olaydan kendimize pay çıkarırız. Dilimizdeki “kıssadan hisse çıkarmak” deyimi tam da buradan gelir."
+   ],
+   "a": "Peygamberler Tarihi"
+  },
+  {
+   "id": "MK-153",
+   "t": "TPC-5-4-02",
+   "h": "Ülülazm peygamberler",
+   "s": "Ülülazm peygamberler kimlerdir ve neden bu adla anılırlar?",
+   "c": [
+    "çünkü onlar çağrı yaparken büyük bir sabır göstermiş ve tevhit için ağır bir mücadele vermiştir. Bu beş büyük peygambere ülülazm denir.",
+    "Sırayla: Nuh, İbrahim, Musa, İsa ve son peygamber Hz. Muhammed (s.a.v.)."
+   ],
+   "a": "Peygamberler Tarihi"
+  },
+  {
+   "id": "MK-154",
+   "t": "TPC-5-5-03",
+   "h": "Mescid-i Aksa",
+   "s": "Müslümanların namazda yöneldiği ilk yer neresiydi?",
+   "c": [
+    "Kudüs'te bulunan Beytülmakdis, yani Mescid-i Aksa, Müslümanların namazda yöneldiği ilk yerdi."
+   ],
+   "a": "İslam Medeniyeti"
+  },
+  {
+   "id": "MK-155",
+   "t": "TPC-6-2-01",
+   "h": "Ramazan ayı",
+   "s": "“Ramazan” kelimesinin bir yağmurla ilgisi olabilir mi?",
+   "c": [
+    "Bazı görüşlere göre “ramazan” sözcüğü, yaz sonunda ve güzün başında yağıp yeryüzünü tozdan temizleyen yağmuru anlatan bir sözcükten türemiştir; bu da ayın insanı arındıran yönüyle ilişkilendirilir."
+   ],
+   "a": "İbadetler"
+  },
+  {
+   "id": "MK-156",
+   "t": "TPC-6-2-01",
+   "h": "Orucun tanımı",
+   "s": "“Oruç” kelimesi sözlükte ne anlama gelir?",
+   "c": [
+    "Oruç, sözlükte “bir şeyden uzak durmak, kendini tutmak” anlamına gelir."
+   ],
+   "a": "İbadetler"
+  },
+  {
+   "id": "MK-157",
+   "t": "TPC-6-2-02",
+   "h": "Mukabele",
+   "s": "Ramazan’da camilerde yapılan “mukabele” nasıl bir okumadır?",
+   "c": [
+    "Mukabele, Kur'an'ın bir kişi tarafından okunurken dinleyenlerin de ayetleri kendi mushaflarından izlemesidir."
+   ],
+   "a": "İbadetler"
+  },
+  {
+   "id": "MK-158",
+   "t": "TPC-6-2-02",
+   "h": "Fitre",
+   "s": "Fitrenin miktarı neye göre belirlenir?",
+   "c": [
+    "Miktarı, bir kişinin bir günlük yiyeceğinin parasal karşılığına göre belirlenir.",
+    "Fitreye “fıtır sadakası” da denir."
+   ],
+   "a": "İbadetler"
+  },
+  {
+   "id": "MK-159",
+   "t": "TPC-6-3-05",
+   "h": "Kunut nedir?",
+   "s": "Kunut duaları hangi namazda okunur?",
+   "c": [
+    "Kunut duaları, yatsı namazından sonra kılınan vitir namazının son rekâtında okunur."
+   ],
+   "a": "İbadetler"
+  },
+  {
+   "id": "MK-160",
+   "t": "TPC-6-1-01",
+   "h": "Peygamber ne demektir?",
+   "s": "“Peygamber” sözcüğü hangi dilden gelir ve ne anlama gelir?",
+   "c": [
+    "“Peygamber” sözcüğü Farsça kökenlidir ve sözlükte “haber getiren” anlamına gelir."
+   ]
+  },
+  {
+   "id": "MK-161",
+   "t": "TPC-6-1-01",
+   "h": "Nebi ve resul",
+   "s": "Kur’an’da peygamber için kullanılan “resul” ve “nebi” kelimeleri ne anlama gelir?",
+   "c": [
+    "Resul “elçi”, nebi “haberci” anlamına gelir."
+   ]
+  },
+  {
+   "id": "MK-162",
+   "t": "TPC-6-1-03",
+   "h": "Suhuf sayfaları",
+   "s": "Bazı peygamberlere kitap yerine gönderilen sayfalara ne ad verilir?",
+   "c": [
+    "Allah bazı peygamberlere kitap dışında sayfalar da göndermiştir; bunlara suhuf denir."
+   ]
+  },
+  {
+   "id": "MK-163",
+   "t": "TPC-6-1-03",
+   "h": "Dört büyük kitap",
+   "s": "Zebur hangi peygambere indirilmiştir ve içinde neler bulunur?",
+   "c": [
+    "Zebur, Hz. Davud'a indirilmiştir ve içinde dualar bulunur; dili İbranicedir ve Tevrat'tan sonra gönderilmiştir."
+   ]
+  },
+  {
+   "id": "MK-164",
+   "t": "TPC-6-3-01",
+   "h": "Doğruluk",
+   "s": "Doğru sözlü olmak yalnızca yalan söylememek midir?",
+   "c": [
+    "Yani doğru sözlü olmak yalnızca yalan söylememek değil, yaptıklarımızda ve niyetimizde de içten olmaktır."
+   ],
+   "a": "Ahlak ve Değerler"
+  },
+  {
+   "id": "MK-165",
+   "t": "TPC-6-3-02",
+   "h": "Vicdan, şefkat ve sevgi",
+   "s": "Merhametli olmak, kendimizi başkasının yerine koymamızı nasıl etkiler?",
+   "c": [
+    "Bu durum empati becerisini, yani kendini karşısındakinin yerine koyabilmeyi geliştirir; kaba ve kırıcı davranışları azaltır."
+   ],
+   "a": "Ahlak ve Değerler"
+  },
+  {
+   "id": "MK-166",
+   "t": "TPC-6-3-03",
+   "h": "Edep, adap ve nezaket",
+   "s": "“Adap” ile “edep” arasında nasıl bir ilişki vardır?",
+   "c": [
+    "Adap, edep sözcüğünün çoğuludur. Edep, bir toplumda gelenek ve kural hâline gelmiş güzel davranışlar demektir."
+   ],
+   "a": "Ahlak ve Değerler"
+  },
+  {
+   "id": "MK-167",
+   "t": "TPC-6-3-04",
+   "h": "Bir toprağı vatan yapan nedir?",
+   "s": "Bir toprak parçasını vatan yapan nedir?",
+   "c": [
+    "Bir toprak parçası, üzerinde yaşayan insanların duyguları, anıları ve ortak değerleriyle vatana dönüşür."
+   ],
+   "a": "Ahlak ve Değerler"
+  },
+  {
+   "id": "MK-168",
+   "t": "TPC-7-1-01",
+   "h": "Her şey gözle görülmez",
+   "s": "Bir şeyin var olduğuna inanmak için onu mutlaka görmek gerekir mi?",
+   "c": [
+    "Bir şeyin var olduğuna inanmak için onu mutlaka görmek gerekmez.",
+    "çok uzaktaki bir yıldızı ya da bir mikrobu çıplak gözle göremeyiz."
+   ],
+   "a": "İnanç"
+  },
+  {
+   "id": "MK-169",
+   "t": "TPC-7-1-01",
+   "h": "Gayb",
+   "s": "“Gayb” kavramı neyi anlatır; gelecekte olacak olaylar da gayba girer mi?",
+   "c": [
+    "Gayb sözlükte göz önünde olmayan, gizli kalan âlem demektir; gelecekte olacak olaylar da gayb sayılır."
+   ],
+   "a": "İnanç"
+  },
+  {
+   "id": "MK-170",
+   "t": "TPC-7-1-02",
+   "h": "Ahiret nedir?",
+   "s": "“Ahiret” kelimesi sözlükte ne anlama gelir?",
+   "c": [
+    "Ahiret sözlükte “son, sonra olan ve son gün” demektir."
+   ],
+   "a": "İnanç"
+  },
+  {
+   "id": "MK-171",
+   "t": "TPC-7-1-04",
+   "h": "Nâs suresi",
+   "s": "Felak ve Nâs surelerine birlikte verilen “Muavvizeteyn” adı ne demektir?",
+   "c": [
+    "Felak suresiyle birlikte “Muavvizeteyn” adı verilir; bu ad, Allah'a sığınmak için okunan iki sure anlamındadır."
+   ],
+   "a": "Kur'an-ı Kerim"
+  },
+  {
+   "id": "MK-172",
+   "t": "TPC-7-2-01",
+   "h": "Ziyaret etmek, yönelmek",
+   "s": "“Hac” kelimesi Arapçada ne anlama gelir?",
+   "c": [
+    "Hac sözcüğü Arapçada “gitmek, yönelmek, ziyaret etmek” anlamına gelir."
+   ],
+   "a": "İbadetler"
+  },
+  {
+   "id": "MK-173",
+   "t": "TPC-7-2-01",
+   "h": "Tavaf, say ve vakfe",
+   "s": "Haccın farz kısmı olan “vakfe” nedir?",
+   "c": [
+    "Vakfe, Arife günü Arafat'ta belirli bir süre beklemektir ve haccın farz kısmıdır"
+   ],
+   "a": "İbadetler"
+  },
+  {
+   "id": "MK-174",
+   "t": "TPC-7-2-01",
+   "h": "Temel kavramlar",
+   "s": "Hacıların ihramdayken uyması gereken bazı yasaklar nelerdir?",
+   "c": [
+    "İhram yasakları arasında hayvanlara ve bitkilere zarar vermemek, kötü söz söylememek, kavga etmemek, tırnak kesmemek ve parfüm kullanmamak vardır."
+   ],
+   "a": "İbadetler"
+  },
+  {
+   "id": "MK-175",
+   "t": "TPC-7-2-02",
+   "h": "Kurban nedir?",
+   "s": "“Kurban” kelimesi sözlükte ne demektir?",
+   "c": [
+    "Kurban sözlükte “kendisiyle Allah'a yaklaşılan şey” demektir."
+   ],
+   "a": "İbadetler"
+  },
+  {
+   "id": "MK-176",
+   "t": "TPC-7-2-02",
+   "h": "Hangi hayvanlar, nasıl kesilir?",
+   "s": "Bir sığır ya da deve kurbanına kaç kişi ortak olabilir?",
+   "c": [
+    "Koyun ve keçi bir kişi adına, sığır, manda ve deve ise yedi kişiye kadar ortaklaşa kesilebilir."
+   ],
+   "a": "İbadetler"
+  },
+  {
+   "id": "MK-177",
+   "t": "TPC-7-2-03",
+   "h": "Hacı kapısı ve dönüş",
+   "s": "“Hacı kapısı” geleneği nedir?",
+   "c": [
+    "Yurdumuzun bazı bölgelerinde hacca gidecek kişinin ailesi evin dış kapısını dinî desenlerle boyar; buna “hacı kapısı” denir."
+   ],
+   "a": "Din ve Kültür"
+  },
+  {
+   "id": "MK-178",
+   "t": "TPC-7-5-03",
+   "h": "Hristiyanlık nedir?",
+   "s": "Hz. İsa’ya yardım etmek için seçilen kişilere ne ad verilir?",
+   "c": [
+    "kendisine yardım etmeleri için on iki kişi seçmiş, bunlara havari denmiştir."
+   ],
+   "a": "Dünya Dinleri"
+  },
+  {
+   "id": "MK-179",
+   "t": "TPC-7-5-02",
+   "h": "Kutsal metinler",
+   "s": "Yahudilerin kutsal metni Tanah kaç bölümden oluşur?",
+   "c": [
+    "Yazılı kısım olan Tanah, yirmi dört kitaptan oluşur ve üç bölümdür: Tora (Tevrat), Neviim ve Ketuvim."
+   ],
+   "a": "Dünya Dinleri"
+  },
+  {
+   "id": "MK-180",
+   "t": "TPC-7-3-01",
+   "h": "Aynı fotoğraf, farklı yorumlar",
+   "s": "Aynı metni okuyan iki kişi neden farklı yorumlar yapabilir?",
+   "c": [
+    "Çünkü insanlar olayları kendi bilgileri, tecrübeleri ve bakış açılarıyla değerlendirir."
+   ],
+   "a": "İslam Düşüncesi"
+  },
+  {
+   "id": "MK-181",
+   "t": "TPC18-8-1-01",
+   "h": "Kader–kaza farkı: bir örnek",
+   "s": "Kader ile kaza arasındaki farkı yer çekimiyle nasıl açıklayabiliriz?",
+   "c": [
+    "Yer çekimi kuvvetinin bulunması ve nasıl işleyeceğinin belirlenmiş olması kaderle ilgilidir.",
+    "Yani kader plan ve ölçü, kaza ise o planın gerçekleştirilmesidir."
+   ],
+   "a": "İnanç"
+  },
+  {
+   "id": "MK-182",
+   "t": "TPC18-8-1-01",
+   "h": "Kader nedir?",
+   "s": "“Kader” kelimesi sözlükte hangi anlamlara gelir?",
+   "c": [
+    "Kader sözlükte güç yetirmek, ölçüyle yapmak, biçimlendirmek, planlamak ve karşılaştırmak anlamlarına gelir."
+   ],
+   "a": "İnanç"
+  },
+  {
+   "id": "MK-183",
+   "t": "TPC18-8-1-03",
+   "h": "Ömür ve ecel",
+   "s": "Ömür ile ecel arasındaki fark nedir?",
+   "c": [
+    "Canlıların doğumundan ölümüne kadar geçen sınırlı zaman dilimine ömür denir. Ömrün sona erdiği ana ise ecel denir.",
+    "son kum tanesinin düştüğü an eceldir."
+   ],
+   "a": "İnanç"
+  },
+  {
+   "id": "MK-184",
+   "t": "TPC18-8-1-03",
+   "h": "Halk dilindeki ifadeler",
+   "s": "“Alın yazım buymuş” demek ne zaman yanlış bir kader anlayışına yol açar?",
+   "c": [
+    "“Alın yazım buymuş, talihim karaymış” gibi kalıplar sorumluluktan kaçmak için kullanıldığında yanlış kader anlayışına yol açar."
+   ],
+   "a": "İnanç"
+  },
+  {
+   "id": "MK-185",
+   "t": "TPC18-8-1-02",
+   "h": "Cüzi irade",
+   "s": "Ders çalışıp çalışmamaya karar vermek hangi irade ile ilgilidir?",
+   "c": [
+    "Bir öğrencinin ders çalışıp çalışmamaya, doğruyu söylemeye ya da yalan söylemeye karar vermesi cüzi iradeyle ilgilidir."
+   ],
+   "a": "İnanç"
+  },
+  {
+   "id": "MK-186",
+   "t": "TPC18-8-2-02",
+   "h": "Neden gönüllülüğe bırakılmadı?",
+   "s": "Zekât neden yalnızca isteğe bağlı bir bağış olarak bırakılmamıştır?",
+   "c": [
+    "Böylece yoksulun payı kişinin keyfine bırakılmamış, düzenli ve güvenilir bir yardımlaşma sistemi oluşturulmuştur."
+   ],
+   "a": "İbadetler"
+  },
+  {
+   "id": "MK-187",
+   "t": "TPC18-8-2-02",
+   "h": "Zekât kimlere farzdır? Nisap",
+   "s": "Zekât hesaplanırken evin, yiyeceğin ve eğitimin masrafları da hesaba katılır mı?",
+   "c": [
+    "temel gereksinimleri bu hesabın dışındadır; yalnızca asıl ihtiyaçtan artan mal zekâta konu olur."
+   ],
+   "a": "İbadetler"
+  },
+  {
+   "id": "MK-188",
+   "t": "TPC18-8-2-02",
+   "h": "Hangi mallardan, ne kadar?",
+   "s": "Tarım ürünlerinden verilen zekâta ne ad verilir ve oranı neye göre değişir?",
+   "c": [
+    "Tarım ürünlerinde sulama ve gübreleme gibi masraf yoksa ürünün onda biri, masraf varsa yirmide biri hasat sırasında verilir; buna öşür denir."
+   ],
+   "a": "İbadetler"
+  },
+  {
+   "id": "MK-189",
+   "t": "TPC18-8-3-02",
+   "h": "Dinin amacı: huzurlu birey, huzurlu toplum",
+   "s": "Dinin temel hedefi nedir?",
+   "c": [
+    "Dinin hedefi, kişinin de toplumun da huzurlu ve mutlu olmasıdır."
+   ],
+   "a": "Din ve Toplum"
+  },
+  {
+   "id": "MK-190",
+   "t": "TPC18-8-3-03",
+   "h": "Yusuf kimdir?",
+   "s": "Hz. Yusuf’un hayatını anlatan kıssa nasıl nitelenir?",
+   "c": [
+    "Hayatını anlatan kıssa “kıssaların en güzeli” diye nitelenir ve birçok ders içerir."
+   ],
+   "a": "Peygamberler Tarihi"
+  },
+  {
+   "id": "MK-191",
+   "t": "TPC18-8-4-02",
+   "h": "Affetmek zayıflık değildir",
+   "s": "Affetmek, hakkımızdan vazgeçmek anlamına mı gelir?",
+   "c": [
+    "Affetmek, kötülüklere karşı hakkından vazgeçmek değildir; hakkını kin, nefret ve intikam duygularından arınmış olarak aramaktır."
+   ],
+   "a": "Ahlak ve Değerler"
+  },
+  {
+   "id": "MK-192",
+   "t": "TPC18-8-4-05",
+   "h": "Hakkı gözetmek ve cesaret",
+   "s": "Her cesaret övülmeye değer midir?",
+   "c": [
+    "Üstelik cesaret kibirden değil, bilgiden ve adaletten beslenmelidir. Gösteriş amaçlı ya da sınırı aşan bir cesaret öfkeye dönüşebilir"
+   ],
+   "a": "Ahlak ve Değerler"
+  },
+  {
+   "id": "MK-193",
+   "t": "TPC18-8-5-01",
+   "h": "Kur'an nedir?",
+   "s": "“Kur’an” kelimesi hangi köklerden gelir?",
+   "c": [
+    "Kur'an kelimesi toplamak, okumak ve bir araya getirmek köklerinden gelir."
+   ],
+   "a": "Kur'an-ı Kerim"
+  },
+  {
+   "id": "MK-194",
+   "t": "TPC-9-1-01",
+   "h": "Yaratılış amacı sorusu",
+   "s": "Kur’an’a göre insanın yeryüzündeki görevi hangi üç kavramla özetlenebilir?",
+   "c": [
+    "Evrendeki bütün varlıkların bir görevi olduğunu düşünürsek insanın görevi nedir?",
+    "Kur'an'ın verdiği cevap, kulluk, imar ve sorumluluk üçlüsüdür."
+   ],
+   "a": "İnanç"
+  },
+  {
+   "id": "MK-195",
+   "t": "TPC-9-1-03",
+   "h": "Dua nedir?",
+   "s": "Dua yalnızca dünyalık isteklerde bulunmak mıdır?",
+   "c": [
+    "Dua yalnızca dünyevi istekleri değil, aynı zamanda hidayet, bağışlanma ve iyilik talebini de içerir."
+   ],
+   "a": "İbadetler"
+  },
+  {
+   "id": "MK-196",
+   "t": "TPC-9-1-03",
+   "h": "Dua ile ibadet ilişkisi",
+   "s": "Duanın amacı yalnızca bir isteğin gerçekleşmesi midir?",
+   "c": [
+    "Duanın amacı yalnızca isteği gerçekleştirmek değil, insanın Allah'la bağını güçlendirmesidir."
+   ],
+   "a": "İbadetler"
+  },
+  {
+   "id": "MK-197",
+   "t": "TPC-10-1-02",
+   "h": "Âlem kavramının kullanımları",
+   "s": "“Âlem” kelimesi yalnızca bütün evreni mi anlatır?",
+   "c": [
+    "Âlem kavramı yalnızca bütün varlıkları değil, belirli varlık türlerinin tamamını da anlatmak için kullanılabilir: hayvanlar âlemi, bitkiler âlemi, cansızlar âlemi, insanlar âlemi gibi."
+   ],
+   "a": "İnanç"
+  },
+  {
+   "id": "MK-198",
+   "t": "TPC-9-2-04",
+   "h": "Bakara suresi",
+   "s": "Kur’an’ın en uzun suresi hangisidir ve adı ne anlama gelir?",
+   "c": [
+    "Bakara suresi Medine döneminde inmiştir ve 286 ayetle Kur'an'ın en uzun suresidir.",
+    "Adını, 67–73. ayetlerde geçen “bakara”, yani inek sözcüğünden alır"
+   ],
+   "a": "Kur'an-ı Kerim"
+  },
+  {
+   "id": "MK-199",
+   "t": "TPC-9-2-02",
+   "h": "Bütünlük ilkesi",
+   "s": "İman esasları birbirinden bağımsız mı düşünülmelidir?",
+   "c": [
+    "Esasları ayrı ayrı değil birlikte düşün: Allah'a iman melek, kitap ve peygamber inancıyla tamamlanır"
+   ],
+   "a": "İnanç"
+  },
+  {
+   "id": "MK-200",
+   "t": "TPC-9-3-03",
+   "h": "Takva ve tevazu",
+   "s": "Tevazu sahibi bir insan neden kibirlenmez?",
+   "c": [
+    "Tevazu ise alçakgönüllülük ve kibirden uzaklıktır: her şeyi yaratan ve yaşatanın Allah olduğunu bilen kişi kibirlenmez, nimetlere şükreder."
+   ],
+   "a": "Ahlak ve Değerler"
+  },
+  {
+   "id": "MK-201",
+   "t": "TPC-9-4-03",
+   "h": "Yardımseverlik",
+   "s": "Yardımseverlik yalnızca para vermek midir?",
+   "c": [
+    "Yardım yalnızca para vermek değildir: güler yüz göstermek, bilgi paylaşmak, ihtiyaç sahibine zaman ayırmak, hastayı ziyaret etmek ve yolda kalmışa yol göstermek de yardımseverliktir."
+   ],
+   "a": "Ahlak ve Değerler"
+  },
+  {
+   "id": "MK-202",
+   "t": "TPC-9-4-03",
+   "h": "Üç değerin birbirine bağı",
+   "s": "Dürüstlük, yardımseverlik ve sabır birbirine nasıl bağlıdır?",
+   "c": [
+    "Dürüstlük güven doğurur, güven yardımlaşmayı mümkün kılar, yardımlaşmanın sürekliliği ise sabırla sağlanır."
+   ],
+   "a": "Ahlak ve Değerler"
+  },
+  {
+   "id": "MK-203",
+   "t": "TPC-9-4-04",
+   "h": "Hak ve sorumluluk",
+   "s": "Yoksula verilen yardım neden “iyilik” değil de “hak” olarak anılır?",
+   "c": [
+    "Akraba, yoksul ve yolcuya verilenler “iyilik” değil, “hak” olarak anılır.",
+    "Böyle düşünen kişi yardım ederken karşısındakini küçük düşürmez, çünkü onun hakkını teslim ettiğini bilir."
+   ],
+   "a": "Ahlak ve Değerler"
+  },
+  {
+   "id": "MK-204",
+   "t": "TPC-9-5-04",
+   "h": "Ahzab 45–46: beş sıfat",
+   "s": "Hz. Peygamber’in “müjdeci” ve “uyarıcı” sıfatları ne anlatır?",
+   "c": [
+    "müjdeci (iman edenlere ebedî mutluluğu haber veren), uyarıcı (inkâr ve isyan edenleri ilahi azaba karşı uyaran)"
+   ],
+   "a": "Peygamberler Tarihi"
+  },
+  {
+   "id": "MK-205",
+   "t": "TPC-9-1-02",
+   "h": "Bilgi edinme yolları",
+   "s": "Duyular ve akıl her konuda kesin bilgiye ulaştırabilir mi?",
+   "c": [
+    "Fakat duyu ve aklın sınırı vardır: Yaratıcının varlığı, ahiret, ibadetlerin nasıl yapılacağı gibi konularda insanın yalnızca duyu ve aklıyla kesin bilgiye ulaşması mümkün değildir."
+   ],
+   "a": "İslam Düşüncesi"
+  },
+  {
+   "id": "MK-206",
+   "t": "TPC-9-1-02",
+   "h": "Doğru bilgi için üç soru",
+   "s": "Dinî bir bilginin doğru olup olmadığını anlamak için hangi soruları sorabiliriz?",
+   "c": [
+    "Kaynağı kim ve güvenilir mi? Akla ve duyulara aykırı mı, uygun mu?"
+   ],
+   "a": "İslam Düşüncesi"
+  },
+  {
+   "id": "MK-207",
+   "t": "TPC-9-2-01",
+   "h": "İman: tasdik ve güven",
+   "s": "Allah’ın isimlerinden biri olan “Mü’min” ne anlama gelir?",
+   "c": [
+    "Mümin sözcüğü Allah'ın isimlerinden biri olarak da anılır ve “güvence veren, kullarını tehlikeden koruyan” anlamında açıklanır."
+   ],
+   "a": "İnanç"
+  },
+  {
+   "id": "MK-208",
+   "t": "TPC-10-3-04",
+   "h": "Yasaklananlar: fahşa, münker, bağy",
+   "s": "“Münker” kavramı hangi tür davranışları anlatır?",
+   "c": [
+    "Münker, akıl ve sağduyunun çirkin bulduğu, toplumun yadırgadığı tutumları anlatır."
+   ],
+   "a": "Ahlak ve Değerler"
+  },
+  {
+   "id": "MK-209",
+   "t": "TPC-10-5-03",
+   "h": "Ayetin mesajı: Ey insanlar!",
+   "s": "İnsanların farklı kavim ve milletlere ayrılmasının amacı nedir?",
+   "c": [
+    "Yani kabile ve millet farkı birbirini inkâr etmek, görmezden gelmek ya da kavga etmek için değil, tanışmak, yardımlaşmak ve dayanışmak için"
+   ],
+   "a": "Din ve Toplum"
+  },
+  {
+   "id": "MK-210",
+   "t": "TPC-10-1-01",
+   "h": "Bilgi ve ilim",
+   "s": "İslam kültüründe “ilim” yalnızca dinî bilgiyi mi kapsar?",
+   "c": [
+    "İslam kültüründe ilim yalnızca dinî bilgiyi değil, doğruluğu temellendirilen her bilgiyi kapsayacak şekilde anlaşılmıştır."
+   ],
+   "a": "İslam Düşüncesi"
+  },
+  {
+   "id": "MK-211",
+   "t": "TPC-10-1-01",
+   "h": "Merak: öğrenmenin kapısı",
+   "s": "İnsanı soru sormaya ve araştırmaya iten şey nedir?",
+   "c": [
+    "Akıl ve irade sahibi olan insan, yaratılışı gereği meraklıdır; bu merak onu sormaya, araştırmaya ve öğrenmeye iter."
+   ],
+   "a": "İslam Düşüncesi"
+  },
+  {
+   "id": "MK-212",
+   "t": "TPC-10-2-02",
+   "h": "Aslı ile Elif'in konuşması",
+   "s": "Allah’ın var olduğunu bilmek ile O’nu tanımak aynı şey midir?",
+   "c": [
+    "Allah'ın var olduğunu delillerle bilmek ayrı, O'nu tanımak ayrıdır."
+   ],
+   "a": "İnanç"
+  },
+  {
+   "id": "MK-213",
+   "t": "TPC-10-3-01",
+   "h": "Tevhidin üç boyutu",
+   "s": "Tevhit ilkesi hangi boyutlarda düşünülür?",
+   "c": [
+    "İkincisi, ibadeti yalnızca Allah için yapmak ve yardımı yalnızca O'ndan istemektir.",
+    "Tevhit ilkesi üç boyutta düşünülür."
+   ],
+   "a": "İnanç"
+  },
+  {
+   "id": "MK-214",
+   "t": "TPC-10-3-03",
+   "h": "Adı barıştan gelen din",
+   "s": "“İslam” kelimesi hangi anlamlara gelir?",
+   "c": [
+    "İslam kelimesi kurtuluşa ermek, güvende olmak ve barış yapmak anlamlarına gelir"
+   ],
+   "a": "Dinî Kavramlar"
+  },
+  {
+   "id": "MK-215",
+   "t": "TPC-10-4-01",
+   "h": "Çevre bir bütündür",
+   "s": "Bir akarsuyun kirlenmesi yalnızca balıkları mı ilgilendirir?",
+   "c": [
+    "bir akarsuyun kirlenmesi yalnızca balıkları değil, kıyıdaki köyü de ilgilendirir.",
+    "İnsan çevreyi tüketilecek bir kaynak olarak değil, ölçü ve denge içinde korunması gereken bir emanet olarak görür."
+   ],
+   "a": "Din ve Toplum"
+  },
+  {
+   "id": "MK-216",
+   "t": "TPC-10-4-01",
+   "h": "Ahlak ve çevre ilişkisi",
+   "s": "Çevre sorunları neden yalnızca teknik sorunlar değildir?",
+   "c": [
+    "Bu nedenle çevre sorunları, yalnızca teknik değil aynı zamanda ahlaki sorunlar olarak da değerlendirilir."
+   ],
+   "a": "Din ve Toplum"
+  },
+  {
+   "id": "MK-217",
+   "t": "TPC-10-4-02",
+   "h": "Teknoloji nedir?",
+   "s": "Teknolojiye Türkçede başka hangi ad verilir?",
+   "c": [
+    "Türkçede “uygulayım bilimi” de denir.",
+    "Teknoloji, insanın maddi çevresini denetlemek ve dönüştürmek için geliştirdiği araçlar ile bu araçlara ait bilgi birikimidir"
+   ],
+   "a": "Din, Bilim ve Sanat"
+  },
+  {
+   "id": "MK-218",
+   "t": "TPC-10-4-02",
+   "h": "Kullanıcının sorumluluğu",
+   "s": "İnternette doğrulamadan paylaşılan bir haber neden ahlaki bir sorundur?",
+   "c": [
+    "Çevrimiçi ortamda alay etmek, yanlış bilgiyi doğrulamadan paylaşmak, başkalarına yönelik kin ve nefret söylemi üretmek ahlaki sorumsuzluk örnekleridir."
+   ],
+   "a": "Din, Bilim ve Sanat"
+  },
+  {
+   "id": "MK-219",
+   "t": "TPC-10-4-03",
+   "h": "Tüketim bağımlılığı",
+   "s": "Fazla tüketimin çevreye etkisi nedir?",
+   "c": [
+    "Fazla tüketim, daha fazla üretim, daha fazla kaynak kullanımı ve atık demektir."
+   ],
+   "a": "Din ve Toplum"
+  },
+  {
+   "id": "MK-220",
+   "t": "TPC-10-5-01",
+   "h": "Birinci sebep: insan",
+   "s": "Aynı ayeti okuyan bir doktor ile bir sanatçı neden farklı yorumlar yapabilir?",
+   "c": [
+    "Yorum farklılıklarının ilk kaynağı insandır.",
+    "İnsanların bilgi düzeyi, mesleği, eğitimi, yaşadığı çevre ve kişisel yatkınlıkları, dinî bir metni anlama biçimlerini etkiler."
+   ],
+   "a": "İslam Düşüncesi"
+  },
+  {
+   "id": "MK-221",
+   "t": "TPC-11-1-03",
+   "h": "Bakara 286: yük ve güç",
+   "s": "Din, insana gücünün yetmeyeceği bir sorumluluk yükler mi?",
+   "c": [
+    "Bu ilke, sorumluluğun güç ve imkân ölçüsünde olduğunu söyleyerek dinî teklifin insanı bunaltmayacağını güvenceye alır."
+   ],
+   "a": "İnanç"
+  },
+  {
+   "id": "MK-222",
+   "t": "TPC-11-3-03",
+   "h": "TİKA ve YTB",
+   "s": "TİKA ne zaman ve hangi amaçla kurulmuştur?",
+   "c": [
+    "TİKA, bu iş birliğinin daha planlı yürütülmesi için 1992'de kurulmuştur"
+   ],
+   "a": "İslam Medeniyeti"
+  },
+  {
+   "id": "MK-223",
+   "t": "TPC-11-4-03",
+   "h": "Din ve güven",
+   "s": "“İstismar” kelimesi ne anlama gelir ve din istismarı nedir?",
+   "c": [
+    "İstismar sözlükte kötüye kullanma ve sömürme demektir; din istismarı ise dinî değer ve kavramların kişisel çıkar için kötüye kullanılmasıdır."
+   ],
+   "a": "Din ve Toplum"
+  },
+  {
+   "id": "MK-224",
+   "t": "TPC-11-4-03",
+   "h": "Sorgulama alışkanlığı",
+   "s": "Para karşılığı “bereket” vaat eden birine karşı hangi soruları sormalıyız?",
+   "c": [
+    "Kaynağı güvenilir mi? Neyi, karşılığında neyi istiyor? Beni acele karar vermeye, kimseye danışmamaya mı yöneltiyor?"
+   ],
+   "a": "Din ve Toplum"
+  },
+  {
+   "id": "MK-225",
+   "t": "TPC-11-4-01",
+   "h": "Bağlamı bilmeden yargılamamak",
+   "s": "Bir fikre karşı çıkmadan önce ne yapmak gerekir?",
+   "c": [
+    "Bir felsefi yaklaşımı değerlendirirken önce neyi söylediğini, hangi çağda ve hangi sorulara cevap verdiğini öğrenmek gerekir."
+   ],
+   "a": "İslam Düşüncesi"
+  },
+  {
+   "id": "MK-226",
+   "t": "TPC-11-1-01",
+   "h": "Kader inancı ve toplum",
+   "s": "Yanlış bir kader anlayışı hangi iki uca götürebilir?",
+   "c": [
+    "Yanlış kader anlayışı ise iki uç doğurabilir: Her şeyi önceden belirlenmiş sayıp çabayı bırakan bir kadercilik ya da kendi gücüne sınırsız güvenip Allah'ın ilmini ve iradesini yok sayan bir tutum."
+   ],
+   "a": "İnanç"
+  },
+  {
+   "id": "MK-227",
+   "t": "TPC-11-1-02",
+   "h": "İradenin sınırlı alanı",
+   "s": "İnsan, boyu ya da doğduğu aile gibi seçmediği özelliklerden sorumlu tutulur mu?",
+   "c": [
+    "Doğduğu aile, ten rengi, boy gibi pek çok özellik onun seçimi dışındadır ve bunlardan sorumlu tutulmaz."
+   ],
+   "a": "İnanç"
+  },
+  {
+   "id": "MK-228",
+   "t": "TPC-11-1-02",
+   "h": "Özgürlük: sınırsız mı?",
+   "s": "İnsan için sınırsız bir özgürlük var mıdır?",
+   "c": [
+    "Ne var ki insan için sınırsız bir özgürlük yoktur; toplumsal kurallar ve ahlaki değerler bu özgürlüğün sınırını çizer."
+   ],
+   "a": "Ahlak ve Değerler"
+  },
+  {
+   "id": "MK-229",
+   "t": "TPC-11-2-01",
+   "h": "Sözlük ve terim anlamı",
+   "s": "“Din” kelimesi Kur’an’da kaç yerde geçer?",
+   "c": [
+    "Kur'an'da doksan iki yerde geçer ve bu anlamların hemen hepsinde kullanılır."
+   ],
+   "a": "Dinî Kavramlar"
+  },
+  {
+   "id": "MK-230",
+   "t": "TPC-11-2-02",
+   "h": "Üçünü birlikte düşünmek",
+   "s": "Yağmurun yağmasını bilim, felsefe ve din nasıl farklı açılardan ele alır?",
+   "c": [
+    "Bilim atmosfer olaylarını açıklar, felsefe nedensellik ve düzen kavramlarını sorgular, din bunu Allah'ın rahmetinin bir tezahürü olarak anlamlandırır."
+   ],
+   "a": "Din, Bilim ve Sanat"
+  },
+  {
+   "id": "MK-231",
+   "t": "TPC-11-2-03",
+   "h": "Güzel olan neden etkiler?",
+   "s": "Gün batımını güzel bulmamız hangi kavramla açıklanır?",
+   "c": [
+    "Bu değerlendirme sürecine estetik yargı denir.",
+    "Gün batımına bakarken, güzel bir müzik dinlerken ya da düzenli bir hat levhası karşısında durduğunda bir hayranlık hissedersin."
+   ],
+   "a": "Din, Bilim ve Sanat"
+  },
+  {
+   "id": "MK-232",
+   "t": "TPC-11-3-01",
+   "h": "Sözcüğün hikâyesi",
+   "s": "“Medeniyet” kelimesi hangi kelimeden türemiştir?",
+   "c": [
+    "Medeniyet sözcüğü, Arapçada şehir anlamına gelen “medine” kelimesinden türemiştir"
+   ],
+   "a": "İslam Medeniyeti"
+  },
+  {
+   "id": "MK-233",
+   "t": "TPC18-12-1-01",
+   "h": "Din ve bilim çatışır mı?",
+   "s": "İslam açısından din ile bilim birbiriyle çatışır mı?",
+   "c": [
+    "Bu bakış çatışma yerine tamamlayıcılık fikrini öne çıkarır.",
+    "Vahiy evrenin yaratıcısı ve amacı hakkında bilgi verir, bilim yaratılan sistemin nasıl işlediğini inceler."
+   ],
+   "a": "Din, Bilim ve Sanat"
+  },
+  {
+   "id": "MK-234",
+   "t": "TPC18-12-1-02",
+   "h": "Vahiyden bilime",
+   "s": "Tefsir, fıkıh ve kelam gibi ilim dalları hangi çabadan doğmuştur?",
+   "c": [
+    "İslam bilim tarihinde ilk ağırlık, dinin iki temel kaynağı olan Kur'an ve sünnetin anlaşılması ile yorumlanmasına verilmiş; bu çaba tefsir,"
+   ],
+   "a": "İslam Medeniyeti"
+  },
+  {
+   "id": "MK-235",
+   "t": "TPC18-12-1-03",
+   "h": "Bilgi mekânları",
+   "s": "İslam medeniyetinde gözlemevlerine ve hastanelere hangi adlar verilirdi?",
+   "c": [
+    "gözlemevleri (rasathane) ve hastaneler (şifahane)"
+   ],
+   "a": "İslam Medeniyeti"
+  },
+  {
+   "id": "MK-236",
+   "t": "TPC18-12-3-02",
+   "h": "Tahalluk ve tahakkuk",
+   "s": "Tasavvuftaki “tahalluk” kavramı neyi anlatır?",
+   "c": [
+    "Tahalluk, eğitim boyutudur: İslam ahlakını öğrenip kazanmayı, tasavvufi yaşamı, tarikat, manevi makamlar, seyrüsülûk ve edep konularını kapsar"
+   ],
+   "a": "İslam Düşüncesi"
+  },
+  {
+   "id": "MK-237",
+   "t": "TPC18-12-4-01",
+   "h": "Genel ilkeler ve içtihat alanı",
+   "s": "Kur’an’da her konunun ayrıntısı neden tek tek sıralanmamıştır?",
+   "c": [
+    "Allah Kur'an'da hukuki konuların birçoğunda ayrıntı sıralamak yerine, pek çok durumun çözümüne imkân verecek genel ilkeler koymuştur."
+   ],
+   "a": "İslam Düşüncesi"
+  },
+  {
+   "id": "MK-238",
+   "t": "TPC18-12-4-02",
+   "h": "Mülkiyetin korunması ve sınırı",
+   "s": "İslam’a göre kişi malını dilediği gibi sınırsızca kullanabilir mi?",
+   "c": [
+    "Buna karşılık kişinin mülk üzerindeki tasarruf hakkı sınırsız değildir.",
+    "harcamalarında toplumun yararını gözetir, cimrilikten ve israftan kaçınır ve helal ile haram sınırlarına uyar."
+   ],
+   "a": "Din ve Toplum"
+  },
+  {
+   "id": "MK-239",
+   "t": "TPC18-12-4-04",
+   "h": "Bilgiyle ve merhametle",
+   "s": "Sağlıkla ilgili dinî meseleler yalnızca fıkhî konular mıdır?",
+   "c": [
+    "Bu konular yalnızca fıkhî değil, aynı zamanda insani ve ahlaki konulardır."
+   ],
+   "a": "Din ve Toplum"
+  },
+  {
+   "id": "MK-240",
+   "t": "TPC18-12-5-01",
+   "h": "Kurucusu olmayan din: Hinduizm",
+   "s": "“Hindu” ve “India” adları nereden gelir?",
+   "c": [
+    "“Hindu” ve “India” adları, ırmak anlamındaki Sanskritçe “sindhu”dan türeyen Farsça sözcüklerdir."
+   ],
+   "a": "Dünya Dinleri"
+  },
+  {
+   "id": "MK-241",
+   "t": "TPC18-12-5-01",
+   "h": "Tarihçe: kaynaşmadan doğan bir sistem",
+   "s": "Hinduizm neden “etnik” bir din sayılır?",
+   "c": [
+    "Hint ırkıyla sınırlı kaldığı için etnik (millî) bir din sayılır.",
+    "Hinduizm yaşayan en eski dinlerden biridir ve belli bir kurucuya dayandırılmaz."
+   ],
+   "a": "Dünya Dinleri"
+  },
+  {
+   "id": "MK-242",
+   "t": "TPC18-12-5-01",
+   "h": "Kast sistemi",
+   "s": "Hinduizmdeki kast, kişinin kendi isteğiyle seçebileceği bir şey midir?",
+   "c": [
+    "iradeyle seçilmez, babadan oğula miras gibi geçer ve değişmez."
+   ],
+   "a": "Dünya Dinleri"
+  },
+  {
+   "id": "MK-243",
+   "t": "TPC18-12-2-01",
+   "h": "Ticaret ve ahlak",
+   "s": "Türklerin Müslüman olmasında ticaretin nasıl bir payı vardır?",
+   "c": [
+    "Müslümanlarla kurulan olumlu sosyal ve ticari ilişkiler, onların ticaretteki güzel ahlakı ve doğruluğu da Türklerin İslam'ı kabulünde rol oynamıştır."
+   ],
+   "a": "İslam Tarihi"
+  },
+  {
+   "id": "MK-244",
+   "t": "TPC18-12-3-01",
+   "h": "Bazı temel terimler",
+   "s": "Tasavvuftaki “züht” kavramı mal sahibi olmamak mı demektir?",
+   "c": [
+    "züht, elinde malı olsa bile gönlünü mal sevgisine kaptırmama ve Hakk'a yönelmek için dünyadan elini eteğini çekme."
+   ],
+   "a": "İslam Düşüncesi"
+  },
+  {
+   "id": "MK-245",
+   "t": "TPC18-12-3-03",
+   "h": "Yesevilik",
+   "s": "Hoca Ahmed Yesevi’nin ana eseri nedir ve Türk dünyasında nasıl anılır?",
+   "c": [
+    "Türk dünyasında “Pir-i Türkistan” diye anılır. Ana eseri, halkın diliyle yazdığı hikmetlerden oluşan Divan-ı Hikmet'tir."
+   ],
+   "a": "Önemli Şahsiyetler"
+  },
+  {
+   "id": "MK-246",
+   "t": "TPC18-12-3-03",
+   "h": "Kadirilik",
+   "s": "Kadirilik yolu hangi coğrafyalara yayılmıştır?",
+   "c": [
+    "Bu yol, Endülüs'ten Malezya'ya kadar çok geniş bir coğrafyaya yayılmıştır.",
+    "Kadirilik, Abdülkadir Geylani'nin (1077–1166) öğretisine dayanır."
+   ],
+   "a": "İslam Düşüncesi"
+  }
+ ]
+}

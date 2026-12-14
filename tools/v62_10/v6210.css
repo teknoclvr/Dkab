@@ -1,0 +1,89 @@
+/* ===================== V62.10 ===================== */
+
+/* ---------- Altın mod düğmesi: metalik sıcak altın daire + görünür sikke (Elmas aynen) ----------
+   KÖK NEDEN: V62.9'un “.ap51{display:none!important}” kuralı (öğretmen Ana Paneli bölümünü gizlemek için) altın sikke
+   SVG'sinin sınıfıyla (svg.ap51) çakışıyordu; sikke 0×0 kalıyor, yalnız koyu kahverengi zemin görünüyordu. Kural derlemede
+   “:not(svg)” ile daraltıldı; zemin her temada aynı altın halka. */
+html .md50[data-md50=altin] .md50-i,
+html[data-pt43][data-tema54a][data-tema54a] .md50[data-md50=altin] .md50-i{
+  width:30px;height:30px;overflow:visible;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#FFF6D6 0%,#F4D684 30%,#D9A645 62%,#A8741F 88%,#7E5414 100%)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,249,228,.75),0 0 0 1px rgba(122,82,20,.55),0 1px 4px rgba(90,58,12,.35)!important}
+html .md50[data-md50=altin] .md50-i svg.ap51{display:block!important;width:26px;height:26px;max-width:none;filter:drop-shadow(0 .5px .5px rgba(80,50,10,.35))}
+.ust40 .md50[data-md50=altin] .md50-i{width:30px;height:30px}
+
+/* ---------- Altın üst çubuğu: “Sınıfım” düğmesi ---------- */
+.sc610,.ust40 button.sc610{flex:0 0 auto;box-sizing:border-box;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:50px;min-height:46px;
+  padding:4px 6px;margin:0 2px;border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  border:1px solid color-mix(in srgb,var(--p-gold,#C9A96A) 55%,transparent);
+  background:linear-gradient(165deg,color-mix(in srgb,var(--p-card,#fff) 80%,#FFF1CC),color-mix(in srgb,var(--p-card2,#f3ece0) 92%,#E8CF92));
+  color:var(--p-ink,#2b2418);font:600 .68rem/1 var(--sans,system-ui);letter-spacing:.01em;
+  box-shadow:inset 0 1px 0 rgba(255,250,235,.7),0 1px 3px rgba(80,55,15,.16)}
+.sc610:focus-visible,.ust40 button.sc610:focus-visible{outline:3px solid var(--p-gold,#C9A96A);outline-offset:2px}
+.sc610:active{transform:translateY(1px)}
+.sc610-n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#FFF6D6,#EFCB72 42%,#C08A2E 82%,#8E6118);
+  color:#3A2508;font:700 .82rem/1 Literata,Georgia,serif;
+  box-shadow:inset 0 0 0 1px rgba(255,249,228,.8),0 0 0 1px rgba(122,82,20,.5)}
+.sc610-t{white-space:nowrap}
+.ust40 .sc610{align-self:center}
+.p39-top .sc610{min-height:40px;padding:3px 5px}
+@media (max-width:400px){.ust40 .sp40{min-width:0;flex:1 1 0}.sc610,.ust40 button.sc610{min-width:44px;padding:3px 4px;margin:0 1px}.sc610-t{font-size:.6rem}
+  .ust40 .md50[data-md50] .md50-t,.p39-top .md50[data-md50] .md50-t{display:none}}
+@media (max-width:380px){.ust40 .md50[data-md50]>svg{display:none}}
+
+/* ---------- Altın sınıf seçici (alt pencere) ---------- */
+.sc610-p{display:grid;gap:12px}
+.sc610-not{margin:0;color:var(--p-mut,var(--mut));font-size:.9rem;line-height:1.45}
+.sc610-not b{color:var(--p-ink,inherit)}
+.sc610-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (min-width:640px){.sc610-g{gap:12px}}
+.sc610-k{position:relative;display:grid;justify-items:center;gap:8px;min-height:118px;padding:14px 6px 12px;border-radius:18px;cursor:pointer;text-align:center;
+  color:var(--p-ink,#2b2418);-webkit-tap-highlight-color:transparent;
+  border:1px solid color-mix(in srgb,var(--p-gold,#C9A96A) 45%,var(--p-line,#e4d6b8));
+  background:
+    radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--ca) 16%,transparent),transparent 70%),
+    linear-gradient(170deg,color-mix(in srgb,var(--p-card,#fff) 88%,#FFF3D2),color-mix(in srgb,var(--p-card2,#f4ecdc) 94%,#EAD49C));
+  box-shadow:inset 0 1px 0 rgba(255,250,235,.65),0 2px 8px rgba(70,48,12,.12);transition:transform .15s ease,box-shadow .15s ease}
+.sc610-k:hover{box-shadow:inset 0 1px 0 rgba(255,250,235,.65),0 4px 14px rgba(70,48,12,.2)}
+.sc610-k:active{transform:scale(.98)}
+.sc610-k:focus-visible{outline:3px solid var(--p-gold,#C9A96A);outline-offset:2px}
+/* sınıf rengi: Elmas kartlarındaki renk mantığı, altın çerçeveli emaye madalyon olarak */
+.sc610-md{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;padding:3px;
+  background:radial-gradient(circle at 34% 28%,#FFF6D6,#EFCB72 40%,#C08A2E 80%,#8E6118)}
+.sc610-md b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;
+  background:radial-gradient(circle at 35% 28%,color-mix(in srgb,var(--ca) 70%,#fff),var(--ca) 45%,var(--cb));
+  color:#fff;font:700 1.15rem/1 Literata,Georgia,serif;text-shadow:0 1px 2px rgba(0,0,0,.35);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.45),inset 0 -2px 4px rgba(0,0,0,.25)}
+.sc610-ad{display:grid;gap:2px}
+.sc610-ad b{font:700 .95rem/1.15 Literata,Georgia,serif}
+.sc610-ad small{color:var(--p-mut,var(--mut));font-size:.72rem}
+.sc610-rz{position:absolute;top:-8px;left:50%;transform:translateX(-50%);padding:3px 9px;border-radius:999px;white-space:nowrap;
+  background:linear-gradient(180deg,#F6DB93,#C99838);color:#3A2508;font:700 .66rem/1.1 var(--sans,system-ui);letter-spacing:.02em;
+  box-shadow:0 0 0 1px rgba(122,82,20,.45),0 2px 5px rgba(80,55,15,.25)}
+.sc610-rz.su{background:var(--p-card,#fff);color:var(--p-ink,#2b2418);box-shadow:0 0 0 1px color-mix(in srgb,var(--p-gold,#C9A96A) 70%,transparent)}
+.sc610-k.ben{border:2px solid var(--p-gold,#C9A96A);
+  box-shadow:inset 0 1px 0 rgba(255,250,235,.7),0 0 0 3px color-mix(in srgb,var(--p-gold,#C9A96A) 28%,transparent),0 4px 14px rgba(120,84,20,.25)}
+.sc610-k.su:not(.ben){border-style:dashed;border-color:color-mix(in srgb,var(--p-gold,#C9A96A) 85%,transparent)}
+.sc610-don{font-weight:700}
+
+/* ---------- Altın sınıf merkezi: başka sınıfa bakılırken “Sınıfıma dön” şeridi ---------- */
+.sc610-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:10px 0;padding:10px 12px;border-radius:14px;
+  border:1px solid color-mix(in srgb,var(--p-gold,#C9A96A) 45%,transparent);background:color-mix(in srgb,var(--p-card,#fff) 85%,#FFF0C8);color:var(--p-ink,inherit);font-size:.9rem}
+.sc610-bar button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--p-gold,#C9A96A) 70%,transparent);
+  background:linear-gradient(180deg,#F6DB93,#D4A445);color:#3A2508;font:700 .88rem var(--sans,system-ui);cursor:pointer}
+
+/* ---------- Merak: bildirimden açılan ana sayfa kartı (cevap açık) ---------- */
+.mk610-acik .mk610-ic{display:flex;flex-direction:column;gap:8px;padding:16px 18px;border-radius:18px;text-align:left;color:var(--m7-i);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--m7-g) 14%,var(--m7-c)),var(--m7-c) 70%);border:1px solid color-mix(in srgb,var(--m7-g) 38%,var(--m7-l))}
+.mk610-dd button:not(.mk627-b1){background:var(--m7-c);color:var(--m7-i);border:1px solid var(--m7-l)}
+.mk610-c{margin:0;line-height:1.55}
+.mk610-c b{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-bottom:2px}
+.mk610-ay sup{font-weight:700;margin-right:2px}
+.mk610-dd{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.mk610-dd button{min-height:44px;padding:0 14px;border-radius:12px;cursor:pointer;font-weight:600}
+#mk610-ev:focus{outline:none}
+#mk610-ev:focus-visible{outline:3px solid var(--pri,#3b82f6);outline-offset:3px;border-radius:18px}
+article.mk610-vurgu{animation:mk610v 2.4s ease}
+@keyframes mk610v{0%,60%{box-shadow:0 0 0 3px color-mix(in srgb,var(--pri,#3b82f6) 45%,transparent)}100%{box-shadow:none}}
+@media (prefers-reduced-motion:reduce){article.mk610-vurgu{animation:none}}

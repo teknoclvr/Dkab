@@ -103,3 +103,6 @@ tests/v62_8/.gerileme/
 *.pem
 tools/v62_9/.okunur/
 tests/v62_9/.gerileme/
+tools/v62_10/.okunur/
+tests/v62_10/.gerileme/
+tools/v62_10/__pycache__/

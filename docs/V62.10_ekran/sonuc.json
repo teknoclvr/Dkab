@@ -1,0 +1,101 @@
+{
+ "tarih": "2026-12-14T09:24:26.037Z",
+ "surum": "V62.10",
+ "gecen": 18,
+ "toplam": 18,
+ "kontroller": [
+  {
+   "ad": "A1 sürüm V62.10, index.html aynı; Merak havuzu dışındaki bütün veri blokları (müfredat, ilişkiler, sureler-dualar, yıllık plan, oyun, merkezi içerik, müzik, görsel) V62.9 ile bayt bayt aynı; eski sürüm dosyaları/APK'lar değişmedi; HTML'de PIN, gmail adresi, özel anahtar yok",
+   "ok": true,
+   "a": "{\"blok\":20,\"fark\":[\"seed-merak627\"],\"degisen\":[]}"
+  },
+  {
+   "ad": "M1 Merak havuzu genişledi: V62.9 = 127 soru (124 yayında) → V62.10 = 246 (243 yayında); en az 100 yeni soru, hepsinde kimlik, sınıf etiketi, alan, soru, cevap, konu kimliği, bölüm, kaynak, grup, yayın durumu; eski soruların bütün alanları ve yayın sırası aynen; döngüsel 40 günde aynı grup tekrarı yok",
+   "ok": true,
+   "a": "{\"yeni\":119,\"eksik\":[],\"grupCakisma\":0,\"sinifDag\":{\"11. Sınıf\":12,\"9. Sınıf\":13,\"10. Sınıf\":14,\"5. Sınıf\":13,\"12. Sınıf\":14,\"8. Sınıf\":13,\"4. Sınıf\":14,\"7. Sınıf\":13,\"6. Sınıf\":13}}"
+  },
+  {
+   "ad": "M2 Yeni soruların her cevap parçası, işaret ettiği konunun aynı başlıklı anlatım bölümünde birebir geçer (kaynakta olmayan bilgi yok)",
+   "ok": true,
+   "a": "{\"kontrol\":119,\"kaynaksiz\":[]}"
+  },
+  {
+   "ad": "R1 Elmas: profil 4 iken 12. sınıfa bakmak profili değiştirmez (çubuk “12. sınıfa bakıyorsun · Kendi sınıfıma dön (4.)”); bu düğme 4. sınıfı açar; Derslerim › “Sınıfıma git” 4. sınıfı açar; profil 5 yapılınca “Sınıfıma git” 5. sınıfı açar",
+   "ok": true,
+   "a": "{\"e1\":{\"g\":12,\"bar\":\"12. sınıfa bakıyorsun.\\nKendi sınıfıma dön (4.)\",\"prof\":4},\"e2\":{\"view\":\"grade\",\"g\":4,\"prof\":4},\"e2b\":{\"view\":\"grade\",\"g\":4},\"e3\":{\"view\":\"grade\",\"g\":5,\"prof\":5}}"
+  },
+  {
+   "ad": "R2 Altın: profil 4 iken 12. sınıfa bakmak profili değiştirmez (alt menü “Sınıfım” seçili görünmez, şerit “12. sınıfa bakıyorsun · Sınıfım: 4”); alt menü Sınıfım → 4; şeritteki “Sınıfıma dön” → 4; profil 5 → Sınıfım 5 (üst çubuk çipi 5)",
+   "ok": true,
+   "a": "{\"a1\":{\"pg\":12,\"prof\":4,\"on\":false,\"oc\":\"go('psinif',{pg:4})\",\"serit\":\"12. sınıfa bakıyorsun · Sınıfım: 4. sınıf\\nSınıfıma dön\",\"cip\":\"4\\nSınıfım\"},\"a2\":{\"view\":\"psinif\",\"pg\":4,\"prof\":4},\"a3\":{\"view\":\"psinif\",\"pg\":4},\"a4\":{\"view\":\"psinif\",\"pg\":5,\"prof\":5,\"cip\":\"5\"}}"
+  },
+  {
+   "ad": "C1 Sınıf seçici (telefon 390px): Altın üst çubukta “Sınıfım” çipi → 4–12 dokuz kart, kendi sınıfı (6) “Sınıfım” etiketli, “Sınıfıma dön” var, kartlar ≥ 44 px; 7. sınıfa dokunmak 7'yi açar, profil 6 kalır; Elmas Sınıflar ekranında 9 sınıf, kendi sınıfı “Sınıfım” etiketli",
+   "ok": true,
+   "a": "{\"c1\":{\"n\":9,\"siniflar\":[\"44. Sınıfİlkokul\",\"55. SınıfOrtaokul\",\"66. SınıfOrtaokulSınıfım\",\"77. SınıfOrtaokul\",\"88. SınıfOrtaokul\",\"99. SınıfOrtaöğretim\",\"1010. SınıfOrtaöğretim\",\"1111. SınıfOrtaöğretim\",\"1212. SınıfOrtaöğretim\"],\"ben\":[\"66. SınıfOrtaokulSınıfım\"],\"don\":true,\"min\":121.3125},\"c2\":{\"view\":\"psinif\",\"pg\":7,\"prof\":6},\"c3\":{\"n\":9,\"ben\":[\"6sınıf 20/20 konuda içerikSınıfım\"]}}"
+  },
+  {
+   "ad": "C1 Sınıf seçici (tablet 820px): Altın üst çubukta “Sınıfım” çipi → 4–12 dokuz kart, kendi sınıfı (6) “Sınıfım” etiketli, “Sınıfıma dön” var, kartlar ≥ 44 px; 7. sınıfa dokunmak 7'yi açar, profil 6 kalır; Elmas Sınıflar ekranında 9 sınıf, kendi sınıfı “Sınıfım” etiketli",
+   "ok": true,
+   "a": "{\"c1\":{\"n\":9,\"siniflar\":[\"44. Sınıfİlkokul\",\"55. SınıfOrtaokul\",\"66. SınıfOrtaokulSınıfım\",\"77. SınıfOrtaokul\",\"88. SınıfOrtaokul\",\"99. SınıfOrtaöğretim\",\"1010. SınıfOrtaöğretim\",\"1111. SınıfOrtaöğretim\",\"1212. SınıfOrtaöğretim\"],\"ben\":[\"66. SınıfOrtaokulSınıfım\"],\"don\":true,\"min\":121.3125},\"c2\":{\"view\":\"psinif\",\"pg\":7,\"prof\":6},\"c3\":{\"n\":9,\"ben\":[\"6sınıf 20/20 konuda içerikSınıfım\"]}}"
+  },
+  {
+   "ad": "D1 Altın modda mod düğmesi: sikke simgesi (svg.ap51) görünür (display ≠ none, ≥ 20 px), daire altın degradeli; Elmas modundaki düğme V62.9 ile aynı hesaplanmış stilde",
+   "ok": true,
+   "a": "{\"altin\":{\"tur\":\"altin\",\"bg\":\"radial-gradient(circle at 34% 28%, rgb(255, 246, 214) 0%, rgb(244, 214, 132) 30%, rgb(217, 166, 69) 62%, rgb(168, 116, 3\",\"bgc\":\"rgba(0, 0, 0, 0)\",\"svg\":{\"d\":\"block\",\"w\":26,\"c\":\"ap51\"}},\"elmas10\":[{\"tur\":\"elmas\",\"bg\":\"radial-gradient(circle at 40% 35%, rgb(42, 79, 158), rgb(14, 30, 68))\",\"bgc\":\"rgba(0, 0, 0, 0)\",\"svg\":{\"d\":\"block\",\"w\":23,\"c\":null}}],\"elmas9\":[{\"tur\":\"elmas\",\"bg\":\"radial-gradient(circle at 40% 35%, rgb(42, 79, 158), rgb(14, 30, 68))\",\"bgc\":\"rgba(0, 0, 0, 0)\",\"svg\":{\"d\":\"block\",\"w\":23,\"c\":null}}]}"
+  },
+  {
+   "ad": "Y1 Altın Yolculuk kartı (.ay61) Elmas ana sayfasında, Altın ana sayfasında ve koridorda YOK; ödül sistemi çalışıyor: 1. gün “İlk Adım” rozeti kutlamayla gösterilir, 3. gün “İnce Altın” çerçevesi kutlamayla gösterilir (sessiz değil); kazanılanlar Profilim › Koleksiyon’da duruyor",
+   "ok": true,
+   "a": "{\"y1\":{\"ay\":0,\"sheet\":\"Tebrikler\\nYeni ödül\\nİlk Adım\\nRozet\\n\\nGiriş ödülleri\"},\"y3\":{\"view\":\"pdunya\",\"ay\":0,\"ah\":true},\"y5\":{\"view\":\"pdunya\",\"ay\":0,\"sheet\":\"Tebrikler\\nYeni ödül\\nİnce Altın\\nProfil çerçevesi\\n\\nGiriş ödüll\",\"gun\":[\"2026-12-01\",\"2026-12-02\",\"2026-12-03\"]},\"y6\":{\"kol\":true}}"
+  },
+  {
+   "ad": "G1 Günlük soru: havuz 243 yayındaki soru; aynı gün yeniden açılış (sabah, gece) aynı soru; ertesi gün sıradaki soru; art arda 7 günde her gün bir sonraki, tekrar yok",
+   "ok": true,
+   "a": "{\"g1\":\"MK-091\",\"g1b\":\"MK-091\",\"g1c\":\"MK-091\",\"g2\":\"MK-227\",\"ilerle\":[\"MK-072\",\"MK-199\",\"MK-006\",\"MK-219\",\"MK-102\"]}"
+  },
+  {
+   "ad": "N1 Bildirime dokunma, uygulama KAPALIYKEN (soğuk açılış, seçim ekranı açılacakken, son mod Altın): giriş/seçim ekranı yok, misafir profili, Elmas ana sayfa, Merak kartı bildirimdeki soruyla (MK-199) AYNI, cevap ve “Ayrıntısını konuda oku” hazır; uygulama içi geri geçmişinde seçim ekranı kaydı yok (kök = ana sayfa)",
+   "ok": true,
+   "a": "{\"n1g\":{\"hist\":0,\"st\":{\"v30\":0},\"uye\":false},\"n1\":{\"uye\":false,\"tn\":false,\"gir\":false,\"altin\":false,\"view\":\"home\",\"ev\":\"İman esasları birbirinden bağımsız mı düşünülmelidir?\",\"cevap\":\"CevapEsasları ayrı ayrı değil birlikte d\",\"dd\":[\"Ayrıntısını konuda oku\",\"Kapat\"],\"evTop\":256,\"hist\":0,\"son\":{\"son\":\"normal\",\"hatirla\":false}}}"
+  },
+  {
+   "ad": "N2 Soğuk açılış, “hatırla” açık ve Altın: Elmas’a geçer, ana sayfada aynı soru açık",
+   "ok": true,
+   "a": "{\"uye\":false,\"tn\":false,\"gir\":false,\"altin\":false,\"view\":\"home\",\"ev\":\"İman esasları birbirinden bağımsız mı düşünülmelidir?\",\"cevap\":\"CevapEsasları ayrı ayrı değil birlikte düşün: Allah'a iman melek, kitap ve peygamber inancıyla tamamlanır\",\"dd\":[\"Ayrıntısını konuda oku\",\"Kapat\"],\"evTop\":310,\"hist\":1,\"son\":{\"son\":\"normal\",\"hatirla\":true}}"
+  },
+  {
+   "ad": "N3 Bildirime dokunma, uygulama AÇIKKEN (Altın konu ekranında): Elmas ana sayfa + aynı soru; “Ayrıntısını konuda oku” → konu TPC-9-2-02, başlık üst çubukların altında, cevap parçaları alt menünün üstünde (görünür alanda)",
+   "ok": true,
+   "a": "{\"n3\":{\"view\":\"home\",\"altin\":false},\"n3b\":{\"view\":\"topic\",\"t\":\"TPC-9-2-02\",\"ust\":109,\"alt\":781,\"h3\":167,\"mUst\":200,\"mAlt\":281,\"n\":4}}"
+  },
+  {
+   "ad": "N4 İlk kurulumda (tanışma ekranı açık) bildirime dokunma: tanışma bitene kadar bekler (giriş ekranı yok); takma ad + sınıf seçilince seçim ekranı atlanır, Elmas ana sayfada aynı soru açılır",
+   "ok": true,
+   "a": "{\"n4a\":{\"tn\":true,\"ev\":\"\"},\"n4b\":{\"view\":\"home\",\"uye\":false,\"altin\":false,\"ev\":\"İman esasları birbirinden bağımsız mı düşünülmelid\"}}"
+  },
+  {
+   "ad": "K Elmas 390×844: “Ayrıntısını konuda oku” → bölüm başlığı ve ilk cevap parçası üst çubukların altında, alt menünün üstünde; bütün parçalar görünür",
+   "ok": true,
+   "a": "{\"view\":\"topic\",\"ust\":109,\"alt\":781,\"h\":167,\"m0\":200,\"m0b\":282,\"mAlt\":607,\"n\":2}"
+  },
+  {
+   "ad": "K Altın 390×844: “Ayrıntısını konuda oku” → bölüm başlığı ve ilk cevap parçası üst çubukların altında, alt menünün üstünde; bütün parçalar görünür",
+   "ok": true,
+   "a": "{\"view\":\"pders\",\"ust\":124,\"alt\":779,\"h\":170,\"m0\":198,\"m0b\":277,\"mAlt\":596,\"n\":2}"
+  },
+  {
+   "ad": "K Elmas 360×640: “Ayrıntısını konuda oku” → bölüm başlığı ve ilk cevap parçası üst çubukların altında, alt menünün üstünde (bölüm ekrana sığmıyor: başlık ve ilk cevap parçası öncelikli, ikincisi kaydırınca)",
+   "ok": true,
+   "a": "{\"view\":\"topic\",\"ust\":109,\"alt\":577,\"h\":167,\"m0\":200,\"m0b\":281,\"mAlt\":666,\"n\":2}"
+  },
+  {
+   "ad": "K Altın 360×640: “Ayrıntısını konuda oku” → bölüm başlığı ve ilk cevap parçası üst çubukların altında, alt menünün üstünde (bölüm ekrana sığmıyor: başlık ve ilk cevap parçası öncelikli, ikincisi kaydırınca)",
+   "ok": true,
+   "a": "{\"view\":\"pders\",\"ust\":124,\"alt\":575,\"h\":170,\"m0\":198,\"m0b\":277,\"mAlt\":649,\"n\":2}"
+  }
+ ],
+ "sayfaHatalari": [],
+ "disIstek": 1,
+ "not": "Tarayıcı otomasyonu gerçek telefon değildir; Android bildirimi sahte köprüyle benzetildi."
+}
