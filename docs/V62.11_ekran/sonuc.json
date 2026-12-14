@@ -1,0 +1,112 @@
+{
+ "tarih": "2026-12-14T11:04:47.181Z",
+ "gecen": 21,
+ "toplam": 21,
+ "S": [
+  {
+   "ad": "A1 sürüm V62.11, index.html aynı; bütün veri blokları (müfredat, oyunlar, ilişkiler, Merak, müzik, görsel…) V62.10 ile bayt bayt aynı (oyun kimlikleri değişmedi); eski sürüm dosyaları/APK'lar değişmedi; HTML'de PIN, gmail adresi, özel anahtar yok",
+   "ok": true,
+   "a": "{\"blok\":20,\"fark\":[],\"degisen\":[]}"
+  },
+  {
+   "ad": "A2 \"2024 Programı\" seçeneği ve \"2024 programı için kayıt yok\" iletileri kodda yok; gerçek 2024 tarihi (TTK 23.05.2024 kararı) duruyor",
+   "ok": true,
+   "a": ""
+  },
+  {
+   "ad": "B1 her sınıf kendi programıyla açılır: 4→2018, 5→2026, 6→2026, 7→2026, 8→2018, 9→2026, 10→2026, 11→2026, 12→2018; program listesinde 2024 yok",
+   "ok": true,
+   "a": "{\"pv\":[\"2018\",\"2026\",\"2026\",\"2026\",\"2018\",\"2026\",\"2026\",\"2026\",\"2018\"],\"ver\":[\"2018\",\"2026\",\"all\"],\"muf\":{\"4\":\"2018\",\"5\":\"2026\",\"6\":\"2026\",\"7\":\"2026\",\"8\":\"2018\",\"9\":\"2026\",\"10\":\"2026\",\"11\":\"2026\",\"12\":\"2018\"}}"
+  },
+  {
+   "ad": "O1 oyun envanteri: her kayıt yapı denetiminden geçti (motor var, en az 1 puanlık adım, soru/kart kimlikleri çözülüyor); desteklenmeyen tür 0, hatalı kayıt 0; editör kontrolü gereken (C) kayıtlar öğrenciye kapalı",
+   "ok": true,
+   "a": "{\"kayit\":621,\"oynanir\":621,\"c\":9,\"yayinlanan\":612,\"uyumsuz\":[[\"GM-DKAB-8-0001\",8,\"2026\"]]}"
+  },
+  {
+   "ad": "O2 sınıf bazlı rapor (sınıf, program, kayıt, oynanabilir, desteklenmeyen, hatalı, C, yayınlanan, müfredat eşleşen, uyumsuz, Elmas görünür, Altın görünür) docs/V62.11_ekran/oyun_rapor.json",
+   "ok": true,
+   "a": "[[\"4\",\"2018\",87,87,0,0,0,87,87,0,84,87],[\"5\",\"2026\",132,132,0,0,0,132,132,0,130,132],[\"6\",\"2026\",76,76,0,0,0,76,76,0,72,76],[\"7\",\"2026\",78,78,0,0,4,74,78,0,72,74],[\"8\",\"2018\",71,71,0,0,1,70,70,1,67,70],[\"9\",\"2026\",59,59,0,0,1,58,59,0,57,58],[\"10\",\"2026\",39,39,0,0,1,38,39,0,37,38],[\"11\",\"2026\",35,35,0,0,1,34,35,0,31,34],[\"12\",\"2018\",44,44,0,0,1,43,44,0,41,43]]"
+  },
+  {
+   "ad": "F1 Elmas oyun merkezi “Sınıfım” = yalnız profil sınıfı (5, 2026 TYMM); seçici Sınıfım + Tüm sınıflar + 4–12 (11 seçenek); Altın’a özel türler (tabu, Ben Kimim) Elmas’ta yok",
+   "ok": true,
+   "a": "{\"n\":130,\"g\":[5],\"py\":[\"2026\"],\"cip\":11,\"ozet\":\"5. sınıf · 2026 TYMM · Sınıfım\",\"tur\":{\"quiz\":36,\"wheel\":10,\"matching\":15,\"grouping\":5,\"ordering\":1,\"wordsearch\":4,\"eksik\":13,\"hata\":13,\"eleme\":31,\"olay\":2}}"
+  },
+  {
+   "ad": "F2 Elmas ünite süzgeci sınıf içinde çalışır; “Tüm sınıflar” bütün sınıfları (her biri kendi programıyla, 2018 + 2026) getirir, eski ünite/konu süzgeçleri temizlenir, yeni kapsamda geçerli tür korunur, geçersiz tür temizlenir, kartlarda sınıf/program etiketi",
+   "ok": true,
+   "a": "{\"unite\":{\"u\":\"DKAB-5-U01\",\"n\":29,\"hepsi\":true},\"tum\":{\"n\":591,\"g\":[4,5,6,7,8,9,10,11,12],\"py\":[\"2018\",\"2026\"],\"u\":\"\",\"t\":\"\",\"ty\":\"quiz\",\"etiket\":30,\"ozet\":\"Bütün sınıflar, her sınıf kendi programıyla (4, 8, 12: 2018 Öğretim Programı · 5–7, 9–11: 2026 TYMM).\"},\"tyTemiz\":true,\"say\":[84,130,72,72,67,57,37,31,41]}"
+  },
+  {
+   "ad": "F3 Elmas 8. sınıf seçilince yalnız 8. sınıf (2018 programı); 12 → 2018; tür sayıları seçimle değişir; Sınıfım’a dönülür",
+   "ok": true,
+   "a": "{\"s8\":{\"n\":67,\"g\":[8],\"py\":[\"2018\"],\"ozet\":\"8. sınıf · 2018 Öğretim Programı\",\"tur\":{\"matching\":5,\"quiz\":22,\"wordsearch\":2,\"eksik\":13,\"eleme\":17,\"hata\":4,\"wheel\":3,\"olay\":1},\"secili\":\"8. sınıf\\n2018 programı\"},\"s12\":{\"n\":41,\"py\":[\"2018\"],\"tur\":{\"quiz\":13,\"matching\":3,\"wheel\":2,\"wordsearch\":1,\"hata\":4,\"eleme\":9,\"eksik\":7,\"olay\":2}}}"
+  },
+  {
+   "ad": "D1 Elmas ders ekranı: “Bu konu hakkında” bölümü ve iç notlar (taslak, editör/insan editör onayı, kaynak doğrulaması, kullanılmayan araçlar, veri üretim durumu, kalite kontrol) 4–12 sınıflarda hiçbir sekmede görünmüyor; Öğren/Pekiştir/Kendini Dene çalışıyor",
+   "ok": true,
+   "a": "{\"n\":108,\"bul\":{},\"sek\":[[\"Pekiştir\",\"kod\"],[\"Kendini Dene\",\"oyun\"],[\"Öğren\",\"anlat\"]],\"id\":\"TPC-5-1-01\"}"
+  },
+  {
+   "ad": "B2 öğrenci ekranlarında (iki mod: ana sayfa, sınıflar, 4/8/12. sınıf, oyunlar, harita, Profilim, Ayarlar, Bilgi Atlası) “2024 Programı” ifadesi ya da seçeneği yok",
+   "ok": true,
+   "a": "{\"elmas\":{},\"altin\":{}}"
+  },
+  {
+   "ad": "F4 Altın Oyunlar (poyun) altın sınıf seçicisi: 11 seçenek, seçili sınıf altın degrade + parıltı (Elmas mavisi yok); oyun kartlarında sınıf etiketi; kategoriler duruyor",
+   "ok": true,
+   "a": "{\"cip\":11,\"onBg\":\"linear-gradient(rgb(246, 226, 174) 0%, rgb(227, 189, 108) 48%, rgb(200, 150, 63)\",\"etiket\":[\"5. sınıf\",\"5. sınıf\",\"5. sınıf\",\"5. sınıf\",\"5. sınıf\",\"5. sınıf\",\"5. sınıf\",\"5. sınıf\",\"5. sınıf\",\"5. sınıf\",\"Bölümünü sen seç\",\"Bölümünü sen seç\"]}"
+  },
+  {
+   "ad": "F5 Altın seçim kategori oyunlarına da uygulanır (Sınıfım=5 → 8 → Tüm): kategori oyunlarının sınıf kaynağı ve kart etiketleri değişir; Etkinlik oyunlarında Tüm = 2018 + 2026 (Altın türleri dahil)",
+   "ok": true,
+   "a": "{\"games\":{\"n\":132,\"g\":[5],\"tabu\":2},\"sec\":true,\"cip\":11,\"onBg\":\"linear-gradient(rgb(246, 226, 174) 0%, rgb(227, 189, 108) 48%, rgb(200, 150, 63)\",\"onRenk\":\"rgb(26, 18, 6)\",\"etiket\":[\"5. sınıf\",\"5. sınıf\",\"5. sınıf\",\"5. sınıf\",\"5. sınıf\",\"5. sınıf\",\"5. sınıf\",\"5. sınıf\",\"5. sınıf\",\"5. sınıf\",\"Bölümünü sen seç\",\"Bölümünü sen seç\"],\"he\":\"Hızlı Etkinlikler\\nEşleştir, grupla, boşlukları tamamla ve öğrendiklerini pekiştir.\\nEşleştir\\nGrupla\\nBoşluk doldur\\nSırala\\nDoğru cevap\\nHata avcısı\\n132 oyun · 5. sınıf\",\"kat5\":5,\"kat8\":8,\"etiket8\":[\"8. sınıf\",\"8. sınıf\",\"8. sınıf\",\"8. sınıf\",\"8. sınıf\",\"8. sınıf\",\"8. sınıf\",\"8. sınıf\",\"8. sınıf\",\"8. sınıf\",\"Bölümünü sen seç\",\"Bölümünü sen seç\"],\"he8\":\"Hızlı Etkinlikler\\nEşleştir, grupla, boşlukları tamamla ve öğrendiklerini pekiştir.\\nEşleştir\\nGrupla\\nBoşluk doldur\\nSırala\\nDoğru cevap\\nHata avcısı\\n70 oyun · 8. sınıf\",\"katT\":0,\"etiketT\":[\"Tüm sınıflar\",\"Tüm sınıflar\",\"Tüm sınıflar\",\"Tüm sınıflar\"],\"tumN\":612,\"tumPy\":[\"2018\",\"2026\"]}"
+  },
+  {
+   "ad": "G1 12 oyun türü (Doğru cevap, Eleme, Eksik kelime, Hata avcısı, Eşleştirme, Gruplama, Sıralama, Zaman sıralaması, Çark, Kelime avı, Kelimeyi Anlat (tek kişi), Ben Kimim) arayüz düğmeleriyle baştan sona oynandı: yönerge görünür, tam puan, sonuç ekranı, skor kaydı (oynanma +1, en iyi skor), “Tekrar oyna” aynı oyunu yeniden başlatır",
+   "ok": true,
+   "a": "{\"quiz\":\"30/30 kayıt tekrar\",\"eleme\":\"30/30 kayıt tekrar\",\"eksik\":\"30/30 kayıt tekrar\",\"hata\":\"30/30 kayıt tekrar\",\"matching\":\"60/60 kayıt tekrar\",\"grouping\":\"80/80 kayıt tekrar\",\"ordering\":\"50/50 kayıt tekrar\",\"olay\":\"50/50 kayıt tekrar\",\"wheel\":\"80/80 kayıt tekrar\",\"wordsearch\":\"80/80 kayıt tekrar\",\"tabu\":\"50/50 kayıt tekrar\",\"benkimim\":\"40/40 kayıt tekrar\"}"
+  },
+  {
+   "ad": "G2 yanlış cevapta geri bildirim (doğru cevap + açıklama) ve sonuçta “Yanlışlar ve açıklamalar” listesi; Kelimeyi Anlat takım modu (Doğru/Tabu/Pas) da çalışıyor",
+   "ok": true,
+   "a": "{\"fb\":\"Yanlış.\\n\\nYanlış: Rastgelelik düzenin zıddıdır.\\n\\nDoğru cevap: İşlerin belli bir sıra ve uyumla, tekrar eden biçimde gerçe\",\"puan\":\"0/30\",\"yanlis\":3,\"sonuc\":\"Tekrar deneyelim\",\"takim\":{\"fin\":true,\"puan\":\"50/50\"}}"
+  },
+  {
+   "ad": "G3 oyun skorları ve oynanma sayıları yeniden açılışta korunuyor (kayıt anahtarı ve oyun kimlikleri aynı)",
+   "ok": true,
+   "a": "{\"oyun\":13}"
+  },
+  {
+   "ad": "D2 Altın ders ekranı: aynı iç notlar 4–12 hiçbir sekmede yok; Öğren/Pekiştir/Kendini Dene çalışıyor",
+   "ok": true,
+   "a": "{\"n\":108,\"bul\":{},\"sek\":[[\"Pekiştir\",\"kod\"],[\"Kendini Dene\",\"oyun\"],[\"Öğren\",\"anlat\"]],\"id\":\"TPC-5-1-01\"}"
+  },
+  {
+   "ad": "H1 “Bağlantı türleri ve durumlar” göstergesi 360/390/430 px ve tablette: çip çakışması 0, yazı taşması 0, kelime bölünmesi 0, yatay kaydırma yok; yazı boyutu küçültülmedi (≥ 13 px)",
+   "ok": true,
+   "a": "{\"360\":{\"oge\":11,\"cak\":0,\"tas\":0,\"kirik\":[],\"fs\":13.44,\"yatay\":false},\"390\":{\"oge\":11,\"cak\":0,\"tas\":0,\"kirik\":[],\"fs\":13.44,\"yatay\":false},\"430\":{\"oge\":11,\"cak\":0,\"tas\":0,\"kirik\":[],\"fs\":13.44,\"yatay\":false},\"820\":{\"oge\":11,\"cak\":0,\"tas\":0,\"kirik\":[],\"fs\":13.44,\"yatay\":false}}"
+  },
+  {
+   "ad": "H2 kesinleşmemiş (inceleme bekleyen) bağlantılar haritada gösteriliyorsa göstergede “Kesinleşmemiş: kesin bilgi değil” açıklaması var (önceden öğrenci süzgeci siliyordu); öğrenci haritasında “editör” iç notu yok",
+   "ok": true,
+   "a": "{\"360\":{\"rv\":7,\"legRv\":true,\"kesin\":true,\"editor\":false},\"390\":{\"rv\":7,\"legRv\":true,\"kesin\":true,\"editor\":false},\"430\":{\"rv\":7,\"legRv\":true,\"kesin\":true,\"editor\":false},\"820\":{\"rv\":7,\"legRv\":true,\"kesin\":true,\"editor\":false}}"
+  },
+  {
+   "ad": "H3 “Dersle ilişkili kavramlar” alt yazısı dar ekranda ilk kartın üstüne binmiyor (aralık ≥ 0); harita paneli Altın renklerinde (Elmas laciverti değil)",
+   "ok": true,
+   "a": "{\"360\":{\"aralik\":9,\"bg1\":\"#15100a\"},\"390\":{\"aralik\":9,\"bg1\":\"#15100a\"},\"430\":{\"aralik\":9,\"bg1\":\"#15100a\"},\"820\":{\"aralik\":9,\"bg1\":\"#15100a\"}}"
+  },
+  {
+   "ad": "S1 seçim ekranı metinleri istenen biçimde (Elmas/Altın açıklama, maddeler, düğmeler); Altın kartında harita keşfi maddesi simgeyle vurgulu; telefonda ve tablette yatay kaydırma yok",
+   "ok": true,
+   "a": "{\"S1\":{\"e\":\"Derslerine hızlıca ulaş, konuları keşfet ve öğrendiklerini pekiştir. Sade arayüzüyle konu anlatımları, özetler, kartlar, testler ve oyunlar bir arada.\",\"eli\":[\"Az hareket, hızlı açılış.\",\"Derslere ve öğrenme araçlarına kolay erişim.\",\"Düzenli ve sade öğrenme deneyimi.\"],\"eb\":\"Elmas Öğrenme Alanı’na gir.\",\"a\":\"Öğrenmeyi bir keşif yolculuğuna dönüştür! 3B okul koridorlarında ilerle, sınıf merkezlerini keşfet, özel harita keşif alanında bilgi bağlantılarının izini sür ve farklı oyun dünyalarına katıl.\",\"ali\":[\"3B okul koridorları ve sınıf merkezleri.\",\"Harita üzerinden bilgi ve kavram keşfi.\",\"Farklı temalara sahip oyun dünyaları ve etkinlikler.\",\"Özel öğrenme deneyimleri ve ödül sistemi.\"],\"ab\":\"Altın Öğrenme Alanı’na gir.\",\"hk\":true,\"yatay\":false},\"S2\":{\"yatay\":false}}"
+  },
+  {
+   "ad": "Z1 sayfa hatası yok; içerik güncelleme denetimi (V62.8, imzalı manifest — testte engellendi) dışında hiçbir dış istek yok",
+   "ok": true,
+   "a": "{\"HATA\":[],\"DIS\":[],\"icerikDenetimi\":2}"
+  }
+ ]
+}
