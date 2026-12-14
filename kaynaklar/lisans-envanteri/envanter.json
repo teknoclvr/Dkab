@@ -1,0 +1,773 @@
+{
+ "v": 1,
+ "olusturan": "tools/v62_15/envanter.py",
+ "uygulama_surumu": "V62.15",
+ "not": "Dahili belge. Kesin lisans beyanı değildir; “KONTROL EDİLMELİ” kalemler yayından önce geliştirici tarafından teyit edilmelidir.",
+ "yz_kalemleri": [
+  {
+   "kimlik": "MUZIK-esik",
+   "tur": "müzik (yapay zekâ)",
+   "uygulamadaki_adi": "Kutsal Eşikte",
+   "uygulamada_nerede": "Ses paneli › Müzikler (Ders Atmosferi); veri bloğu m42-esik",
+   "ozgun": {
+    "yol": "kaynaklar/muzik/before_the_sacred_threshold.mp3",
+    "sha256": "11ff0bc4780c99c66cfa408ece896bf94cf177fa85bdbfddcd7642621a2a459d",
+    "bayt": 1589146,
+    "sure_sn": 65.96,
+    "bit_hizi": 192743,
+    "c2pa": {
+     "var": true,
+     "zaman_damgasi_utc": "2026-11-11T09:33:17Z",
+     "imzalayan": "Google LLC",
+     "uretici_kutuphane": "Google C2PA Core Generator Library",
+     "eylemler": [
+      "c2pa.createdkdescr",
+      "c2pa.editedkdescr"
+     ],
+     "aciklamalar": [
+      "Applied imperceptible SynthID watermark.",
+      "Created by Google Generative AI."
+     ],
+     "dijital_kaynak_turu": "trainedAlgorithmicMedia (IPTC: eğitilmiş algoritmayla üretilmiş medya)",
+     "synthid_kaydi": "C2PA kaydında “Applied imperceptible SynthID watermark.” eylemi var"
+    }
+   },
+   "turevler": [
+    {
+     "yol": "tools/v42/muzik/before_the_sacred_threshold.mp3",
+     "sha256": "86629f5ca3d601e6a036ae83d1b54cdecac52a57a8920f8191e450e018bd46c8",
+     "bayt": 528135,
+     "not": "V42 (64 kbps MP3) — artık uygulamaya girmiyor, arşiv"
+    },
+    {
+     "yol": "tools/v60/muzik/before_the_sacred_threshold.webm",
+     "sha256": "6808f0071cc3ba9bd2ca206f77c8f7da185a4c34ef9d698942b95286f6626a5a",
+     "bayt": 360349,
+     "sure_sn": 65.97,
+     "bit_hizi": 43700,
+     "not": "V60+ uygulamaya gömülen kopya (40 kbps Opus/WebM)"
+    }
+   ],
+   "gomulu_blok": {
+    "id": "m42-esik",
+    "sha256_cozulmus": "6808f0071cc3ba9bd2ca206f77c8f7da185a4c34ef9d698942b95286f6626a5a",
+    "turev_ile_ayni": true
+   },
+   "depoya_eklenme": "2026-11-17 (V42.0) — üretim tarihi DEĞİL",
+   "uretim_tarihi": "2026-11-11T09:33:17Z (C2PA zaman damgası; geliştirici teyit etmeli)",
+   "uretim_konusmasi": "ARŞİVLENMEDİ — kullanıcı işlemi gerekli (uretim-arsivi/muzik/ klasörüne)",
+   "arac": "Google Gemini uygulaması — müzik oluşturma özelliği (Lyria modeli)",
+   "hesap": "Geliştiricinin kişisel Google hesabı; öğrenci teklifiyle edinilmiş Google AI Pro aboneliği (geliştiricinin beyanı)",
+   "yontem": "Metin istemiyle yapay zekâ üretimi; geliştirici tarafından indirildi. Uygulamaya giren kopyalar yalnız boyut için yeniden kodlandı (V42: 64 kbps MP3, V60: 40 kbps Opus/WebM).",
+   "lisans_belgesi": "YOK (ayrı bir lisans belgesi bulunmuyor). Geçerli olan: Google hizmet şartları + Gemini uygulamasına ilişkin ek şartlar/üretken yapay zekâ politikaları (üretim tarihindeki sürümleri arşivlenmeli).",
+   "ticari_durum": "BELİRSİZ — KONTROL EDİLMELİ. Google, üretilen içeriğin sahipliğini üstlenmediğini belirtir; bu, ticari kullanım İZNİ anlamına gelmez. Gemini uygulamasıyla üretilen müziğin bir uygulamada (ücretsiz de olsa) yayımlanmasına açıkça izin veren bir metin bu denetimde bulunamadı. Uygulama ücretsiz ve reklamsızdır; yine de yayından önce güncel şartlar okunmalı ya da gerekirse hukuki görüş alınmalıdır.",
+   "synthid": "Özgün dosyaların C2PA kaydında SynthID filigranının uygulandığı yazılıdır. Filigranı kaldırmaya yönelik işlem YAPILMADI. Uygulamadaki sıkıştırılmış kopyalarda filigranın sürüp sürmediği bu ortamda DOĞRULANAMADI (ses filigranının sıkıştırmaya dayanıklı olduğu Google tarafından belirtilir); geliştirici, uygulamadaki bir kopyayı Gemini uygulamasındaki SynthID denetimiyle kontrol edebilir."
+  },
+  {
+   "kimlik": "MUZIK-sessizdua",
+   "tur": "müzik (yapay zekâ)",
+   "uygulamadaki_adi": "Sessiz Dua",
+   "uygulamada_nerede": "Ses paneli › Müzikler (Ders Atmosferi); veri bloğu m42-sessizdua",
+   "ozgun": {
+    "yol": "kaynaklar/muzik/sessiz_dua.mp3",
+    "sha256": "00374863fdea34a792fc6c2402db6ab4e4b7eb26362189b52f988230b363ed32",
+    "bayt": 1575064,
+    "sure_sn": 65.31,
+    "bit_hizi": 192945,
+    "c2pa": {
+     "var": true,
+     "zaman_damgasi_utc": "2026-11-16T19:53:13Z",
+     "imzalayan": "Google LLC",
+     "uretici_kutuphane": "Google C2PA Core Generator Library",
+     "eylemler": [
+      "c2pa.createdkdescr",
+      "c2pa.editedkdescr"
+     ],
+     "aciklamalar": [
+      "Applied imperceptible SynthID watermark.",
+      "Created by Google Generative AI."
+     ],
+     "dijital_kaynak_turu": "trainedAlgorithmicMedia (IPTC: eğitilmiş algoritmayla üretilmiş medya)",
+     "synthid_kaydi": "C2PA kaydında “Applied imperceptible SynthID watermark.” eylemi var"
+    }
+   },
+   "turevler": [
+    {
+     "yol": "tools/v42/muzik/sessiz_dua.mp3",
+     "sha256": "ad41a23dfe982be8a96e5dc481cdb41e7933699abb4c3ead94207db30844ed23",
+     "bayt": 522910,
+     "not": "V42 (64 kbps MP3) — artık uygulamaya girmiyor, arşiv"
+    },
+    {
+     "yol": "tools/v60/muzik/sessiz_dua.webm",
+     "sha256": "762a95021aa0b658ef6a2d93f7ecdbb5a32e6c2688d4aff5d0c519e5166a12b6",
+     "bayt": 360399,
+     "sure_sn": 65.31,
+     "bit_hizi": 44143,
+     "not": "V60+ uygulamaya gömülen kopya (40 kbps Opus/WebM)"
+    }
+   ],
+   "gomulu_blok": {
+    "id": "m42-sessizdua",
+    "sha256_cozulmus": "762a95021aa0b658ef6a2d93f7ecdbb5a32e6c2688d4aff5d0c519e5166a12b6",
+    "turev_ile_ayni": true
+   },
+   "depoya_eklenme": "2026-11-17 (V42.0) — üretim tarihi DEĞİL",
+   "uretim_tarihi": "2026-11-16T19:53:13Z (C2PA zaman damgası; geliştirici teyit etmeli)",
+   "uretim_konusmasi": "ARŞİVLENMEDİ — kullanıcı işlemi gerekli (uretim-arsivi/muzik/ klasörüne)",
+   "arac": "Google Gemini uygulaması — müzik oluşturma özelliği (Lyria modeli)",
+   "hesap": "Geliştiricinin kişisel Google hesabı; öğrenci teklifiyle edinilmiş Google AI Pro aboneliği (geliştiricinin beyanı)",
+   "yontem": "Metin istemiyle yapay zekâ üretimi; geliştirici tarafından indirildi. Uygulamaya giren kopyalar yalnız boyut için yeniden kodlandı (V42: 64 kbps MP3, V60: 40 kbps Opus/WebM).",
+   "lisans_belgesi": "YOK (ayrı bir lisans belgesi bulunmuyor). Geçerli olan: Google hizmet şartları + Gemini uygulamasına ilişkin ek şartlar/üretken yapay zekâ politikaları (üretim tarihindeki sürümleri arşivlenmeli).",
+   "ticari_durum": "BELİRSİZ — KONTROL EDİLMELİ. Google, üretilen içeriğin sahipliğini üstlenmediğini belirtir; bu, ticari kullanım İZNİ anlamına gelmez. Gemini uygulamasıyla üretilen müziğin bir uygulamada (ücretsiz de olsa) yayımlanmasına açıkça izin veren bir metin bu denetimde bulunamadı. Uygulama ücretsiz ve reklamsızdır; yine de yayından önce güncel şartlar okunmalı ya da gerekirse hukuki görüş alınmalıdır.",
+   "synthid": "Özgün dosyaların C2PA kaydında SynthID filigranının uygulandığı yazılıdır. Filigranı kaldırmaya yönelik işlem YAPILMADI. Uygulamadaki sıkıştırılmış kopyalarda filigranın sürüp sürmediği bu ortamda DOĞRULANAMADI (ses filigranının sıkıştırmaya dayanıklı olduğu Google tarafından belirtilir); geliştirici, uygulamadaki bir kopyayı Gemini uygulamasındaki SynthID denetimiyle kontrol edebilir."
+  },
+  {
+   "kimlik": "MUZIK-neynefes",
+   "tur": "müzik (yapay zekâ)",
+   "uygulamadaki_adi": "Neyin Nefesi",
+   "uygulamada_nerede": "Ses paneli › Müzikler (Ders Atmosferi); veri bloğu m42-neynefes",
+   "ozgun": {
+    "yol": "kaynaklar/muzik/the_reed_s_breath.mp3",
+    "sha256": "a808c60ceeeb12c0dc1393b6cc973fdb96c97e0843f48b7958173df87d4c4074",
+    "bayt": 1585095,
+    "sure_sn": 65.72,
+    "bit_hizi": 192939,
+    "c2pa": {
+     "var": true,
+     "zaman_damgasi_utc": "2026-11-16T19:39:21Z",
+     "imzalayan": "Google LLC",
+     "uretici_kutuphane": "Google C2PA Core Generator Library",
+     "eylemler": [
+      "c2pa.createdkdescr",
+      "c2pa.editedkdescr"
+     ],
+     "aciklamalar": [
+      "Applied imperceptible SynthID watermark.",
+      "Created by Google Generative AI."
+     ],
+     "dijital_kaynak_turu": "trainedAlgorithmicMedia (IPTC: eğitilmiş algoritmayla üretilmiş medya)",
+     "synthid_kaydi": "C2PA kaydında “Applied imperceptible SynthID watermark.” eylemi var"
+    }
+   },
+   "turevler": [
+    {
+     "yol": "tools/v42/muzik/the_reed_s_breath.mp3",
+     "sha256": "7d85617c6d33a2df23e352600de3d86a6a3e830a3f6612945b7653b53d8178e6",
+     "bayt": 526254,
+     "not": "V42 (64 kbps MP3) — artık uygulamaya girmiyor, arşiv"
+    },
+    {
+     "yol": "tools/v60/muzik/the_reed_s_breath.webm",
+     "sha256": "627a6b1005ebe075bc285f5868eeb0bd61e43aaf96b2a01c2c917adf77c8f3d2",
+     "bayt": 361637,
+     "sure_sn": 65.73,
+     "bit_hizi": 44013,
+     "not": "V60+ uygulamaya gömülen kopya (40 kbps Opus/WebM)"
+    }
+   ],
+   "gomulu_blok": {
+    "id": "m42-neynefes",
+    "sha256_cozulmus": "627a6b1005ebe075bc285f5868eeb0bd61e43aaf96b2a01c2c917adf77c8f3d2",
+    "turev_ile_ayni": true
+   },
+   "depoya_eklenme": "2026-11-17 (V42.0) — üretim tarihi DEĞİL",
+   "uretim_tarihi": "2026-11-16T19:39:21Z (C2PA zaman damgası; geliştirici teyit etmeli)",
+   "uretim_konusmasi": "ARŞİVLENMEDİ — kullanıcı işlemi gerekli (uretim-arsivi/muzik/ klasörüne)",
+   "arac": "Google Gemini uygulaması — müzik oluşturma özelliği (Lyria modeli)",
+   "hesap": "Geliştiricinin kişisel Google hesabı; öğrenci teklifiyle edinilmiş Google AI Pro aboneliği (geliştiricinin beyanı)",
+   "yontem": "Metin istemiyle yapay zekâ üretimi; geliştirici tarafından indirildi. Uygulamaya giren kopyalar yalnız boyut için yeniden kodlandı (V42: 64 kbps MP3, V60: 40 kbps Opus/WebM).",
+   "lisans_belgesi": "YOK (ayrı bir lisans belgesi bulunmuyor). Geçerli olan: Google hizmet şartları + Gemini uygulamasına ilişkin ek şartlar/üretken yapay zekâ politikaları (üretim tarihindeki sürümleri arşivlenmeli).",
+   "ticari_durum": "BELİRSİZ — KONTROL EDİLMELİ. Google, üretilen içeriğin sahipliğini üstlenmediğini belirtir; bu, ticari kullanım İZNİ anlamına gelmez. Gemini uygulamasıyla üretilen müziğin bir uygulamada (ücretsiz de olsa) yayımlanmasına açıkça izin veren bir metin bu denetimde bulunamadı. Uygulama ücretsiz ve reklamsızdır; yine de yayından önce güncel şartlar okunmalı ya da gerekirse hukuki görüş alınmalıdır.",
+   "synthid": "Özgün dosyaların C2PA kaydında SynthID filigranının uygulandığı yazılıdır. Filigranı kaldırmaya yönelik işlem YAPILMADI. Uygulamadaki sıkıştırılmış kopyalarda filigranın sürüp sürmediği bu ortamda DOĞRULANAMADI (ses filigranının sıkıştırmaya dayanıklı olduğu Google tarafından belirtilir); geliştirici, uygulamadaki bir kopyayı Gemini uygulamasındaki SynthID denetimiyle kontrol edebilir."
+  },
+  {
+   "kimlik": "MUZIK-neydua",
+   "tur": "müzik (yapay zekâ)",
+   "uygulamadaki_adi": "Neyin Duası",
+   "uygulamada_nerede": "Ses paneli › Müzikler (Ders Atmosferi); veri bloğu m42-neydua",
+   "ozgun": {
+    "yol": "kaynaklar/muzik/the_prayer_of_the_reed.mp3",
+    "sha256": "167ff727e370429a39671800f87f8952ccc16fc659add34638737f9bb66f7ce6",
+    "bayt": 4326698,
+    "sure_sn": 179.96,
+    "bit_hizi": 192343,
+    "c2pa": {
+     "var": true,
+     "zaman_damgasi_utc": "2026-11-16T19:48:33Z",
+     "imzalayan": "Google LLC",
+     "uretici_kutuphane": "Google C2PA Core Generator Library",
+     "eylemler": [
+      "c2pa.createdkdescr",
+      "c2pa.editedkdescr"
+     ],
+     "aciklamalar": [
+      "Applied imperceptible SynthID watermark.",
+      "Created by Google Generative AI."
+     ],
+     "dijital_kaynak_turu": "trainedAlgorithmicMedia (IPTC: eğitilmiş algoritmayla üretilmiş medya)",
+     "synthid_kaydi": "C2PA kaydında “Applied imperceptible SynthID watermark.” eylemi var"
+    }
+   },
+   "turevler": [
+    {
+     "yol": "tools/v42/muzik/the_prayer_of_the_reed.mp3",
+     "sha256": "74ec94789716d84b35dda3935a427966d596dcceb45017cdbe48856181c890b7",
+     "bayt": 1440122,
+     "not": "V42 (64 kbps MP3) — artık uygulamaya girmiyor, arşiv"
+    },
+    {
+     "yol": "tools/v60/muzik/the_prayer_of_the_reed.webm",
+     "sha256": "d5b33ffd9833624057488c11a35569de5adc3f75a6739dd0d615d1c66d8c4a09",
+     "bayt": 1070758,
+     "sure_sn": 179.97,
+     "bit_hizi": 47598,
+     "not": "V60+ uygulamaya gömülen kopya (40 kbps Opus/WebM)"
+    }
+   ],
+   "gomulu_blok": {
+    "id": "m42-neydua",
+    "sha256_cozulmus": "d5b33ffd9833624057488c11a35569de5adc3f75a6739dd0d615d1c66d8c4a09",
+    "turev_ile_ayni": true
+   },
+   "depoya_eklenme": "2026-11-17 (V42.0) — üretim tarihi DEĞİL",
+   "uretim_tarihi": "2026-11-16T19:48:33Z (C2PA zaman damgası; geliştirici teyit etmeli)",
+   "uretim_konusmasi": "ARŞİVLENMEDİ — kullanıcı işlemi gerekli (uretim-arsivi/muzik/ klasörüne)",
+   "arac": "Google Gemini uygulaması — müzik oluşturma özelliği (Lyria modeli)",
+   "hesap": "Geliştiricinin kişisel Google hesabı; öğrenci teklifiyle edinilmiş Google AI Pro aboneliği (geliştiricinin beyanı)",
+   "yontem": "Metin istemiyle yapay zekâ üretimi; geliştirici tarafından indirildi. Uygulamaya giren kopyalar yalnız boyut için yeniden kodlandı (V42: 64 kbps MP3, V60: 40 kbps Opus/WebM).",
+   "lisans_belgesi": "YOK (ayrı bir lisans belgesi bulunmuyor). Geçerli olan: Google hizmet şartları + Gemini uygulamasına ilişkin ek şartlar/üretken yapay zekâ politikaları (üretim tarihindeki sürümleri arşivlenmeli).",
+   "ticari_durum": "BELİRSİZ — KONTROL EDİLMELİ. Google, üretilen içeriğin sahipliğini üstlenmediğini belirtir; bu, ticari kullanım İZNİ anlamına gelmez. Gemini uygulamasıyla üretilen müziğin bir uygulamada (ücretsiz de olsa) yayımlanmasına açıkça izin veren bir metin bu denetimde bulunamadı. Uygulama ücretsiz ve reklamsızdır; yine de yayından önce güncel şartlar okunmalı ya da gerekirse hukuki görüş alınmalıdır.",
+   "synthid": "Özgün dosyaların C2PA kaydında SynthID filigranının uygulandığı yazılıdır. Filigranı kaldırmaya yönelik işlem YAPILMADI. Uygulamadaki sıkıştırılmış kopyalarda filigranın sürüp sürmediği bu ortamda DOĞRULANAMADI (ses filigranının sıkıştırmaya dayanıklı olduğu Google tarafından belirtilir); geliştirici, uygulamadaki bir kopyayı Gemini uygulamasındaki SynthID denetimiyle kontrol edebilir."
+  },
+  {
+   "kimlik": "MUZIK-isik",
+   "tur": "müzik (yapay zekâ)",
+   "uygulamadaki_adi": "Işığın Dinlendiği Yer",
+   "uygulamada_nerede": "Ses paneli › Müzikler (Ders Atmosferi); veri bloğu m42-isik",
+   "ozgun": {
+    "yol": "kaynaklar/muzik/where_the_light_rests.mp3",
+    "sha256": "bb107a409dbb09b914a687837f5e3cf9870547301d9497fa81e7de99a04f4fbe",
+    "bayt": 1531178,
+    "sure_sn": 63.48,
+    "bit_hizi": 192972,
+    "c2pa": {
+     "var": true,
+     "zaman_damgasi_utc": "2026-11-16T19:30:31Z",
+     "imzalayan": "Google LLC",
+     "uretici_kutuphane": "Google C2PA Core Generator Library",
+     "eylemler": [
+      "c2pa.createdkdescr",
+      "c2pa.editedkdescr"
+     ],
+     "aciklamalar": [
+      "Applied imperceptible SynthID watermark.",
+      "Created by Google Generative AI."
+     ],
+     "dijital_kaynak_turu": "trainedAlgorithmicMedia (IPTC: eğitilmiş algoritmayla üretilmiş medya)",
+     "synthid_kaydi": "C2PA kaydında “Applied imperceptible SynthID watermark.” eylemi var"
+    }
+   },
+   "turevler": [
+    {
+     "yol": "tools/v42/muzik/where_the_light_rests.mp3",
+     "sha256": "8ba47a1d76e182c78fdc946f86df4ad18743b34bede4c9267ea3f06de28051e4",
+     "bayt": 508282,
+     "not": "V42 (64 kbps MP3) — artık uygulamaya girmiyor, arşiv"
+    },
+    {
+     "yol": "tools/v60/muzik/where_the_light_rests.webm",
+     "sha256": "c67570fff1ca47ee3a7581bb05509d9999ed2f323ae01a2c83e5757431f0cfd3",
+     "bayt": 367236,
+     "sure_sn": 63.48,
+     "bit_hizi": 46276,
+     "not": "V60+ uygulamaya gömülen kopya (40 kbps Opus/WebM)"
+    }
+   ],
+   "gomulu_blok": {
+    "id": "m42-isik",
+    "sha256_cozulmus": "c67570fff1ca47ee3a7581bb05509d9999ed2f323ae01a2c83e5757431f0cfd3",
+    "turev_ile_ayni": true
+   },
+   "depoya_eklenme": "2026-11-17 (V42.0) — üretim tarihi DEĞİL",
+   "uretim_tarihi": "2026-11-16T19:30:31Z (C2PA zaman damgası; geliştirici teyit etmeli)",
+   "uretim_konusmasi": "ARŞİVLENMEDİ — kullanıcı işlemi gerekli (uretim-arsivi/muzik/ klasörüne)",
+   "arac": "Google Gemini uygulaması — müzik oluşturma özelliği (Lyria modeli)",
+   "hesap": "Geliştiricinin kişisel Google hesabı; öğrenci teklifiyle edinilmiş Google AI Pro aboneliği (geliştiricinin beyanı)",
+   "yontem": "Metin istemiyle yapay zekâ üretimi; geliştirici tarafından indirildi. Uygulamaya giren kopyalar yalnız boyut için yeniden kodlandı (V42: 64 kbps MP3, V60: 40 kbps Opus/WebM).",
+   "lisans_belgesi": "YOK (ayrı bir lisans belgesi bulunmuyor). Geçerli olan: Google hizmet şartları + Gemini uygulamasına ilişkin ek şartlar/üretken yapay zekâ politikaları (üretim tarihindeki sürümleri arşivlenmeli).",
+   "ticari_durum": "BELİRSİZ — KONTROL EDİLMELİ. Google, üretilen içeriğin sahipliğini üstlenmediğini belirtir; bu, ticari kullanım İZNİ anlamına gelmez. Gemini uygulamasıyla üretilen müziğin bir uygulamada (ücretsiz de olsa) yayımlanmasına açıkça izin veren bir metin bu denetimde bulunamadı. Uygulama ücretsiz ve reklamsızdır; yine de yayından önce güncel şartlar okunmalı ya da gerekirse hukuki görüş alınmalıdır.",
+   "synthid": "Özgün dosyaların C2PA kaydında SynthID filigranının uygulandığı yazılıdır. Filigranı kaldırmaya yönelik işlem YAPILMADI. Uygulamadaki sıkıştırılmış kopyalarda filigranın sürüp sürmediği bu ortamda DOĞRULANAMADI (ses filigranının sıkıştırmaya dayanıklı olduğu Google tarafından belirtilir); geliştirici, uygulamadaki bir kopyayı Gemini uygulamasındaki SynthID denetimiyle kontrol edebilir."
+  },
+  {
+   "kimlik": "MUZIK-kubbe",
+   "tur": "müzik (yapay zekâ)",
+   "uygulamadaki_adi": "Kubbeli Çalışma Odası",
+   "uygulamada_nerede": "Ses paneli › Müzikler (Ders Atmosferi); veri bloğu m42-kubbe",
+   "ozgun": {
+    "yol": "kaynaklar/muzik/the_vaulted_study.mp3",
+    "sha256": "8d0272ceabc5a6a103842a5483ccc5c2a3ef4e842cad1e33b26880ba0869b60f",
+    "bayt": 2811387,
+    "sure_sn": 116.82,
+    "bit_hizi": 192528,
+    "c2pa": {
+     "var": true,
+     "zaman_damgasi_utc": "2026-11-16T19:32:41Z",
+     "imzalayan": "Google LLC",
+     "uretici_kutuphane": "Google C2PA Core Generator Library",
+     "eylemler": [
+      "c2pa.createdkdescr",
+      "c2pa.editedkdescr"
+     ],
+     "aciklamalar": [
+      "Applied imperceptible SynthID watermark.",
+      "Created by Google Generative AI."
+     ],
+     "dijital_kaynak_turu": "trainedAlgorithmicMedia (IPTC: eğitilmiş algoritmayla üretilmiş medya)",
+     "synthid_kaydi": "C2PA kaydında “Applied imperceptible SynthID watermark.” eylemi var"
+    }
+   },
+   "turevler": [
+    {
+     "yol": "tools/v42/muzik/the_vaulted_study.mp3",
+     "sha256": "1f8f77c9921f7deb1bf0a6ef7f716b63429cbb3450836585281a2ca2dfacb7e7",
+     "bayt": 935018,
+     "not": "V42 (64 kbps MP3) — artık uygulamaya girmiyor, arşiv"
+    },
+    {
+     "yol": "tools/v60/muzik/the_vaulted_study.webm",
+     "sha256": "162e8ba29d0cf584bdb9223dd20ca64112c1d1806d666551300de9c35a756850",
+     "bayt": 680247,
+     "sure_sn": 116.83,
+     "bit_hizi": 46581,
+     "not": "V60+ uygulamaya gömülen kopya (40 kbps Opus/WebM)"
+    }
+   ],
+   "gomulu_blok": {
+    "id": "m42-kubbe",
+    "sha256_cozulmus": "162e8ba29d0cf584bdb9223dd20ca64112c1d1806d666551300de9c35a756850",
+    "turev_ile_ayni": true
+   },
+   "depoya_eklenme": "2026-11-17 (V42.0) — üretim tarihi DEĞİL",
+   "uretim_tarihi": "2026-11-16T19:32:41Z (C2PA zaman damgası; geliştirici teyit etmeli)",
+   "uretim_konusmasi": "ARŞİVLENMEDİ — kullanıcı işlemi gerekli (uretim-arsivi/muzik/ klasörüne)",
+   "arac": "Google Gemini uygulaması — müzik oluşturma özelliği (Lyria modeli)",
+   "hesap": "Geliştiricinin kişisel Google hesabı; öğrenci teklifiyle edinilmiş Google AI Pro aboneliği (geliştiricinin beyanı)",
+   "yontem": "Metin istemiyle yapay zekâ üretimi; geliştirici tarafından indirildi. Uygulamaya giren kopyalar yalnız boyut için yeniden kodlandı (V42: 64 kbps MP3, V60: 40 kbps Opus/WebM).",
+   "lisans_belgesi": "YOK (ayrı bir lisans belgesi bulunmuyor). Geçerli olan: Google hizmet şartları + Gemini uygulamasına ilişkin ek şartlar/üretken yapay zekâ politikaları (üretim tarihindeki sürümleri arşivlenmeli).",
+   "ticari_durum": "BELİRSİZ — KONTROL EDİLMELİ. Google, üretilen içeriğin sahipliğini üstlenmediğini belirtir; bu, ticari kullanım İZNİ anlamına gelmez. Gemini uygulamasıyla üretilen müziğin bir uygulamada (ücretsiz de olsa) yayımlanmasına açıkça izin veren bir metin bu denetimde bulunamadı. Uygulama ücretsiz ve reklamsızdır; yine de yayından önce güncel şartlar okunmalı ya da gerekirse hukuki görüş alınmalıdır.",
+   "synthid": "Özgün dosyaların C2PA kaydında SynthID filigranının uygulandığı yazılıdır. Filigranı kaldırmaya yönelik işlem YAPILMADI. Uygulamadaki sıkıştırılmış kopyalarda filigranın sürüp sürmediği bu ortamda DOĞRULANAMADI (ses filigranının sıkıştırmaya dayanıklı olduğu Google tarafından belirtilir); geliştirici, uygulamadaki bir kopyayı Gemini uygulamasındaki SynthID denetimiyle kontrol edebilir."
+  },
+  {
+   "kimlik": "MUZIK-cam",
+   "tur": "müzik (yapay zekâ)",
+   "uygulamadaki_adi": "Cama Vuran Yağmur",
+   "uygulamada_nerede": "Ses paneli › Müzikler (Ders Atmosferi); veri bloğu m42-cam",
+   "ozgun": {
+    "yol": "kaynaklar/muzik/rain_on_the_pane.mp3",
+    "sha256": "ddc794c1be722a3a8ecf4cfcb3377aba1848d9d4d404691a3862768ee1851f27",
+    "bayt": 1387609,
+    "sure_sn": 57.5,
+    "bit_hizi": 193073,
+    "c2pa": {
+     "var": true,
+     "zaman_damgasi_utc": "2026-11-16T19:35:01Z",
+     "imzalayan": "Google LLC",
+     "uretici_kutuphane": "Google C2PA Core Generator Library",
+     "eylemler": [
+      "c2pa.createdkdescr",
+      "c2pa.editedkdescr"
+     ],
+     "aciklamalar": [
+      "Applied imperceptible SynthID watermark.",
+      "Created by Google Generative AI."
+     ],
+     "dijital_kaynak_turu": "trainedAlgorithmicMedia (IPTC: eğitilmiş algoritmayla üretilmiş medya)",
+     "synthid_kaydi": "C2PA kaydında “Applied imperceptible SynthID watermark.” eylemi var"
+    }
+   },
+   "turevler": [
+    {
+     "yol": "tools/v42/muzik/rain_on_the_pane.mp3",
+     "sha256": "d713722574212cd7ad19b87ee91698df1d184b53590e93e750157375c6f294a6",
+     "bayt": 460426,
+     "not": "V42 (64 kbps MP3) — artık uygulamaya girmiyor, arşiv"
+    },
+    {
+     "yol": "tools/v60/muzik/rain_on_the_pane.webm",
+     "sha256": "7dcc0c252811fb85cd386d05ee13613522a1f1078163508f1abba0b0544356f3",
+     "bayt": 338784,
+     "sure_sn": 57.5,
+     "bit_hizi": 47132,
+     "not": "V60+ uygulamaya gömülen kopya (40 kbps Opus/WebM)"
+    }
+   ],
+   "gomulu_blok": {
+    "id": "m42-cam",
+    "sha256_cozulmus": "7dcc0c252811fb85cd386d05ee13613522a1f1078163508f1abba0b0544356f3",
+    "turev_ile_ayni": true
+   },
+   "depoya_eklenme": "2026-11-17 (V42.0) — üretim tarihi DEĞİL",
+   "uretim_tarihi": "2026-11-16T19:35:01Z (C2PA zaman damgası; geliştirici teyit etmeli)",
+   "uretim_konusmasi": "ARŞİVLENMEDİ — kullanıcı işlemi gerekli (uretim-arsivi/muzik/ klasörüne)",
+   "arac": "Google Gemini uygulaması — müzik oluşturma özelliği (Lyria modeli)",
+   "hesap": "Geliştiricinin kişisel Google hesabı; öğrenci teklifiyle edinilmiş Google AI Pro aboneliği (geliştiricinin beyanı)",
+   "yontem": "Metin istemiyle yapay zekâ üretimi; geliştirici tarafından indirildi. Uygulamaya giren kopyalar yalnız boyut için yeniden kodlandı (V42: 64 kbps MP3, V60: 40 kbps Opus/WebM).",
+   "lisans_belgesi": "YOK (ayrı bir lisans belgesi bulunmuyor). Geçerli olan: Google hizmet şartları + Gemini uygulamasına ilişkin ek şartlar/üretken yapay zekâ politikaları (üretim tarihindeki sürümleri arşivlenmeli).",
+   "ticari_durum": "BELİRSİZ — KONTROL EDİLMELİ. Google, üretilen içeriğin sahipliğini üstlenmediğini belirtir; bu, ticari kullanım İZNİ anlamına gelmez. Gemini uygulamasıyla üretilen müziğin bir uygulamada (ücretsiz de olsa) yayımlanmasına açıkça izin veren bir metin bu denetimde bulunamadı. Uygulama ücretsiz ve reklamsızdır; yine de yayından önce güncel şartlar okunmalı ya da gerekirse hukuki görüş alınmalıdır.",
+   "synthid": "Özgün dosyaların C2PA kaydında SynthID filigranının uygulandığı yazılıdır. Filigranı kaldırmaya yönelik işlem YAPILMADI. Uygulamadaki sıkıştırılmış kopyalarda filigranın sürüp sürmediği bu ortamda DOĞRULANAMADI (ses filigranının sıkıştırmaya dayanıklı olduğu Google tarafından belirtilir); geliştirici, uygulamadaki bir kopyayı Gemini uygulamasındaki SynthID denetimiyle kontrol edebilir."
+  },
+  {
+   "kimlik": "GORSEL-elmas",
+   "tur": "görsel (yapay zekâ)",
+   "uygulamadaki_adi": "Elmas kütüphane görseli",
+   "uygulamada_nerede": "Mod seçim ekranı ve Mod paneli kartları; veri bloğu g50-elmas",
+   "ozgun": {
+    "yol": "kaynaklar/v50-gorsel/elmas-kutuphane.png",
+    "sha256": "aaa9ef45b2844a7b7523ec63b219547b6fce2d75b2b01413cf36dad941b5bb73",
+    "bayt": 2585420,
+    "c2pa": {
+     "var": true,
+     "zaman_damgasi_utc": "2026-11-19T09:17:24Z",
+     "imzalayan": "OpenAI Media Service APIdicon",
+     "yazilim": "ChatGPT",
+     "model": "gpt-imageqdigitalSourceTypexFhttp",
+     "eylemler": [
+      "c2pa.converteddwhen",
+      "c2pa.createddwhen",
+      "c2pa.watermarked.unbou"
+     ],
+     "dijital_kaynak_turu": "trainedAlgorithmicMedia (IPTC: eğitilmiş algoritmayla üretilmiş medya)"
+    }
+   },
+   "turevler": [
+    {
+     "yol": "tools/v50/gorsel/elmas.webp",
+     "sha256": "75893dc9da7d2d3d5c9843069459ec4d51d94efefef6278b2023bdaffbeddff8",
+     "bayt": 175130,
+     "not": "uygulamaya gömülen küçültülmüş WebP"
+    }
+   ],
+   "gomulu_blok": {
+    "id": "g50-elmas",
+    "sha256_cozulmus": "75893dc9da7d2d3d5c9843069459ec4d51d94efefef6278b2023bdaffbeddff8",
+    "turev_ile_ayni": true
+   },
+   "depoya_eklenme": "2026-11-19 (V50.0) — üretim tarihi DEĞİL",
+   "uretim_tarihi": "2026-11-19T09:17:24Z (C2PA zaman damgası)",
+   "uretim_konusmasi": "ARŞİVLENMEDİ — kullanıcı işlemi gerekli (uretim-arsivi/gorsel/ klasörüne)",
+   "arac": "OpenAI ChatGPT (görsel üretimi)",
+   "yontem": "Metin istemiyle yapay zekâ üretimi; geliştirici tarafından indirildi (PNG). Uygulamaya giren kopyalar yalnız boyutu küçültülerek WebP yapıldı (V50); içerik değiştirilmedi.",
+   "lisans_belgesi": "YOK (ayrı bir lisans belgesi bulunmuyor). Geçerli olan: OpenAI kullanım şartları (üretim tarihindeki sürümü arşivlenmeli; AB/AEA kullanıcıları için ayrı şartlar vardır).",
+   "ticari_durum": "OpenAI şartlarına göre kullanıcı, yasaların izin verdiği ölçüde çıktının sahibidir ve OpenAI çıktıdaki haklarını kullanıcıya devreder; çıktının benzersiz olmayabileceği ve kullanımından kullanıcının sorumlu olduğu belirtilir. Telif koruması doğup doğmadığı ülkeye göre değişir — KONTROL EDİLMELİ (kesin lisans olarak sunulmamalı).",
+   "c2pa_uygulamada": "Uygulamadaki küçültülmüş WebP kopyalarda C2PA kaydı YOK (yeniden kodlamada düştü). Özgün PNG dosyaları C2PA kaydıyla depoda saklanıyor."
+  },
+  {
+   "kimlik": "GORSEL-altin",
+   "tur": "görsel (yapay zekâ)",
+   "uygulamadaki_adi": "Altın kütüphane görseli",
+   "uygulamada_nerede": "Mod seçim ekranı ve Mod paneli kartları; veri bloğu g50-altin",
+   "ozgun": {
+    "yol": "kaynaklar/v50-gorsel/altin-kutuphane.png",
+    "sha256": "867279f27c9300fc5e655158a2acd29e4e6f1e5f800e56fadc3bbe797c5e8f98",
+    "bayt": 2690122,
+    "c2pa": {
+     "var": true,
+     "zaman_damgasi_utc": "2026-11-19T09:17:26Z",
+     "imzalayan": "OpenAI Media Service APIdicon",
+     "yazilim": "ChatGPT",
+     "model": "gpt-imageqdigitalSourceTypexFhttp",
+     "eylemler": [
+      "c2pa.converteddwhen",
+      "c2pa.createddwhen",
+      "c2pa.watermarked.unbou"
+     ],
+     "dijital_kaynak_turu": "trainedAlgorithmicMedia (IPTC: eğitilmiş algoritmayla üretilmiş medya)"
+    }
+   },
+   "turevler": [
+    {
+     "yol": "tools/v50/gorsel/altin.webp",
+     "sha256": "0034c9f644954dca8afcd9e2d8dfad6b8974983c6a4f952d2cffaa9a09a91780",
+     "bayt": 208440,
+     "not": "uygulamaya gömülen küçültülmüş WebP"
+    }
+   ],
+   "gomulu_blok": {
+    "id": "g50-altin",
+    "sha256_cozulmus": "0034c9f644954dca8afcd9e2d8dfad6b8974983c6a4f952d2cffaa9a09a91780",
+    "turev_ile_ayni": true
+   },
+   "depoya_eklenme": "2026-11-19 (V50.0) — üretim tarihi DEĞİL",
+   "uretim_tarihi": "2026-11-19T09:17:26Z (C2PA zaman damgası)",
+   "uretim_konusmasi": "ARŞİVLENMEDİ — kullanıcı işlemi gerekli (uretim-arsivi/gorsel/ klasörüne)",
+   "arac": "OpenAI ChatGPT (görsel üretimi)",
+   "yontem": "Metin istemiyle yapay zekâ üretimi; geliştirici tarafından indirildi (PNG). Uygulamaya giren kopyalar yalnız boyutu küçültülerek WebP yapıldı (V50); içerik değiştirilmedi.",
+   "lisans_belgesi": "YOK (ayrı bir lisans belgesi bulunmuyor). Geçerli olan: OpenAI kullanım şartları (üretim tarihindeki sürümü arşivlenmeli; AB/AEA kullanıcıları için ayrı şartlar vardır).",
+   "ticari_durum": "OpenAI şartlarına göre kullanıcı, yasaların izin verdiği ölçüde çıktının sahibidir ve OpenAI çıktıdaki haklarını kullanıcıya devreder; çıktının benzersiz olmayabileceği ve kullanımından kullanıcının sorumlu olduğu belirtilir. Telif koruması doğup doğmadığı ülkeye göre değişir — KONTROL EDİLMELİ (kesin lisans olarak sunulmamalı).",
+   "c2pa_uygulamada": "Uygulamadaki küçültülmüş WebP kopyalarda C2PA kaydı YOK (yeniden kodlamada düştü). Özgün PNG dosyaları C2PA kaydıyla depoda saklanıyor."
+  }
+ ],
+ "diger_kalemler": [
+  {
+   "kalem": "Yazı tipleri Inter ve Literata (tools/v62_5/yazi/*.woff2, HTML’e gömülü)",
+   "kaynak": "açık kaynak",
+   "lisans": "SIL Open Font License 1.1 (metinler tools/v62_5/yazi/OFL-*.txt; uygulamada Genel Ayarlar › Uygulama hakkında)",
+   "durum": "TAMAMLANDI"
+  },
+  {
+   "kalem": "pako 1.0.11 (inflate; veri paketlerini açar)",
+   "kaynak": "açık kaynak",
+   "lisans": "MIT + Zlib (tools/v62_14/lisans/; uygulamada Uygulama hakkında)",
+   "durum": "TAMAMLANDI"
+  },
+  {
+   "kalem": "Altın seçim kartı görseli (tools/v42/kart_premium.webp, V42.KP)",
+   "kaynak": "uygulamanın kendi 3B koridor kodundan ekran görüntüsü (tools/v42/kart_gorsel.js)",
+   "lisans": "geliştiricinin kendi çalışması",
+   "durum": "TAMAMLANDI"
+  },
+  {
+   "kalem": "Koridor dokuları (ahşap, mermer, lambri vb.)",
+   "kaynak": "çalışma anında canvas koduyla üretilir (V40/V40.1/V40.2)",
+   "lisans": "geliştiricinin kendi kodu",
+   "durum": "TAMAMLANDI"
+  },
+  {
+   "kalem": "SVG simgeler, avatar/çerçeve/madalya çizimleri, motifler, animasyonlar (CSS)",
+   "kaynak": "uygulama kodunda elle yazılmış SVG/CSS (V48–V62)",
+   "lisans": "geliştiricinin kendi kodu",
+   "durum": "TAMAMLANDI"
+  },
+  {
+   "kalem": "Odak sesleri (kahverengi/beyaz gürültü) ve arayüz ses efektleri",
+   "kaynak": "Web Audio ile çalışma anında sentezlenir",
+   "lisans": "geliştiricinin kendi kodu",
+   "durum": "TAMAMLANDI"
+  },
+  {
+   "kalem": "Bildirim simgesi (res/drawable/ic_bildirim.xml)",
+   "kaynak": "elle yazılmış vektör",
+   "lisans": "geliştiricinin kendi çalışması",
+   "durum": "TAMAMLANDI"
+  },
+  {
+   "kalem": "Tanıtım videoları (docs/tanitim/*.mp4)",
+   "kaynak": "uygulama ekran kayıtları + tools/tanitim/muzik.py ile sentezlenen müzik",
+   "lisans": "geliştiricinin kendi çalışması; ekranlarda yapay zekâ görselleri görünebilir (yukarıdaki görsel kalemleri geçerli)",
+   "durum": "TAMAMLANDI"
+  },
+  {
+   "kalem": "Google Play mağaza ekran görüntüleri ve tanıtım görseli (docs/play/)",
+   "kaynak": "uygulamanın kendi ekranları (tools/v62_15/play/), simge ve Inter yazı tipi",
+   "lisans": "geliştiricinin kendi çalışması; seçim ekranı görüntüsünde ChatGPT görselleri, simgede amblem (aşağıda işaretli) yer alır",
+   "durum": "KONTROL EDİLMELİ"
+  }
+ ],
+ "isaretli": [
+  {
+   "kimlik": "R1",
+   "oncelik": "YÜKSEK",
+   "kalem": "Sureler ve Dualar bölümündeki 20 Arapça sure/dua GÖRSELİ ve meal/okunuş metinleri (veri bloğu seed-sd)",
+   "neden": "Kaynak: “Mealleriyle Namaz Sureleri ve Dualar” PDF’i (başlıkta bir ilçe müftülüğü adı, altbilgide bir web sitesi adresi). Meal ve okunuşun kaynağı PDF’te belirtilmemiş. Görseller PDF’ten alınmış; yayıncının kullanım izni belgelenmemiş.",
+   "oneri": "Yayıncıdan yazılı izin al ya da Diyanet İşleri Başkanlığı’nın kullanım izni açık olan kaynaklarıyla değiştir. Değiştirme kararı geliştiricinindir (bu sürümde içerik DEĞİŞTİRİLMEDİ).",
+   "durum": "KULLANICI İŞLEMİ GEREKLİ"
+  },
+  {
+   "kimlik": "R2",
+   "oncelik": "ORTA",
+   "kalem": "Ders konu anlatımları ve DKAB Merak Köşesi cevaplarında MEB ders kitaplarından birebir alınan metin parçaları",
+   "neden": "Ders kitapları MEB’in yayınıdır; eğitim amaçlı ücretsiz kullanım için bile kapsamlı birebir aktarımın hukuki durumu bu denetimde değerlendirilemez.",
+   "oneri": "MEB’in ders kitabı içeriklerinin dijital platformlarda kullanımına ilişkin güncel izin koşullarını kontrol et; gerekiyorsa izin iste. Kullanım koşullarında “üçüncü taraflara ait içerikler” bölümü bu içerikler için uygulamaya hak iddia etmez.",
+   "durum": "KONTROL EDİLMELİ"
+  },
+  {
+   "kimlik": "R3",
+   "oncelik": "ORTA",
+   "kalem": "Uygulama amblemi ve Android/Play simgesi (V31.EMB gömülü PNG’ler, mipmap-*/ic_launcher*.webp, docs/play/simge-512.png)",
+   "neden": "Amblemin nasıl/hangi araçla üretildiği depoda belgelenmemiş (ilk görüldüğü yer V31 amblemi; Android simgesi 2026-11-15, V36 APK).",
+   "oneri": "Geliştirici amblemin kaynağını (kendi çizimi / yapay zekâ / başka) bu envantere yazmalı; yapay zekâ ile üretildiyse Hakkında kartına eklenmeli.",
+   "durum": "KULLANICI İŞLEMİ GEREKLİ"
+  },
+  {
+   "kimlik": "R4",
+   "oncelik": "ORTA",
+   "kalem": "7 yapay zekâ müziğinin (Gemini/Lyria) ticari dağıtım durumu",
+   "neden": "Sahiplik iddiası olmaması ≠ ticari kullanım izni. Gemini uygulaması için açık ticari kullanım izni bu denetimde bulunamadı.",
+   "oneri": "Yayından önce üretim tarihindeki Google şartlarını oku/arşivle; emin olunamazsa müzikleri kendi sentezlediğin ya da lisansı açık müziklerle değiştir (bu sürümde müzikler DEĞİŞTİRİLMEDİ).",
+   "durum": "KONTROL EDİLMELİ"
+  },
+  {
+   "kimlik": "R5",
+   "oncelik": "DÜŞÜK",
+   "kalem": "Dinleme Merkezi’ndeki YouTube oynatma listesi bağlantısı",
+   "neden": "Uygulama yalnız bağlantı verir, videoları içine almaz. Oynatma listesinin sahibi listede adı geçen okuyucudan farklı bir kişi olarak görünüyor; videoların okuyucunun izniyle yayımlanıp yayımlanmadığı bilinmiyor.",
+   "oneri": "Mümkünse okuyucunun ya da resmî bir kurumun kendi kanalındaki listeyle değiştir.",
+   "durum": "KONTROL EDİLMELİ"
+  },
+  {
+   "kimlik": "R6",
+   "oncelik": "DÜŞÜK",
+   "kalem": "Diyanet (Kur’an-ı Kerim meali), MEB ve TYMM sitelerine verilen bağlantılar",
+   "neden": "Yalnız bağlantı; içerik kopyalanmıyor.",
+   "oneri": "Ek işlem gerekmez.",
+   "durum": "TAMAMLANDI"
+  },
+  {
+   "kimlik": "R7",
+   "oncelik": "DÜŞÜK",
+   "kalem": "ChatGPT ile üretilen iki kütüphane görseli",
+   "neden": "Çıktının benzersiz olmayabileceği ve başka bir eserle benzerlik riski şartlarda belirtilir; görsellerde marka/logo/tanınır kişi yok (gözle bakıldı).",
+   "oneri": "Ek işlem gerekmez; üretim konuşmasını arşivle.",
+   "durum": "KONTROL EDİLMELİ"
+  }
+ ],
+ "dosyalar": [
+  {
+   "yol": "kaynaklar/muzik/before_the_sacred_threshold.mp3",
+   "sha256": "11ff0bc4780c99c66cfa408ece896bf94cf177fa85bdbfddcd7642621a2a459d"
+  },
+  {
+   "yol": "tools/v42/muzik/before_the_sacred_threshold.mp3",
+   "sha256": "86629f5ca3d601e6a036ae83d1b54cdecac52a57a8920f8191e450e018bd46c8"
+  },
+  {
+   "yol": "tools/v60/muzik/before_the_sacred_threshold.webm",
+   "sha256": "6808f0071cc3ba9bd2ca206f77c8f7da185a4c34ef9d698942b95286f6626a5a"
+  },
+  {
+   "yol": "kaynaklar/muzik/sessiz_dua.mp3",
+   "sha256": "00374863fdea34a792fc6c2402db6ab4e4b7eb26362189b52f988230b363ed32"
+  },
+  {
+   "yol": "tools/v42/muzik/sessiz_dua.mp3",
+   "sha256": "ad41a23dfe982be8a96e5dc481cdb41e7933699abb4c3ead94207db30844ed23"
+  },
+  {
+   "yol": "tools/v60/muzik/sessiz_dua.webm",
+   "sha256": "762a95021aa0b658ef6a2d93f7ecdbb5a32e6c2688d4aff5d0c519e5166a12b6"
+  },
+  {
+   "yol": "kaynaklar/muzik/the_reed_s_breath.mp3",
+   "sha256": "a808c60ceeeb12c0dc1393b6cc973fdb96c97e0843f48b7958173df87d4c4074"
+  },
+  {
+   "yol": "tools/v42/muzik/the_reed_s_breath.mp3",
+   "sha256": "7d85617c6d33a2df23e352600de3d86a6a3e830a3f6612945b7653b53d8178e6"
+  },
+  {
+   "yol": "tools/v60/muzik/the_reed_s_breath.webm",
+   "sha256": "627a6b1005ebe075bc285f5868eeb0bd61e43aaf96b2a01c2c917adf77c8f3d2"
+  },
+  {
+   "yol": "kaynaklar/muzik/the_prayer_of_the_reed.mp3",
+   "sha256": "167ff727e370429a39671800f87f8952ccc16fc659add34638737f9bb66f7ce6"
+  },
+  {
+   "yol": "tools/v42/muzik/the_prayer_of_the_reed.mp3",
+   "sha256": "74ec94789716d84b35dda3935a427966d596dcceb45017cdbe48856181c890b7"
+  },
+  {
+   "yol": "tools/v60/muzik/the_prayer_of_the_reed.webm",
+   "sha256": "d5b33ffd9833624057488c11a35569de5adc3f75a6739dd0d615d1c66d8c4a09"
+  },
+  {
+   "yol": "kaynaklar/muzik/where_the_light_rests.mp3",
+   "sha256": "bb107a409dbb09b914a687837f5e3cf9870547301d9497fa81e7de99a04f4fbe"
+  },
+  {
+   "yol": "tools/v42/muzik/where_the_light_rests.mp3",
+   "sha256": "8ba47a1d76e182c78fdc946f86df4ad18743b34bede4c9267ea3f06de28051e4"
+  },
+  {
+   "yol": "tools/v60/muzik/where_the_light_rests.webm",
+   "sha256": "c67570fff1ca47ee3a7581bb05509d9999ed2f323ae01a2c83e5757431f0cfd3"
+  },
+  {
+   "yol": "kaynaklar/muzik/the_vaulted_study.mp3",
+   "sha256": "8d0272ceabc5a6a103842a5483ccc5c2a3ef4e842cad1e33b26880ba0869b60f"
+  },
+  {
+   "yol": "tools/v42/muzik/the_vaulted_study.mp3",
+   "sha256": "1f8f77c9921f7deb1bf0a6ef7f716b63429cbb3450836585281a2ca2dfacb7e7"
+  },
+  {
+   "yol": "tools/v60/muzik/the_vaulted_study.webm",
+   "sha256": "162e8ba29d0cf584bdb9223dd20ca64112c1d1806d666551300de9c35a756850"
+  },
+  {
+   "yol": "kaynaklar/muzik/rain_on_the_pane.mp3",
+   "sha256": "ddc794c1be722a3a8ecf4cfcb3377aba1848d9d4d404691a3862768ee1851f27"
+  },
+  {
+   "yol": "tools/v42/muzik/rain_on_the_pane.mp3",
+   "sha256": "d713722574212cd7ad19b87ee91698df1d184b53590e93e750157375c6f294a6"
+  },
+  {
+   "yol": "tools/v60/muzik/rain_on_the_pane.webm",
+   "sha256": "7dcc0c252811fb85cd386d05ee13613522a1f1078163508f1abba0b0544356f3"
+  },
+  {
+   "yol": "kaynaklar/v50-gorsel/elmas-kutuphane.png",
+   "sha256": "aaa9ef45b2844a7b7523ec63b219547b6fce2d75b2b01413cf36dad941b5bb73"
+  },
+  {
+   "yol": "tools/v50/gorsel/elmas.webp",
+   "sha256": "75893dc9da7d2d3d5c9843069459ec4d51d94efefef6278b2023bdaffbeddff8"
+  },
+  {
+   "yol": "kaynaklar/v50-gorsel/altin-kutuphane.png",
+   "sha256": "867279f27c9300fc5e655158a2acd29e4e6f1e5f800e56fadc3bbe797c5e8f98"
+  },
+  {
+   "yol": "tools/v50/gorsel/altin.webp",
+   "sha256": "0034c9f644954dca8afcd9e2d8dfad6b8974983c6a4f952d2cffaa9a09a91780"
+  },
+  {
+   "yol": "tools/v62_5/yazi/inter-normal-latin-ext.woff2",
+   "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956"
+  },
+  {
+   "yol": "tools/v62_5/yazi/inter-normal-latin.woff2",
+   "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+  },
+  {
+   "yol": "tools/v62_5/yazi/literata-italic-latin-ext.woff2",
+   "sha256": "7c31ade805969f9c83c70560b30f3a328ae41441a8d38c464ac5d8c45b606776"
+  },
+  {
+   "yol": "tools/v62_5/yazi/literata-italic-latin.woff2",
+   "sha256": "99fa032066927b2d91876d59b8d88873882c4c9c34b61c9ecec49b4472d87cf9"
+  },
+  {
+   "yol": "tools/v62_5/yazi/literata-normal-latin-ext.woff2",
+   "sha256": "334990a82ce173e5169f5f0946c679f7d8c1ee8608eb29b56f85284802c712c9"
+  },
+  {
+   "yol": "tools/v62_5/yazi/literata-normal-latin.woff2",
+   "sha256": "7478e1920209e51dcc235d151d2056a0a6e3c54b4436f7030d256f231fe09b58"
+  },
+  {
+   "yol": "tools/v42/kart_premium.webp",
+   "sha256": "a6e98e10480d4e564647ff604097024c96b2659233ccfd8b014369677ac1345c"
+  },
+  {
+   "yol": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.webp",
+   "sha256": "fb6127f867dad9f553d4429d998f61ed9507d6ab4d2dc5874daca2d486eba2ea"
+  },
+  {
+   "yol": "docs/play/simge-512.png",
+   "sha256": "5f2f85ee9bc77fc95fd1cc4ecd6941ef9978b0773fc111e40a235b1f5466c3ef"
+  },
+  {
+   "yol": "docs/play/tanitim-1024x500.png",
+   "sha256": "95bc9ff0617d598c2b3546f71e963e877dc7f1977c87c6ad01511e0c577920ae"
+  }
+ ],
+ "kaynaklar": [
+  "https://openai.com/policies/row-terms-of-use/",
+  "https://openai.com/policies/eu-terms-of-use/",
+  "https://policies.google.com/terms",
+  "https://support.google.com/gemini/ (Gemini uygulaması yardım ve ek şartlar)"
+ ]
+}

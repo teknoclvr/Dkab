@@ -1,0 +1,122 @@
+{
+ "tarih": "2026-12-14T22:02:34.802Z",
+ "gecen": 23,
+ "toplam": 23,
+ "S": [
+  {
+   "ad": "A1 sürüm V62.15, index.html aynı; bütün veri blokları (ders içeriği, oyunlar, yıllık plan, Merak, 7 müzik, 2 görsel) V62.14 ile bayt bayt aynı; eski sürüm dosyaları/APK'lar, özgün müzik/görsel dosyaları değişmedi; HTML'de PIN, açık gmail adresi, özel anahtar yok",
+   "ok": true,
+   "a": "{\"blok\":20,\"medya\":[\"g50-elmas\",\"g50-altin\",\"m42-esik\",\"m42-sessizdua\",\"m42-neynefes\",\"m42-neydua\",\"m42-isik\",\"m42-kubbe\",\"m42-cam\"],\"fark\":[],\"degisen\":[]}"
+  },
+  {
+   "ad": "A2 tek ad “Din Kültürü Öğrenme Platformu”: sayfa başlığı, Android uygulama adı (strings.xml), hatırlatma bildirimi başlığı, PWA kısa adı; eski “Din Kültürü” kısa marka / “Dijital Öğrenme Platformu” yok",
+   "ok": true,
+   "a": "{\"eskiAd\":18}"
+  },
+  {
+   "ad": "A3 gizlilik politikası (uygulama içi = web, iki sayfa): “Kısaca” + 8 başlık aynı sırada; cihazda saklanan veri / içerik güncellemesi interneti / sunucunun teknik bağlantı bilgisi işlemesi / YouTube kullanıcı başlatır / e-postayı kullanıcı gönderir ayrı ayrı yazılı; mutlak “hiçbir sunucuya gönderilmez” iddiaları yok",
+   "ok": true,
+   "a": "{\"app\":[\"Kısaca\",\"Uygulama ve geliştirici bilgileri\",\"Hangi veriler işleniyor?\",\"Veriler nerede saklanıyor?\",\"İnternet bağlantısı ve içerik güncellemeleri\",\"Sorun bildirimi ve e-posta ile iletişim\",\"Bildirimler ve izinler\",\"Verilerin saklanma süresi ve silinmesi\",\"Kullanıcı hakları ve iletişim\"],\"web\":[\"Kısaca\",\"Uygulama ve geliştirici bilgileri\",\"Hangi veriler işleniyor?\",\"Veriler nerede saklanıyor?\",\"İnternet bağlantısı ve içerik güncellemeleri\",\"Sorun bildirimi ve e-posta ile iletişim\",\"Bildirimler ve izinler\",\"Verilerin saklanma süresi ve silinmesi\",\"Kullanıcı hakları ve iletişim\"],\"eksik\":[]}"
+  },
+  {
+   "ad": "A4 uygulama içindeki gizlilik metninin bütün cümleleri web sayfasında birebir var (tek kaynak tools/v62_15/gizlilik)",
+   "ok": true,
+   "a": "[]"
+  },
+  {
+   "ad": "A5 kullanılmayan ölçüm/politika istek kodu kaldırıldı: HTML'de “/api/olay”, “/api/altin/politika”, sendBeacon yok; V62.15 ölçüm kapatma modülü var",
+   "ok": true,
+   "a": "{}"
+  },
+  {
+   "ad": "A6 Kullanım Koşulları 7. bölüm: yapay zekâ destekli içerikler (Gemini/Lyria müzik, ChatGPT görsel; hizmet koşullarına tabi); kesin ticari lisans iddiası yok",
+   "ok": true,
+   "a": "{}"
+  },
+  {
+   "ad": "A7 Android: paket tr.dkab.platform; izinler yalnız INTERNET, POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED; tek bağımlılık androidx.webkit; hedef/derleme API 36, en düşük 24; yedekleme kapalı; dışa açık yalnız başlatıcı etkinliği (ve sistem yayınlarını alan alıcı)",
+   "ok": true,
+   "a": "{\"perm\":[\"android.permission.INTERNET\",\"android.permission.POST_NOTIFICATIONS\",\"android.permission.RECEIVE_BOOT_COMPLETED\"],\"bag\":[\"androidx.webkit:webkit:1.12.1\"],\"disaAcik\":[\".MainActivity\"]}"
+  },
+  {
+   "ad": "A8 dahili lisans envanteri (kaynaklar/lisans-envanteri/envanter.json): 7 müzik + 2 görsel özgün dosyası ve uygulamadaki türevleri SHA-256 ile kayıtlı ve dosyalarla eşleşiyor; belirsiz/üçüncü taraf kalemleri ayrı",
+   "ok": true,
+   "a": "{\"n\":35,\"bozuk\":[]}"
+  },
+  {
+   "ad": "N1 bütün akışlarda (Elmas 10 ekran, Altın 5 ekran, Öğretmen paneli, Genel Ayarların 8 bölümü) tek dış istek türü: içerik güncelleme denetimi (GET …/icerik/manifest.json) — çerez yok, Referer yok, gövde yok; başka hiçbir dış adrese (analiz, yazı tipi, CDN, YouTube, Google) istek yok",
+   "ok": true,
+   "a": "{\"gez\":\"home,topic,games,sd,atlas57,profil46,ayar47,merak627,pek,dene,pdunya,psinif,pders,poyun,profil46,ogretmen\",\"manifest\":[{\"u\":\"https://thrclvr1.github.io/Thrclvr/icerik/manifest.json\",\"m\":\"GET\",\"basliklar\":[\"accept\",\"accept-language\",\"origin\",\"user-agent\",\"sec-ch-ua\",\"sec-ch-ua-mobile\",\"sec-ch-ua-platform\"]}],\"diger\":[],\"ayniKoken\":[\"HEAD /index.html\"]}"
+  },
+  {
+   "ad": "N2 aynı kökene giden istekler yalnız web sürümünün saat doğrulaması (sayfanın kendi adresine HEAD) — /api/ isteği yok; yerel mod engelleyicisi hiç devreye girmedi (engellenen 0)",
+   "ok": true,
+   "a": "{\"ayni\":[\"HEAD /index.html\"],\"eng\":0}"
+  },
+  {
+   "ad": "N3 ölçüm (analiz) kaydı yazılmıyor ve gönderilmiyor: dk-olcum61 oluşmadı, V61.Olcum.gonder ağ isteği yapmadan “ölçüm gönderimi yok” döner; dk-anon61 hiçbir istekte yok",
+   "ok": true,
+   "a": "{\"once\":{\"olc\":null,\"anon\":null},\"sonra\":{\"olc\":null,\"eng\":0,\"gon\":{\"ok\":false,\"neden\":\"ölçüm gönderimi yok (V62.15)\"},\"anon\":\"{\\\"v\\\":1,\\\"id\\\":\\\"cc6d41fbbd65b6e28a42b616\\\",\\\"t\\\":\\\"2026-12-14T22:00:58.636Z\\\"}\"}}"
+  },
+  {
+   "ad": "N4 YouTube: Dinleme Merkezi açıkken YouTube'a hiç istek yok; yalnız kullanıcı “Duaları Dinleyelim”e dokununca YouTube oynatma listesi AYRI pencerede (APK'da harici uygulama) açılır, rel=noopener noreferrer",
+   "ok": true,
+   "a": "{\"ytOnce\":0,\"lnk\":{\"href\":\"https://www.youtube.com/playlist?list=PLYAqyNbNrjxig5HRAIWMmxJKialLvZOv-\",\"t\":\"Duaları Dinleyelim\",\"rel\":\"noopener noreferrer\",\"target\":\"_blank\"},\"popup\":true,\"yt\":[\"https://www.youtube.com/playlist?list=PLYAqyNbNrjxig5HRAIWMmxJKialLvZOv-\"]}"
+  },
+  {
+   "ad": "N5 APK benzetimi: sayfadan dış istek yalnız içerik denetimi (saat doğrulaması APK'da köprüyle: Android ağ saati / generate_204); köprü iletileri yalnız yerel işler (zaman, bildirim, Merak, cihaz bilgisi)",
+   "ok": true,
+   "a": "{\"kopru\":[\"zaman\",\"bildirim-durum\",\"bildirim-ayar\",\"merak-ayar\"],\"dis\":[]}"
+  },
+  {
+   "ad": "S1 Sorun bildir Elmas (konu sonu + Oyunlar), Altın (konu sonu), Öğretmen Araçlar ve Genel Ayarlar'da: form açılınca ve yazarken hiçbir şey gönderilmez; yalnız “E-postayla gönder”e dokununca e-posta uygulaması (ACTION_SENDTO) alıcı report.clvr + doğru konu + açıklama + “Uygulama: Din Kültürü Öğrenme Platformu V62.15” ile açılır; ekran görüntüsü alınmaz, “görseli kendiniz ekleyebilirsiniz” notu var; “henüz gönderilmedi” der",
+   "ok": true,
+   "a": "{\"elmas_konu\":{\"ok\":true,\"konu\":\"[DKAB] Öğrenci (Elmas Mod) – Ders İçeriği\",\"once\":0,\"ara\":0,\"not\":true,\"uyg\":\"Uygulama: Din Kültürü Öğrenme Platformu V62.15\"},\"elmas_oyunlar\":{\"ok\":true,\"konu\":\"[DKAB] Öğrenci (Elmas Mod) – Oyun Hatası\",\"once\":0,\"ara\":0,\"not\":true,\"uyg\":\"Uygulama: Din Kültürü Öğrenme Platformu V62.15\"},\"altin_konu\":{\"ok\":true,\"konu\":\"[DKAB] Öğrenci (Altın Mod) – Ders İçeriği\",\"once\":0,\"ara\":0,\"not\":true,\"uyg\":\"Uygulama: Din Kültürü Öğrenme Platformu V62.15\"},\"genel_ayarlar\":{\"ok\":true,\"konu\":\"[DKAB] Öğrenci (Elmas Mod) – Ders İçeriği\",\"once\":0,\"ara\":0,\"not\":true,\"uyg\":\"Uygulama: Din Kültürü Öğrenme Platformu V62.15\"},\"ogretmen\":{\"ok\":true,\"konu\":\"[DKAB] Öğretmen – Araçlar Sorunu (Haftalık plan)\",\"once\":0,\"ara\":0,\"not\":true,\"uyg\":\"Uygulama: Din Kültürü Öğrenme Platformu V62.15\"}}"
+  },
+  {
+   "ad": "Y1 Genel Ayarlar › Gizlilik politikası › Verilerim › “Verileri yedekle” dosya indirir; dosyada uygulamanın bütün kişisel kayıtları (ilerleme, test, oyun puanı, ödül/Altın Yolculuk, tercihler, profil, bildirim tercihi, Merak, öğretmen sınıf/hafta/notları, eklenen yıllık plan, sorun taslağı) + öğretmen notları/sınavları (IndexedDB) birebir; yalnız cihaz kimliği/saat önbelleği gibi kişisel olmayan kayıtlar dışarıda",
+   "ok": true,
+   "a": "{\"adet\":22,\"haric\":[\"dk-kasa53\",\"dk-gecis629\",\"dk-hesap46\",\"__s\",\"dk-zaman62\"],\"eksik\":[],\"farkli\":[],\"dosya\":\"dkab-kisisel-yedek-2026-12-14.json\"}"
+  },
+  {
+   "ad": "Y2 Profilim'de “Verileri yedekle” ve “Yedekten geri yükle” düğmeleri duruyor",
+   "ok": true,
+   "a": "[\"Verileri yedekle\",\"Yedekten geri yükle\"]"
+  },
+  {
+   "ad": "Y3 değiştirilmiş (özeti tutmayan) yedek dosyası reddedilir, “Hiçbir şey değiştirilmedi” denir, cihazdaki veriler aynen kalır",
+   "ok": true,
+   "a": "Yedek geri yüklenemedi\n\nYedek dosyası bozulmuş ya da değiştirilmiş (özet tutmuyor). Hiçbir şey değiştirilmedi.\n\nBu cihazdaki verilerin değişmedi.\n\nTamam"
+  },
+  {
+   "ad": "Y4 yeni cihazda Profilim › “Yedekten geri yükle”: onay kutusu işaretlenmeden hiçbir şey değişmez; onaylanınca uygulama yeniden açılır ve yeniden açılış ANINDA bütün kişisel kayıtlar yedektekiyle birebir aynı (önceki cihazın verileri silinmeden taşındı, yeni cihazın eski verisi yerine geçti); öğretmen notları/sınavları (IndexedDB) geri geldi; takma ad “Yedekçi”, sınıf 5",
+   "ok": true,
+   "a": "{\"farkli\":[],\"fazla\":[],\"takma\":\"Yedekçi\",\"sinif\":5,\"adet\":19}"
+  },
+  {
+   "ad": "Y5 “Bu cihazdaki bütün verilerimi sil”: silinecekler listelenir; kutuya SİL yazılmadıkça hiçbir şey silinmez; SİL ile kişisel veriler (ilerleme, ödül, öğretmen kaydı, profil) silinir, uygulama ilk açılış (tanışma) ekranına döner, ders içerikleri durur",
+   "ok": true,
+   "a": "{\"yanlis\":{\"dk2\":true,\"og\":true},\"dk2\":\"{\\\"added\\\":{},\\\"patch\\\":{},\\\"raw\\\":[],\\\"prog\\\":{},\\\"cards\\\":{},\\\"dataVersion\\\":\\\"v31\\\",\\\"migrat\",\"og\":null,\"odul\":\"{\\\"v\\\":1,\\\"aktif\\\":\\\"misafir\\\",\\\"h\\\":{\\\"misafir\\\":{\\\"gunler\\\":[\\\"2026-12-15\\\"],\\\"sgun\\\":[],\\\"sgun\",\"pr\":null,\"hafta\":null,\"yp\":null,\"tn\":true,\"konu\":246}"
+  },
+  {
+   "ad": "H1 Uygulama hakkında: “Yapay Zekâ Destekli İçerikler” kartı (Gemini müzik oluşturma + Lyria + öğrenci teklifli Google AI Pro; SynthID kaldırılmadı; ChatGPT görselleri; hizmet koşullarına tabi) + açık kaynak bileşenler (Inter, Literata, pako) + telif satırı; kesin ticari lisans iddiası yok",
+   "ok": true,
+   "a": "Yapay Zekâ Destekli İçerikler\n\nUygulamadaki bazı müzik ve görseller yapay zekâ araçlarıyla oluşturulmuştur.\n\nMüzikler (ses panelindeki “Müzikler”): Google Gemini uygulamasının müzik oluşturma özelliğiyle, Lyria modeli kullanılarak oluşturuldu. Üretimde geliştiricinin kişisel Google hesabındaki, öğrenci teklifiyle edinilmiş Google AI Pro aboneliği kullanıldı. Google'ın yapay zekâ ile üretilen seslere eklediği SynthID filigranını kaldırmaya yönelik bir işlem yapılmamıştır; uygulamadaki kopyalar yalnız dosya boyutu için sıkıştırılmıştır.\nGörseller (mod seçim ekranındaki Elmas ve Altın kütüphane g"
+  },
+  {
+   "ad": "H2 Sürüm bilgisi (APK sahte köprü): uygulama adı, 62.15, Android paketi “62.15 (6215)”",
+   "ok": true,
+   "a": "Uygulama sürümü\n62.15\nPlatform\nAndroid uygulaması\nAndroid paketi\n62.15 (6215)\nAndroid sürümü\n16\nDers içeriği\nSürüm 1 (uygulamayla gelen)\nBelgelerin yürürlük tarihi\nGizlilik politikası\n14 Aralık 2026\nKullanım koşulları\n14 Aralık 2026\n\n© 2026 Din Kültürü Öğrenme Platformu. Tüm hakları saklıdır."
+  },
+  {
+   "ad": "H3 uzun ad “Din Kültürü Öğrenme Platformu” 320/360/390/430 telefon ve tablette seçim ekranında tam görünür; Altın üst çubuğunda (telefonda V62.14’te olduğu gibi yalnız amblem; tablette ad) düğmelerle çakışmaz, taşmaz; yatay kaydırma yok",
+   "ok": true,
+   "a": "[{\"w\":320,\"ok\":true,\"sec\":\"Din Kültürü Öğrenme Platformu\",\"kor\":[],\"ders\":[]},{\"w\":360,\"ok\":true,\"sec\":\"Din Kültürü Öğrenme Platformu\",\"kor\":[],\"ders\":[]},{\"w\":390,\"ok\":true,\"sec\":\"Din Kültürü Öğrenme Platformu\",\"kor\":[],\"ders\":[]},{\"w\":430,\"ok\":true,\"sec\":\"Din Kültürü Öğrenme Platformu\",\"kor\":[],\"ders\":[]},{\"w\":820,\"ok\":true,\"sec\":\"Din Kültürü Öğrenme Platformu\",\"kor\":[],\"ders\":[[276,null,true,false,16.8]]}]"
+  },
+  {
+   "ad": "Z1 sayfa hatası yok",
+   "ok": true,
+   "a": "[]"
+  }
+ ]
+}

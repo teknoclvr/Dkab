@@ -41,7 +41,7 @@ import java.io.OutputStream;
 import java.util.Collections;
 
 /**
- * Din Kültürü platformunu (assets/index.html) tam ekran bir WebView içinde açar.
+ * Din Kültürü Öğrenme Platformu (assets/index.html) tam ekran bir WebView içinde açar.
  *
  * Sayfa sabit bir https kökenden sunulur (https://appassets.androidplatform.net/assets/index.html).
  * Böylece localStorage / sessionStorage verileri (dk2, öğretmen kayıtları, dk-ogretmen-pin ...)

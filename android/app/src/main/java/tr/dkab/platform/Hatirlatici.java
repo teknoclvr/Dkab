@@ -133,7 +133,7 @@ final class Hatirlatici {
         PendingIntent pi = PendingIntent.getActivity(c, ISTEK, ac, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, KANAL) : new Notification.Builder(c);
         b.setSmallIcon(R.drawable.ic_bildirim)
-                .setContentTitle("Din Kültürü")
+                .setContentTitle("Din Kültürü Öğrenme Platformu")
                 .setContentText(metin)
                 .setStyle(new Notification.BigTextStyle().bigText(metin))
                 .setContentIntent(pi)
