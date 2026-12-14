@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- YouTube videoları, Diyanet/MEB bağlantıları ve yazı tipleri için. Uygulamanın kendisi çevrimdışı çalışır. -->
+    <!-- Saat doğrulaması, ders içeriği güncellemesi, YouTube videoları ve Diyanet/MEB bağlantıları için. Uygulamanın kendisi çevrimdışı çalışır. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- V62.4: günlük yerel hatırlatma (sunucu yok). Android 13+ izni kullanıcıdan istenir; açılışta yeniden planlanır. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- V62.12: sorun bildirme — cihazda e-posta uygulaması var mı (Android 11+ paket görünürlüğü). İzin değildir. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="mailto" />
+        </intent>
+    </queries>
 
     <application
         android:label="@string/app_name"
@@ -27,6 +35,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- V62.12: sorun bildirimi e-postasına eklenen tek ekran görüntüsü (salt okunur, dışa kapalı, tek seferlik izinle) -->
+        <provider
+            android:name=".EkranSaglayici"
+            android:authorities="${applicationId}.sorun"
+            android:exported="false"
+            android:grantUriPermissions="true" />
 
         <!-- V62.4: hatırlatma alarmı (yalnız uygulamanın kendi PendingIntent'i; dışa kapalı) -->
         <receiver

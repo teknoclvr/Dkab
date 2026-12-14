@@ -1,0 +1,122 @@
+{
+ "tarih": "2026-12-14T15:33:13.117Z",
+ "gecen": 23,
+ "toplam": 23,
+ "S": [
+  {
+   "ad": "A1 sürüm V62.12, index.html aynı; bütün veri blokları V62.11 ile bayt bayt aynı (içerik/oyun kimlikleri değişmedi); eski sürüm dosyaları/APK'lar değişmedi; HTML'de PIN, açık gmail adresi, özel anahtar yok; alıcı adresi parçalardan kurulur",
+   "ok": true,
+   "a": "{\"blok\":20,\"fark\":[],\"degisen\":[]}"
+  },
+  {
+   "ad": "A2 gizlilik metni (uygulama içi + kök sayfalar + politika sitesi) e-postayla sorun bildirmeyi anlatır; ekran görüntüsü yalnız işaretlenince; gmail adresi, kullanıcı adı, GitHub yok",
+   "ok": true,
+   "a": ""
+  },
+  {
+   "ad": "A3 Android: yeni izin yok (INTERNET, POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED); e-posta için yalnız mailto sorgusu; ekran görüntüsü paylaşımı dışa kapalı sağlayıcıyla (exported=false, grantUriPermissions)",
+   "ok": true,
+   "a": "[\"android.permission.INTERNET\",\"android.permission.POST_NOTIFICATIONS\",\"android.permission.RECEIVE_BOOT_COMPLETED\"]"
+  },
+  {
+   "ad": "L1 telefon 360/390/430 (Altın): yatay taşma yok; oyun kartları TEK sütun, tam genişlik, alt alta; sınıf seçici dikey ve kapalı (yalnız seçili satır + “Başka sınıf seç”)",
+   "ok": true,
+   "a": "{\"360\":{\"sw\":360,\"cw\":360,\"tasan\":0,\"kolon\":1,\"k\":[[12,547,336],[12,671,336],[12,795,336],[12,919,336]],\"cip\":1,\"cipDikey\":null,\"acGor\":true,\"on\":[\"Sınıfım5. sınıf\"],\"onRenk\":\"rgb(226, 183, 101) 0px 0px 0px 2px inset, color(srgb 0.886275 0.717647 0.396078 / 0.8) 0px 6px 16px -10px\"},\"390\":{\"sw\":390,\"cw\":390,\"tasan\":0,\"kolon\":1,\"k\":[[12,522,366],[12,646,366],[12,756,366],[12,866,366]],\"cip\":1,\"cipDikey\":null,\"acGor\":true,\"on\":[\"Sınıfım5. sınıf\"],\"onRenk\":\"rgb(226, 183, 101) 0px 0px 0px 2px inset, color(srgb 0.886275 0.717647 0.396078 / 0.8) 0px 6px 16px -10px\"},\"430\":{\"sw\":430,\"cw\":430,\"tasan\":0,\"kolon\":1,\"k\":[[12,522,406],[12,632,406],[12,742,406],[12,852,406]],\"cip\":1,\"cipDikey\":null,\"acGor\":true,\"on\":[\"Sınıfım5. sınıf\"],\"onRenk\":\"rgb(226, 183, 101) 0px 0px 0px 2px inset, color(srgb 0.886275 0.717647 0.396078 / 0.8) 0px 6px 16px -10px\"}}"
+  },
+  {
+   "ad": "L2 seçici açılınca 11 seçenek alt alta (Sınıfım, Tüm sınıflar, 4–12; program etiketiyle); seçili satır altın vurgulu; 9. sınıf seçilince liste kapanır, kartlar 9. sınıf, taşma yok; sayfa sonundaki satır alt menünün üstünde",
+   "ok": true,
+   "a": "{\"acik\":{\"n\":11,\"exp\":\"true\",\"sw\":390,\"ad\":[\"Sınıfım5. sınıf\",\"Tüm sınıflar612 oyun\",\"4. sınıf2018 programı\",\"5. sınıfTYMM\",\"6. sınıfTYMM\",\"7. sınıfTYMM\",\"8. sınıf2018 programı\",\"9. sınıfTYMM\",\"10. sınıfTYMM\",\"11. sınıfTYMM\",\"12. sınıf2018 programı\"]},\"dokuz\":{\"sec\":{\"tip\":\"sinif\",\"g\":9},\"kapali\":true,\"sw\":390,\"et\":[\"9. sınıf\",\"Bölümünü sen seç\"]},\"alt\":{\"altSon\":740,\"menu\":779}}"
+  },
+  {
+   "ad": "L3 tablet 768: iki sütun, sınıf seçici yatay (11 seçenek görünür, “Başka sınıf seç” yok); 1024/1280: V62.11 düzeni (≥3 sütun); hiçbirinde yatay taşma yok",
+   "ok": true,
+   "a": "{\"768\":{\"sw\":768,\"cw\":768,\"tasan\":0,\"kolon\":2,\"k\":[[16,503,361],[391,503,361],[16,693,361],[391,693,361]],\"cip\":11,\"cipDikey\":false,\"acGor\":false,\"on\":[\"Sınıfım5. sınıf\"],\"onRenk\":\"rgb(255, 242, 200) 0px 0px 0px 1px inset, color(srgb 0.886275 0.717647 0.396078 / 0.7) 0px 0px 16px -2px\"},\"1024\":{\"sw\":1024,\"cw\":1024,\"tasan\":0,\"kolon\":6,\"k\":[[16,503,157],[183,503,157],[350,503,157],[517,503,157]],\"cip\":11,\"cipDikey\":false,\"acGor\":false,\"on\":[\"Sınıfım5. sınıf\"],\"onRenk\":\"rgb(255, 242, 200) 0px 0px 0px 1px inset, color(srgb 0.886275 0.717647 0.396078 / 0.7) 0px 0px 16px -2px\"},\"1280\":{\"sw\":1280,\"cw\":1280,\"tasan\":0,\"kolon\":6,\"k\":[[106,447,170],[286,447,170],[465,447,170],[645,447,170]],\"cip\":11,\"cipDikey\":false,\"acGor\":false,\"on\":[\"Sınıfım5. sınıf\"],\"onRenk\":\"rgb(255, 242, 200) 0px 0px 0px 1px inset, color(srgb 0.886275 0.717647 0.396078 / 0.7) 0px 0px 16px -2px\"}}"
+  },
+  {
+   "ad": "L4 Elmas Oyunlar 360/390/430/768: yatay taşma yok, Elmas (mavi-gümüş) teması — Altın renkleri kullanılmaz",
+   "ok": true,
+   "a": "{\"360\":{\"sw\":360,\"cw\":360,\"tasan\":0,\"prem\":false,\"altinRenk\":false},\"390\":{\"sw\":390,\"cw\":390,\"tasan\":0,\"prem\":false,\"altinRenk\":false},\"430\":{\"sw\":430,\"cw\":430,\"tasan\":0,\"prem\":false,\"altinRenk\":false},\"768\":{\"sw\":768,\"cw\":768,\"tasan\":0,\"prem\":false,\"altinRenk\":false}}"
+  },
+  {
+   "ad": "S1 konu sonu “İçerik hatası bildir” (Altın) ortak formu açar (tek pencere; tür, açıklama, isteğe bağlı ekran görüntüsü, eklenecek bilgiler); konu sonundaki giriş varken alt satır tekrar etmez",
+   "ok": true,
+   "a": "{\"g0\":{\"ic\":true,\"alt\":0},\"f\":{\"n\":1,\"b\":\"İçerik hatası bildir\",\"kat\":[\"Yanlış bilgi\",\"Eksik bilgi\",\"Ayet veya hadis referansı hatalı\",\"Kaynak hatası\",\"Açıklama yetersiz\",\"Yazım hatası\",\"Diğer\"],\"ek\":true,\"oz\":\"Alıcıreport.clvr@gmail.comKonu[DKAB] Öğrenci (Altın Mod) – Ders İçeriğiBölüm (modül)Ders İçeriğiRolÖğrenciModAltın ModSınıf5. sınıf · 2026 Türkiye Yüzyılı Maarif Modeli (TYMM)Ünite1. ALLAH İNANCIKonuEvrendeki Düzeni Fark EtmekKonu kimliğiTPC-5-1-01İçerik bölümüAnlatımUygulamaDin Kültürü V62.12Androi\"},\"oniz\":true}"
+  },
+  {
+   "ad": "S2 “E-postayla gönder” köprüye alıcı + konu + metin + ek bayrağı gönderir: [DKAB] Öğrenci (Altın Mod) – Ders İçeriği; metinde açıklama, modül, rol, mod, sınıf/program, ünite, konu, kimlik, sürüm, Android, model; takma ad YOK",
+   "ok": true,
+   "a": "{\"tur\":\"eposta\",\"alici\":\"report.clvr@gmail.com\",\"konu\":\"[DKAB] Öğrenci (Altın Mod) – Ders İçeriği\",\"metin\":\"İkinci paragrafta yazım hatası var.\\n\\n— Otomatik eklenen bilgiler —\\nBildirim türü: Yazım hatası\\nBölüm (modül): Ders İçeriği\\nRol: Öğrenci\\nMod: Altın Mod\\nSınıf: 5. sınıf · 2026 Türkiye Yüzyılı Maarif Modeli (TYMM)\\nÜnite: 1. ALLAH İNANCI\\nKonu: Evrendeki Düzeni Fark Etmek\\nKonu kimliği: TPC-5-1-01\\nİçerik bölümü: Anlatım\\nUygulama: Din Kültürü V62.12\\nAndroid: 14 (API 34)\\nCihaz: Deneme Telefon X1\\nUygulama paketi sürümü: 62.12 (6212)\\nEkran: 390×844\\nEkran görüntüsü: Ekte\\nTarih: 14 Ara 2026 18:31\\n\",\"ekran\":true}"
+  },
+  {
+   "ad": "S3 sonuç ekranı “gönderildi” DEMEZ (“henüz gönderilmedi … Gönder’e dokun”); kayıt durumu “eposta”; taslak saklı; “Gönderdim, taslağı sil” taslağı siler",
+   "ok": true,
+   "a": "{\"son\":\"İçerik hatası bildir\\nE-posta uygulaman açıldı\\n\\nAlıcı, konu ve metin hazır. Bildirimin henüz gönderilmedi: göndermek için e-posta uygulamasında Gönder'e dokun. Uygulama e-postanın gönderilip gönderilmediğini göremez.\\n\\nGönderdiysen taslağı silebilirsin; göndermediysen taslak bu cihazda saklanır ve for\",\"kayit\":\"eposta\"}"
+  },
+  {
+   "ad": "S3b “Gönderdim, taslağı sil” sonrası taslak yok",
+   "ok": true,
+   "a": "0"
+  },
+  {
+   "ad": "S4 Altın: her ekranda TEK “Sorun bildir” girişi (koridor tam sahne hariç; ders ekranında konu sonu girişi); çizimden sonra gözlemci döngüsü yok (0 değişiklik)",
+   "ok": true,
+   "a": "[[\"pdunya\",\"pdunya\",0,0,0],[\"psinif\",\"psinif\",1,0,0],[\"pders\",\"pders\",0,1,0],[\"poyun\",\"poyun\",1,0,0],[\"games\",\"games\",1,0,0],[\"links\",\"links\",1,0,0],[\"merak627\",\"merak627\",1,0,0],[\"profil46\",\"profil46\",1,0,0],[\"ayar47\",\"ayar47\",1,0,0],[\"atlas57\",\"atlas57\",1,0,0],[\"sd\",\"sd\",1,0,0],[\"pek\",\"pek\",1,0,0],[\"dene\",\"dene\",1,0,0],[\"search\",\"search\",1,0,0],[\"cark56\",\"cark56\",1,0,0]]"
+  },
+  {
+   "ad": "S5 e-posta uygulaması yoksa açık hata (“bulunamadı … gönderilmedi”), adres/metin kopyalama; kayıt “gönderildi” yazılmaz; yazılanlar taslak olarak kalır ve form yeniden açılınca geri gelir; boş form doğrulanır",
+   "ok": true,
+   "a": "{\"h1\":\"Lütfen bir bildirim türü seç.\",\"r\":{\"son\":\"Sorun bildir\\nE-posta uygulaması bulunamadı\\n\\nBu cihazda e-posta gönderebilen bir uygulama yok. Bir e-posta uygulaması kurup yeniden deneyebilir ya da aşağıdaki bilgileri kopyalayıp başka bir yoldan ile\",\"ep\":[\"[DKAB] Öğrenci (Elmas Mod) – Oyun Hatası\"],\"kayit\":0},\"geri\":{\"not\":true,\"v\":\"Oyun açılırken takıldı.\",\"kat\":\"Oyun açılmıyor / takılıyor\"}}"
+  },
+  {
+   "ad": "S6 Elmas: her ekranda tek “Sorun bildir” girişi; gözlemci döngüsü yok",
+   "ok": true,
+   "a": "[[\"home\",\"home\",1,0,0],[\"classes\",\"classes\",1,0,0],[\"grade\",\"grade\",1,0,0],[\"topic\",\"topic\",0,1,0],[\"games\",\"games\",1,0,0],[\"merak627\",\"merak627\",1,0,0],[\"profil46\",\"profil46\",1,0,0],[\"ayar47\",\"ayar47\",1,0,0],[\"atlas57\",\"atlas57\",1,0,0],[\"sd\",\"sd\",1,0,0],[\"pek\",\"pek\",1,0,0],[\"dene\",\"dene\",1,0,0],[\"search\",\"search\",1,0,0],[\"cark56\",\"cark56\",1,0,0]]"
+  },
+  {
+   "ad": "S7 “Soruyu bildir” (V48 girişi) ortak forma bağlı: başlık “Soruyu bildir”, konu “[DKAB] Öğrenci (Elmas Mod) – Soru Hatası”, soru kimliği eklenir",
+   "ok": true,
+   "a": "{\"b\":\"Soruyu bildir\",\"oz\":\"Alıcıreport.clvr@gmail.comKonu[DKAB] Öğrenci (Elmas Mod) – Soru HatasıBölüm (modül)Oyun (Çark Çevirme) › SoruRolÖğrenciModElmas ModSınıf5. sınıf · 2026 Türkiye Yüzyılı Maarif Modeli (TYMM)Ünite1. ALLAH İNANCIKonuEvrendeki Düzeni Fark EtmekKonu kimliğiTPC-5-1-01İçerik bölümüMini TestSoru kimliğiQ-DKAB-5-0008UygulamaDin Kültürü V62.12Android14 (API 34)CihazDeneme Telefon X1Uygulama paketi sürümü62.12 (6212)Ekran390×844Tarih14 Ara 2026 18:32\"}"
+  },
+  {
+   "ad": "S8 Öğretmen › Araçlar › Sorun Bildir: menü (Haftalık · Sınıflarım · Araçlar) ve form alanları aynen; doğrulama aynı; alanlar taslak olarak saklanır; editör/PIN düğmesi yok",
+   "ok": true,
+   "a": "{\"sek\":{\"o\":{\"hafta\":[1,\"V62.Sorun.ac({\\\"tur\\\":\\\"ogretmen\\\",\\\"modul\\\":\\\"Öğretmen › Haftalık Plan\\\"})\"],\"sinif\":[1,\"V62.Sorun.ac({\\\"tur\\\":\\\"ogretmen\\\",\\\"modul\\\":\\\"Öğretmen › Sınıflarım\\\"})\"]},\"menu\":[\"Haftalık\",\"Sınıflarım\",\"Araçlar\"],\"sub\":[\"Sorun Bildir\"],\"alan\":[\"bolum\",\"sinif\",\"konu\",\"ack\",\"not\"],\"dug\":\"E-postayla gönder\",\"alt\":0,\"editor\":0,\"ap51\":false},\"h1\":\"Hatanın bulunduğu bölümü seç.\",\"taslak\":{\"kat\":\"Haftalık plan\",\"ack\":\"3. haftadaki kazanım iki kez görünüyor.\",\"f\":{\"bolum\":\"Haftalık plan\",\"sinif\":\"5\",\"konu\":\"TPC-5-1-01\",\"ack\":\"3. haftadaki kazanım iki kez görünüyor.\",\"not\":\"Tablette fark ettim.\"},\"t\":\"2026-12-14T15:32:25.287Z\"}}"
+  },
+  {
+   "ad": "S9 öğretmen e-postası: konu “[DKAB] Öğretmen – Araçlar Sorunu (Haftalık plan)”, metinde açıklama + ek not, tür = bölüm, rol Öğretmen, sınıf/konu; gönderdim → taslak silinir, listede “E-posta uygulamasında açıldı”; diğer sekmelerde alt satır “Öğretmen – … Sorunu”",
+   "ok": true,
+   "a": "{\"ep\":\"[DKAB] Öğretmen – Araçlar Sorunu (Haftalık plan)\",\"sonra\":{\"t\":null,\"l\":\"Haftalık plan · 5. sınıf · Evrendeki Düzeni Fark Etmek\\n\\n3. haftadaki kazanım iki kez görünüyor.\\n\\nE-posta uygulamasında açıldı\\n· 14.12.2026 18:32:25 · kayıt no 48bee3d5\"},\"sek\":{\"hafta\":[1,\"V62.Sorun.ac({\\\"tur\\\":\\\"ogretmen\\\",\\\"modul\\\":\\\"Öğretmen › Haftalık Plan\\\"})\"],\"sinif\":[1,\"V62.Sorun.ac({\\\"tur\\\":\\\"ogretmen\\\",\\\"modul\\\":\\\"Öğretmen › Sınıflarım\\\"})\"]}}"
+  },
+  {
+   "ad": "S10 web: Merak kartındaki “Sorun bildir” → mailto (alıcı, konu “[DKAB] Öğrenci (Elmas Mod) – Merak Köşesi”, metin, Merak kimliği); web’de ekran görüntüsü kutusu yok; kopyalama seçenekleri; Profilim’de “Sorun bildir” kartı",
+   "ok": true,
+   "a": "{\"b\":true,\"ek\":false,\"web\":false,\"href\":\"mailto:report.clvr@gmail.com?subject=[DKAB] Öğrenci (Elmas Mod) – Merak Köşesi&body=Cevap metni eksik görünüyor.\\n\\n— Otomatik eklenen bilgiler —\\nBildirim türü: Cevap hatalı\\nBölüm (modül): Merak Köşesi (konu kartı)\\nRol: Öğrenci\\nMod: Elmas Mod\\nSınıf: 4. sınıf · 2018 programı\\nProfildeki sınıf: 5. sınıf\\n\",\"son\":\"Sorun bildir\\nE-posta hazırlandı\\n\\nTarayıcın, cihazındaki e-posta uygulamasını açmayı denedi. Bildirimin henüz gönderilmedi: göndermek için e-posta uygulamasında \",\"prof\":1,\"profT\":\" Sorun bildir\"}"
+  },
+  {
+   "ad": "D1 giriş/editör/Google/PIN ekranı ve düğmesi hiçbir öğrenci ekranında yok (iki mod); editör rotaları ana sayfaya döner; editöre/yönetime giden görünür bağlantı yok",
+   "ok": true,
+   "a": "{\"bulgu\":[],\"link\":[]}"
+  },
+  {
+   "ad": "D2 GM-DKAB-8-0001 (8. sınıf, programYear 2026 ≠ 8. sınıfın 2018 programı, kaynak doğrulaması C/kaynaksız) yayınlanmadı: taslak, oyun listesinde yok",
+   "ok": true,
+   "a": "{\"status\":\"draft\",\"grade\":8,\"py\":\"2026\",\"kd\":\"C\",\"gor\":false}"
+  },
+  {
+   "ad": "D3 öğrenci konu ekranlarında (bütün sınıfların görünür konuları) DATA_PENDING / review / incelemede / taslak / kaynak bekleniyor ifadesi yok",
+   "ok": true,
+   "a": "{\"n\":174,\"h\":[]}"
+  },
+  {
+   "ad": "D4 kişisel yedek → başka cihaza geri yükleme → yeniden açılış: sınıf (7), takma ad, ilerleme, test sonucu, oyun puanı, Altın Yolculuk günleri, koleksiyon (avatar) ve seçimi, tercihler (tema, Altın gündüz, son mod), 3B oyun kaydı, sorun taslağı geri gelir",
+   "ok": true,
+   "a": "{\"sinif\":7,\"takma\":\"Ayşe\",\"prog\":{\"n\":3,\"c\":2,\"t\":1765700000000},\"tests\":1,\"gscore\":{\"best\":9,\"t\":1765700000000},\"gunler\":[\"2026-11-01\",\"2026-11-02\",\"2026-11-03\"],\"avatar\":\"kristal\",\"kristal\":true,\"tema\":\"light\",\"pt\":\"gunduz\",\"oyun41\":{\"v\":1,\"oyunlar\":{\"kutuphane\":{\"5-2026-U01\":{\"v\":1,\"yildiz\":3,\"bitti\":true}}},\"ayar\":{\"kalite\":\"orta\"}},\"sorun\":true,\"son\":\"premium\"}"
+  },
+  {
+   "ad": "Z1 sayfa hatası yok; içerik güncelleme denetimi (imzalı manifest — testte engellendi) dışında hiçbir dış istek yok",
+   "ok": true,
+   "a": "{\"HATA\":[],\"DIS\":[],\"icerikDenetimi\":5}"
+  }
+ ]
+}

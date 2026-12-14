@@ -1,0 +1,260 @@
+{
+ "durum": {
+  "topics": {
+   "published": 190,
+   "draft": 56
+  },
+  "questions": {
+   "published": 723
+  },
+  "flashcards": {
+   "published": 672
+  },
+  "games": {
+   "draft": 2,
+   "published": 612,
+   "review": 7
+  },
+  "concepts": {
+   "review": 629
+  },
+  "entities": {
+   "review": 378
+  },
+  "outcomeLinks": {
+   "incelemede": 223
+  },
+  "units": {
+   "review": 60
+  },
+  "outcomes": {
+   "review": 238
+  }
+ },
+ "oyun": {
+  "4": {
+   "program": "2018",
+   "kayit": 87,
+   "oynanir": 87,
+   "desteklenmeyen": 0,
+   "hatali": 0,
+   "c": 0,
+   "yayinlanan": 87,
+   "eslesen": 87,
+   "uyumsuz": 0,
+   "elmas": 84,
+   "altin": 87,
+   "tur": {
+    "matching": 15,
+    "quiz": 17,
+    "grouping": 2,
+    "wheel": 8,
+    "ordering": 2,
+    "wordsearch": 2,
+    "tabu": 2,
+    "eksik": 11,
+    "benkimim": 1,
+    "hata": 9,
+    "eleme": 13,
+    "olay": 5
+   }
+  },
+  "5": {
+   "program": "2026",
+   "kayit": 132,
+   "oynanir": 132,
+   "desteklenmeyen": 0,
+   "hatali": 0,
+   "c": 0,
+   "yayinlanan": 132,
+   "eslesen": 132,
+   "uyumsuz": 0,
+   "elmas": 130,
+   "altin": 132,
+   "tur": {
+    "quiz": 36,
+    "wheel": 10,
+    "matching": 15,
+    "grouping": 5,
+    "ordering": 1,
+    "wordsearch": 4,
+    "eksik": 13,
+    "benkimim": 1,
+    "hata": 13,
+    "eleme": 31,
+    "olay": 2,
+    "tabu": 1
+   }
+  },
+  "6": {
+   "program": "2026",
+   "kayit": 76,
+   "oynanir": 76,
+   "desteklenmeyen": 0,
+   "hatali": 0,
+   "c": 0,
+   "yayinlanan": 76,
+   "eslesen": 76,
+   "uyumsuz": 0,
+   "elmas": 72,
+   "altin": 76,
+   "tur": {
+    "quiz": 24,
+    "matching": 3,
+    "grouping": 2,
+    "wordsearch": 3,
+    "tabu": 3,
+    "eksik": 14,
+    "benkimim": 1,
+    "hata": 3,
+    "eleme": 19,
+    "wheel": 3,
+    "olay": 1
+   }
+  },
+  "7": {
+   "program": "2026",
+   "kayit": 78,
+   "oynanir": 78,
+   "desteklenmeyen": 0,
+   "hatali": 0,
+   "c": 4,
+   "yayinlanan": 74,
+   "eslesen": 78,
+   "uyumsuz": 0,
+   "elmas": 72,
+   "altin": 74,
+   "tur": {
+    "matching": 11,
+    "quiz": 20,
+    "grouping": 2,
+    "wheel": 2,
+    "wordsearch": 1,
+    "tabu": 1,
+    "eksik": 15,
+    "benkimim": 1,
+    "hata": 8,
+    "eleme": 15,
+    "olay": 2
+   }
+  },
+  "8": {
+   "program": "2018",
+   "kayit": 71,
+   "oynanir": 71,
+   "desteklenmeyen": 0,
+   "hatali": 0,
+   "c": 1,
+   "yayinlanan": 70,
+   "eslesen": 70,
+   "uyumsuz": 1,
+   "elmas": 67,
+   "altin": 70,
+   "tur": {
+    "matching": 6,
+    "quiz": 22,
+    "wordsearch": 2,
+    "tabu": 2,
+    "eksik": 13,
+    "benkimim": 1,
+    "eleme": 17,
+    "hata": 4,
+    "wheel": 3,
+    "olay": 1
+   }
+  },
+  "9": {
+   "program": "2026",
+   "kayit": 59,
+   "oynanir": 59,
+   "desteklenmeyen": 0,
+   "hatali": 0,
+   "c": 1,
+   "yayinlanan": 58,
+   "eslesen": 59,
+   "uyumsuz": 0,
+   "elmas": 57,
+   "altin": 58,
+   "tur": {
+    "quiz": 20,
+    "matching": 2,
+    "eksik": 16,
+    "hata": 4,
+    "eleme": 15,
+    "wheel": 1,
+    "tabu": 1
+   }
+  },
+  "10": {
+   "program": "2026",
+   "kayit": 39,
+   "oynanir": 39,
+   "desteklenmeyen": 0,
+   "hatali": 0,
+   "c": 1,
+   "yayinlanan": 38,
+   "eslesen": 39,
+   "uyumsuz": 0,
+   "elmas": 37,
+   "altin": 38,
+   "tur": {
+    "quiz": 14,
+    "eksik": 8,
+    "eleme": 11,
+    "hata": 2,
+    "wheel": 1,
+    "tabu": 1,
+    "matching": 2
+   }
+  },
+  "11": {
+   "program": "2026",
+   "kayit": 35,
+   "oynanir": 35,
+   "desteklenmeyen": 0,
+   "hatali": 0,
+   "c": 1,
+   "yayinlanan": 34,
+   "eslesen": 35,
+   "uyumsuz": 0,
+   "elmas": 31,
+   "altin": 34,
+   "tur": {
+    "quiz": 11,
+    "tabu": 2,
+    "eksik": 9,
+    "benkimim": 1,
+    "eleme": 8,
+    "hata": 1,
+    "wheel": 1,
+    "matching": 1,
+    "olay": 1
+   }
+  },
+  "12": {
+   "program": "2018",
+   "kayit": 44,
+   "oynanir": 44,
+   "desteklenmeyen": 0,
+   "hatali": 0,
+   "c": 1,
+   "yayinlanan": 43,
+   "eslesen": 44,
+   "uyumsuz": 0,
+   "elmas": 41,
+   "altin": 43,
+   "tur": {
+    "quiz": 13,
+    "matching": 3,
+    "wheel": 2,
+    "wordsearch": 1,
+    "benkimim": 1,
+    "hata": 4,
+    "eleme": 9,
+    "eksik": 7,
+    "tabu": 1,
+    "olay": 3
+   }
+  }
+ }
+}

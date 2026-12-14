@@ -108,3 +108,5 @@ tests/v62_10/.gerileme/
 tools/v62_10/__pycache__/
 tools/v62_11/.okunur/
 tests/v62_11/.gerileme/
+tools/v62_12/.okunur/
+tests/v62_12/.gerileme/

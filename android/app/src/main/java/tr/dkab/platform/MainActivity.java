@@ -104,6 +104,7 @@ public class MainActivity extends Activity {
         bekleyenHedef = hedefOku(getIntent());
         bekleyenMerak = merakOku(getIntent());
         Hatirlatici.kanal(this);
+        SorunBildir.temizle(this);   // V62.12: önceki oturumdan kalan sorun bildirimi ekran görüntüsü
         MerakBildirim.kanal(this);
 
         WebSettings s = web.getSettings();
@@ -228,6 +229,19 @@ public class MainActivity extends Activity {
             if ("zaman".equals(tur)) { zaman(yanit); return; }
             if (tur.startsWith("bildirim-")) { bildirimKopru(tur, o, yanit); return; }
             if (tur.startsWith("merak-")) { merakKopru(tur, o, yanit); return; }
+            // V62.12: sorun bildirme (e-posta uygulaması, isteğe bağlı ekran görüntüsü, cihaz bilgisi)
+            if ("cihaz".equals(tur)) { yanit.postMessage(SorunBildir.cihaz(this).toString()); return; }
+            if ("eposta".equals(tur)) { yanit.postMessage(SorunBildir.eposta(this, o).toString()); return; }
+            if ("ekran-al".equals(tur)) {
+                web.post(() -> {
+                    String c;
+                    try { c = SorunBildir.ekranAl(this, web).toString(); }
+                    catch (Throwable t) { c = "{\"tur\":\"ekran-al\",\"ok\":false}"; }
+                    yanit.postMessage(c);
+                });
+                return;
+            }
+            if ("ekran-sil".equals(tur)) { SorunBildir.temizle(this); return; }
             if (!"kaydet".equals(tur)) return;
             String ad = o.optString("ad", "dosya");
             String veri = o.optString("veri", "");
