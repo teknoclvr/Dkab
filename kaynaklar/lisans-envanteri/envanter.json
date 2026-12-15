@@ -1,7 +1,7 @@
 {
  "v": 1,
- "olusturan": "tools/v62_15/envanter.py",
- "uygulama_surumu": "V62.15",
+ "olusturan": "tools/v62_16/envanter.py",
+ "uygulama_surumu": "V62.16",
  "not": "Dahili belge. Kesin lisans beyanı değildir; “KONTROL EDİLMELİ” kalemler yayından önce geliştirici tarafından teyit edilmelidir.",
  "yz_kalemleri": [
   {
@@ -558,8 +558,14 @@
    "durum": "TAMAMLANDI"
   },
   {
+   "kalem": "Google Mobile Ads SDK (com.google.android.gms:play-services-ads 25.6.0 ve Google Play hizmetleri / AndroidX bağımlılıkları; yalnız Android APK/AAB, V62.16)",
+   "kaynak": "Google (Maven deposu); HTML’e girmez",
+   "lisans": "Maven POM: “Android Software Development Kit License” (developer.android.com/studio/terms); AdMob kullanımı ayrıca Google AdMob ve AdSense şartlarına bağlıdır. Geçişli açık kaynak bağımlılıkların (ör. AndroidX, Apache 2.0) uygulama içinde bildirim gerekip gerekmediği denetlenmedi",
+   "durum": "KONTROL EDİLMELİ"
+  },
+  {
    "kalem": "Google Play mağaza ekran görüntüleri ve tanıtım görseli (docs/play/)",
-   "kaynak": "uygulamanın kendi ekranları (tools/v62_15/play/), simge ve Inter yazı tipi",
+   "kaynak": "uygulamanın kendi ekranları (tools/v62_15/play/magaza.js; tanıtım görseli tools/v62_16/play/gorsel.py), simge ve Inter yazı tipi",
    "lisans": "geliştiricinin kendi çalışması; seçim ekranı görüntüsünde ChatGPT görselleri, simgede amblem (aşağıda işaretli) yer alır",
    "durum": "KONTROL EDİLMELİ"
   }
@@ -761,7 +767,7 @@
   },
   {
    "yol": "docs/play/tanitim-1024x500.png",
-   "sha256": "95bc9ff0617d598c2b3546f71e963e877dc7f1977c87c6ad01511e0c577920ae"
+   "sha256": "eef0277ea81a0f44db4e28b7bd27ff24a4ed6bdeebce25e4b9221f51d5e1fec9"
   }
  ],
  "kaynaklar": [

@@ -1,4 +1,4 @@
-# Dahili lisans envanteri (V62.15)
+# Dahili lisans envanteri (V62.16)
 
 > Geliştirici için iç belge. Uygulamaya girmez, yayımlanmaz. Kesin lisans beyanı değildir. Yeniden üretmek için: `python3 tools/v62_15/envanter.py` (dosyaları yalnız okur).
 
@@ -47,7 +47,8 @@
 | Odak sesleri (kahverengi/beyaz gürültü) ve arayüz ses efektleri | Web Audio ile çalışma anında sentezlenir | geliştiricinin kendi kodu | TAMAMLANDI |
 | Bildirim simgesi (res/drawable/ic_bildirim.xml) | elle yazılmış vektör | geliştiricinin kendi çalışması | TAMAMLANDI |
 | Tanıtım videoları (docs/tanitim/*.mp4) | uygulama ekran kayıtları + tools/tanitim/muzik.py ile sentezlenen müzik | geliştiricinin kendi çalışması; ekranlarda yapay zekâ görselleri görünebilir (yukarıdaki görsel kalemleri geçerli) | TAMAMLANDI |
-| Google Play mağaza ekran görüntüleri ve tanıtım görseli (docs/play/) | uygulamanın kendi ekranları (tools/v62_15/play/), simge ve Inter yazı tipi | geliştiricinin kendi çalışması; seçim ekranı görüntüsünde ChatGPT görselleri, simgede amblem (aşağıda işaretli) yer alır | KONTROL EDİLMELİ |
+| Google Mobile Ads SDK (com.google.android.gms:play-services-ads 25.6.0 ve Google Play hizmetleri / AndroidX bağımlılıkları; yalnız Android APK/AAB, V62.16) | Google (Maven deposu); HTML’e girmez | Maven POM: “Android Software Development Kit License” (developer.android.com/studio/terms); AdMob kullanımı ayrıca Google AdMob ve AdSense şartlarına bağlıdır. Geçişli açık kaynak bağımlılıkların (ör. AndroidX, Apache 2.0) uygulama içinde bildirim gerekip gerekmediği denetlenmedi | KONTROL EDİLMELİ |
+| Google Play mağaza ekran görüntüleri ve tanıtım görseli (docs/play/) | uygulamanın kendi ekranları (tools/v62_15/play/magaza.js; tanıtım görseli tools/v62_16/play/gorsel.py), simge ve Inter yazı tipi | geliştiricinin kendi çalışması; seçim ekranı görüntüsünde ChatGPT görselleri, simgede amblem (aşağıda işaretli) yer alır | KONTROL EDİLMELİ |
 
 ## 4. Ayrıca işaretlenen (üçüncü taraf hakları / belirsiz) kalemler
 

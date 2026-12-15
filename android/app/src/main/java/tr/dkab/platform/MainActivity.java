@@ -24,6 +24,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.Toast;
 
 
@@ -79,6 +80,9 @@ public class MainActivity extends Activity {
 
     private FrameLayout root;
     private WebView web;
+    /** V62.16: WebView + altında ana ekran banner alanı (Reklam.java). Reklam yalnız sayfa istediğinde ve yüklendiyse görünür. */
+    private LinearLayout govde;
+    private Reklam reklam;
     private WebViewAssetLoader assetLoader;
 
     private ValueCallback<Uri[]> fileCallback;
@@ -96,7 +100,11 @@ public class MainActivity extends Activity {
         root.setBackgroundColor(Color.parseColor("#0B1020"));
         web = new WebView(this);
         web.setBackgroundColor(Color.parseColor("#0B1020"));
-        root.addView(web, new FrameLayout.LayoutParams(
+        govde = new LinearLayout(this);
+        govde.setOrientation(LinearLayout.VERTICAL);
+        govde.addView(web, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        if (Reklam.etkin()) reklam = new Reklam(this, govde);
+        root.addView(govde, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
         applySystemBarInsets();
@@ -170,6 +178,7 @@ public class MainActivity extends Activity {
                 root.addView(view, new FrameLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
                 web.setVisibility(View.GONE);
+                if (reklam != null) reklam.tamEkran(true);
             }
 
             @Override
@@ -232,6 +241,8 @@ public class MainActivity extends Activity {
             // V62.12/V62.13: sorun bildirme (yalnız e-posta uygulamasını açma + cihaz bilgisi; ekran görüntüsü V62.13'te kaldırıldı)
             if ("cihaz".equals(tur)) { yanit.postMessage(SorunBildir.cihaz(this).toString()); return; }
             if ("eposta".equals(tur)) { yanit.postMessage(SorunBildir.eposta(this, o).toString()); return; }
+            // V62.16: ana ekran reklamı — sayfa yalnız izin verilen ekranlarda goster:true der (V62.Reklam)
+            if ("reklam".equals(tur)) { if (reklam != null) reklam.goster(o.optBoolean("goster", false)); return; }
             if (!"kaydet".equals(tur)) return;
             String ad = o.optString("ad", "dosya");
             String veri = o.optString("veri", "");
@@ -518,6 +529,7 @@ public class MainActivity extends Activity {
         root.removeView(customView);
         customView = null;
         web.setVisibility(View.VISIBLE);
+        if (reklam != null) reklam.tamEkran(false);
         if (customViewCallback != null) customViewCallback.onCustomViewHidden();
         customViewCallback = null;
         root.requestApplyInsets();
@@ -558,6 +570,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
+        if (reklam != null) reklam.durakla();
         web.onPause();
         super.onPause();
     }
@@ -566,6 +579,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         web.onResume();
+        if (reklam != null) reklam.surdur();
         // V62.4: uygulama bugün açıldı → bugünün hatırlatması gönderilmez, gösterilmiş olan kalkar, yarın planlanır
         try { Hatirlatici.girisYapildi(this); } catch (Exception ignored) { }
         // V62.7: Merak Köşesi — aynı gün aynı soru; yeni gün ve saat geldiyse yenisi (bildirim kimliği sabit, çoğalmaz)
@@ -574,8 +588,9 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (reklam != null) { reklam.bitir(); reklam = null; }
         if (web != null) {
-            root.removeView(web);
+            govde.removeView(web);
             web.destroy();
             web = null;
         }

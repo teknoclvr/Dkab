@@ -1,0 +1,7 @@
+{
+  "_aciklama": "V62.16 AdMob ayarları (GİZLİ DEĞİL). Şu an YALNIZ Google'ın herkese açık TEST kimlikleri. Gerçek uygulama/birim kimliği ancak Families uyumu ve politika denetimi tamamlanınca yazılır ve gercekReklamOnay true yapılır; aksi hâlde Android derlemesi durur. Ayrıntı: docs/V62.16_rapor.md",
+  "etkin": true,
+  "uygulamaKimligi": "ca-app-pub-3940256099942544~3347511713",
+  "bannerBirimi": "ca-app-pub-3940256099942544/6300978111",
+  "gercekReklamOnay": false
+}

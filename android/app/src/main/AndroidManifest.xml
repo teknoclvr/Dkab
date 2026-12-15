@@ -1,11 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Saat doğrulaması, ders içeriği güncellemesi, YouTube videoları ve Diyanet/MEB bağlantıları için. Uygulamanın kendisi çevrimdışı çalışır. -->
+    <!-- Saat doğrulaması, ders içeriği güncellemesi, (V62.16) Android sürümünde ana ekran banner reklamı. Uygulamanın kendisi çevrimdışı çalışır. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- V62.4: günlük yerel hatırlatma (sunucu yok). Android 13+ izni kullanıcıdan istenir; açılışta yeniden planlanır. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- V62.16: AdMob (Google Mobile Ads SDK) kendi bildiriminde reklam kimliği izinlerini ekler. Uygulama çocuklara yöneliktir:
+         Google Play aile politikası gereği reklam kimliği (AAID) ve Android Privacy Sandbox (Ad Services) izinleri birleştirilmeden
+         KALDIRILIR. Reklam isteklerinde çocuğa yönelik işlem (TFCD) ve rıza yaşı altı (TFUA) etiketleri de açıktır (Reklam.java). -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_TOPICS" tools:node="remove" />
 
     <!-- V62.12: sorun bildirme — cihazda e-posta uygulaması var mı (Android 11+ paket görünürlüğü). İzin değildir. -->
     <queries>
@@ -23,6 +32,11 @@
         android:allowBackup="false"
         android:supportsRtl="true"
         android:enableOnBackInvokedCallback="true">
+
+        <!-- V62.16: AdMob uygulama kimliği; tools/v62_16/reklam.json → build.gradle.kts manifestPlaceholders (şu an TEST kimliği) -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobUygulama}" />
 
         <activity
             android:name=".MainActivity"

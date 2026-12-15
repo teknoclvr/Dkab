@@ -1,0 +1,77 @@
+{
+ "tarih": "2026-12-15T07:54:11.484Z",
+ "gecen": 14,
+ "toplam": 14,
+ "S": [
+  {
+   "ad": "A1 sürüm V62.16, index.html aynı; bütün veri blokları (ders içeriği, oyunlar, yıllık plan, Merak, 7 müzik, 2 görsel) V62.15 ile bayt bayt aynı; eski sürüm dosyaları/APK'lar değişmedi; HTML'de PIN, açık gmail adresi, özel anahtar, web reklam kodu ve AdMob kimliği yok",
+   "ok": true,
+   "a": "{\"blok\":20,\"fark\":[],\"degisen\":[]}"
+  },
+  {
+   "ad": "A2 gizlilik politikası (uygulama içi = iki web sayfası): “Kısaca” + 9 başlık, yeni 5. bölüm “Reklamlar (yalnız Android uygulaması)”; AdMob, çocuğa yönelik işaretler, G derecesi, işlenen veri türleri (IP, etkileşim, tanılama, cihaz/uygulama bilgisi), reklam kimliği kaldırıldı, reklamsız bölümler, web reklamsız yazılı; “reklam yoktur” eski ifadeleri yok; uygulama içi cümlelerin hepsi web sayfasında",
+   "ok": true,
+   "a": "{\"app\":[\"Kısaca\",\"Uygulama ve geliştirici bilgileri\",\"Hangi veriler işleniyor?\",\"Veriler nerede saklanıyor?\",\"İnternet bağlantısı ve içerik güncellemeleri\",\"Reklamlar (yalnız Android uygulaması)\",\"Sorun bildirimi ve e-posta ile iletişim\",\"Bildirimler ve izinler\",\"Verilerin saklanma süresi ve silinmesi\",\"Kullanıcı hakları ve iletişim\"],\"eksik\":[],\"farkC\":[]}"
+  },
+  {
+   "ad": "A3 kullanım koşulları (uygulama içi + web): üçüncü taraf reklamları maddesi (AdMob, reklam içeriği reklamverenlere ait, Uygulamanın onayı değil, reklamveren sorumluluğu); Hakkında: “reklam yoktur” cümlesi yok, Reklamlar kartı var",
+   "ok": true,
+   "a": "{}"
+  },
+  {
+   "ad": "A4 Android yapılandırması: reklam.json yalnız Google TEST kimlikleri (gerçek reklam onayı kapalı); bağımlılık yalnız androidx.webkit + play-services-ads 25.6.0 (aracılık/UMP/başka reklam SDK'sı yok); derleme gerçek kimliği onaysız reddeder; manifest AD_ID ve Ad Services izinlerini kaldırır; uygulama kimliği yer tutucuyla",
+   "ok": true,
+   "a": "{\"bag\":[\"androidx.webkit:webkit:1.12.1\",\"com.google.android.gms:play-services-ads:25.6.0\"],\"kaldir\":[\"com.google.android.gms.permission.AD_ID\",\"android.permission.ACCESS_ADSERVICES_AD_ID\",\"android.permission.ACCESS_ADSERVICES_ATTRIBUTION\",\"android.permission.ACCESS_ADSERVICES_TOPICS\"]}"
+  },
+  {
+   "ad": "A5 Reklam.java: istekten önce TFCD=TRUE, TFUA=TRUE, en yüksek içerik derecesi G; yalnız sabit küçük banner (AdSize.BANNER); geçiş/ödüllü/açılış/yerel reklam yok; yüklenmeden alan GONE, hata kullanıcıya gösterilmez; SDK ilk “goster” isteğinde başlatılır; köprü iletisi “reklam”; yaşam döngüsü pause/resume/destroy",
+   "ok": true,
+   "a": "{}"
+  },
+  {
+   "ad": "A6 birleşik manifest (son derleme): AD_ID / ACCESS_ADSERVICES_* izinleri YOK; tehlikeli izin yok (konum, kamera, mikrofon, rehber, depolama, telefon)",
+   "ok": true,
+   "a": "[\"android.permission.INTERNET\",\"android.permission.POST_NOTIFICATIONS\",\"android.permission.RECEIVE_BOOT_COMPLETED\",\"android.permission.ACCESS_NETWORK_STATE\",\"android.permission.WAKE_LOCK\",\"android.permission.FOREGROUND_SERVICE\",\"tr.dkab.platform.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION\"]"
+  },
+  {
+   "ad": "R1 APK: reklam alanı YALNIZ mod seçim ekranı, Elmas ana sayfa ve Altın ana ekranında açık (goster:true); ders, test, Pekiştir, oyunlar, Sureler ve Dualar, Merak, Atlas, Profilim, Ayarlar, Sınıflar, Altın ders/sınıf/ünite/oyun, Öğretmen Modu, açık pencere, Genel Ayarlar, klavye/yazı alanı ve arka planda kapalı",
+   "ok": true,
+   "a": "[\"mod seçim ekranı=true\",\"Genel Ayarlar (seçim ekranı üstünde)=false\",\"Genel Ayarlar kapandı=true\",\"Elmas ana sayfa=true\",\"ana sayfada arama alanına yazma (klavye)=false\",\"odak bırakıldı=true\",\"konu anlatımı=false\",\"Kendini Dene (test)=false\",\"Pekiştir=false\",\"oyunlar=false\",\"Sureler ve Dualar (Kur'an)=false\",\"Merak Köşesi=false\",\"Bilgi Atlası=false\",\"Profilim=false\",\"Ayarlar=false\",\"Sınıflar=false\",\"Elmas ana sayfaya dönüş=true\",\"ana sayfada açılan pencere (sorun bildir)=false\",\"pencere kapandı=true\",\"Öğretmen Modu=false\",\"Öğretmen Modu › Araçlar=false\",\"öğretmenden Elmas ana sayfaya=true\",\"Altın ana ekranı ilk giriş (ödül kutlama penceresi açıksa kapalı)=true\",\"Altın ana ekranı (koridor; pencere kapandı)=true\",\"Altın sınıf merkezi=false\",\"Altın ders=false\",\"Altın Oyun Dünyası=false\",\"Altın ünite=false\",\"Altın ana ekranına dönüş=true\",\"sayfa arka plana=false\"]"
+  },
+  {
+   "ad": "R2 APK: köprüye yalnız durum değişince ileti gider (gereksiz tekrar yok); iletide yalnız {tur, goster} (kişisel bilgi yok)",
+   "ok": true,
+   "a": "{\"n\":14,\"adim\":30}"
+  },
+  {
+   "ad": "R3 APK: ana sayfadan derse geçişte reklam alanı kapatma iletisi ders ekranı çizilir çizilmez gider (go() dönmeden ya da en geç 20 ms içinde; zamanlayıcı beklemesi yok)",
+   "ok": true,
+   "a": "{\"once\":true,\"cizim\":38,\"gecikme\":0}"
+  },
+  {
+   "ad": "W1 web sürümü: reklam modülü hiçbir şey göndermez (köprü yok), reklam isteği yok; dış istek yalnız içerik manifesti",
+   "ok": true,
+   "a": "{\"d\":{\"sayac\":0,\"kopru\":\"undefined\",\"apk\":false},\"dis\":[\"https://thrclvr1.github.io/Thrclvr/icerik/manifest.json\"]}"
+  },
+  {
+   "ad": "W2 APK benzetiminde sayfanın kendisi hiçbir reklam sunucusuna istek yapmaz (reklamı yalnız Android SDK yükler)",
+   "ok": true,
+   "a": "[]"
+  },
+  {
+   "ad": "O1 Öğretmen Modu üst çubuğu (360/390/430/tablet 800): uygulama adı yazısı gizli, amblem görünür, “Ana sayfa” erişilebilir adı duruyor; ses/arama/ayar/tema simgeleriyle çakışma ve yatay taşma yok",
+   "ok": true,
+   "a": "[{\"w\":360,\"fs\":0,\"br\":[8,52],\"logo\":[28,28],\"metinSag\":36,\"ic\":4,\"cak\":false,\"aria\":\"Ana sayfa\",\"sw\":360,\"vw\":360},{\"w\":390,\"fs\":0,\"br\":[8,52],\"logo\":[28,28],\"metinSag\":36,\"ic\":4,\"cak\":false,\"aria\":\"Ana sayfa\",\"sw\":390,\"vw\":390},{\"w\":430,\"fs\":0,\"br\":[8,52],\"logo\":[28,28],\"metinSag\":36,\"ic\":4,\"cak\":false,\"aria\":\"Ana sayfa\",\"sw\":430,\"vw\":430},{\"w\":800,\"fs\":0,\"br\":[12,56],\"logo\":[28,28],\"metinSag\":36,\"ic\":4,\"cak\":false,\"aria\":\"Ana sayfa\",\"sw\":800,\"vw\":800}]"
+  },
+  {
+   "ad": "O2 Elmas üst çubuğu (ad yazısı) V62.15 ile aynı ölçüde",
+   "ok": true,
+   "a": "{\"e16\":[\"0px\",36,44],\"e15\":[\"0px\",36,44]}"
+  },
+  {
+   "ad": "Z1 sayfa hatası yok",
+   "ok": true,
+   "a": "[]"
+  }
+ ]
+}
