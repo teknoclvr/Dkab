@@ -1,0 +1,56 @@
+{
+ "surum": "V62.18",
+ "tarih": "2026-12-15T13:18:59.826Z",
+ "sonuc": [
+  {
+   "ad": "A1 sürüm V62.18, index.html aynı; bütün veri blokları (ders içeriği, kaynak bilgileri, sureler/dualar, oyunlar, Merak, müzik, görsel) V62.17 ile bayt bayt aynı; eski sürüm dosyaları/APK'lar değişmedi",
+   "ok": true,
+   "a": "{\"blok\":20,\"fark\":[],\"degisen\":[]}"
+  },
+  {
+   "ad": "S1 Elmas: Sureler ve Dualar — 20 sure/dua ekranının hiçbirinde “PDF’den görüntü olarak aktarıldı”, “Kaynak” bölümü, kaynak notu, PDF sayfası, dosya adı yok; liste, Dualar ve Dinleme Merkezi’nde “Kaynak:” satırı ve PDF kategori notu yok; Arapça metin görseli, okunuş, anlam/meal ve Dinle bölümleri duruyor",
+   "ok": true,
+   "a": "{\"kalan\":[],\"ornek\":\"Arapça metin|Türkçe okunuş|Meal|Dinle\"}"
+  },
+  {
+   "ad": "S2 Altın: Sureler ve Dualar — 20 sure/dua ekranının hiçbirinde “PDF’den görüntü olarak aktarıldı”, “Kaynak” bölümü, kaynak notu, PDF sayfası, dosya adı yok; liste, Dualar ve Dinleme Merkezi’nde “Kaynak:” satırı ve PDF kategori notu yok; Arapça metin görseli, okunuş, anlam/meal ve Dinle bölümleri duruyor",
+   "ok": true,
+   "a": "{\"kalan\":[],\"ornek\":\"Arapça metin|Türkçe okunuş|Meal|Dinle\"}"
+  },
+  {
+   "ad": "K1 Elmas: 246 konu × 8 sekme (1968 ekran) — hiçbirinde “Kitabın okunamayan kısmı”, “editör … tamamlamalıdır”, “(… künyesi editörde)”, “(kitapta … künyesiyle verilir)”, PDF/ISBN/“Kitap s.” izi yok",
+   "ok": true,
+   "a": "[]"
+  },
+  {
+   "ad": "K3 içerik korunuyor: veride “Kitabın okunamayan kısmı” notu aynen duruyor (yalnız ekranda yok); TPC18-12-4-03’te öteki anlatım blokları ve kavram bağlantıları yerinde; “(kitapta Ebû Dâvûd … künyesiyle verilir)” çıkınca cümle noktayla bitiyor; “… saydığı da kitapta İbn Mâce, Edeb 6 künyesiyle aktarılır.” → “… saydığı da aktarılır.” (yalnız kaynak parçası çıkar, cümle kalır)",
+   "ok": true,
+   "a": "{\"veri\":true,\"bl\":[\"Bal arısı gibi: güzel yiyen, güzel üreten\",\"Helal ve haram\",\"Yasakların amacı: sağlık ve akıl\",\"Helal–haram konusundaki temel ölçütler\",\"Bilinçli tüketici\"],\"yetim\":true,\"ahlak\":true,\"otopsi\":true,\"link\":6}"
+  },
+  {
+   "ad": "K2 Altın: 246 konu × 8 sekme (1968 ekran) — hiçbirinde “Kitabın okunamayan kısmı”, “editör … tamamlamalıdır”, “(… künyesi editörde)”, “(kitapta … künyesiyle verilir)”, PDF/ISBN/“Kitap s.” izi yok",
+   "ok": true,
+   "a": "[]"
+  },
+  {
+   "ad": "B1 Elmas: 1007 kavram / kişi / eser ayrıntı penceresinin hiçbirinde “Kitap s.”, “Kaynak:”, künye/editör notu, PDF izi yok",
+   "ok": true,
+   "a": "[]"
+  },
+  {
+   "ad": "B2 bilgi kartlarının cevaplarında “(hadis; künye editörde)” türü notlar süzgeçten geçince kalmıyor (bütün yayındaki kartlar)",
+   "ok": true,
+   "a": "{\"kalan\":[],\"temiz\":1}"
+  },
+  {
+   "ad": "G1 Genel Ayarlar: “Sürüm bilgisi” bölümü ve “Sürüm 62.x” satırı yok; kalan bölümler Genel ayarlar · Görünüm · Ses · Verilerim · Uygulama hakkında · Sorun bildir; eski bolum('surum') çağrısı Uygulama hakkında’yı açar",
+   "ok": true,
+   "a": "{\"b\":[\"genel\",\"tema\",\"ses\",\"veri\",\"hakkinda\",\"sorun\"],\"s\":\"Din Kültürü Öğrenme Platformu\\n\\nDin Kültürü ve Ahlak Bilgisi dersine yönelik, 4–12. sınıflar için dijital öğrenme platformu. Konu anlatımları, özetler, kartlar, testler ve oyunlarla öğrenmeyi; Öğretmen\"}"
+  },
+  {
+   "ad": "Z1 sayfa hatası yok",
+   "ok": true,
+   "a": "[]"
+  }
+ ]
+}
