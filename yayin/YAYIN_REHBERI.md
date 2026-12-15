@@ -1,0 +1,51 @@
+# DKAB uygulaması — belgeler sitesini yayımlama rehberi
+
+Bu rehber sizin içindir; ayrı depoya yüklenmez. `gizlilik-sitesi/` klasörü, uygulamanın belgelerini **ayrı bir GitHub Pages sitesi** olarak yayımlamak için hazırdır. V62.17'den beri bu belgeler **uygulamanın içinde metin olarak yer almaz**; yalnız bu sitede okunur. Uygulamada yalnız bir **“Gizlilik politikası”** bağlantısı kalır. Bu bağlantı, Genel Ayarlar › Verilerim, Uygulama hakkında ve Ayarlar › Verilerim bölümlerinde bulunur ve sitedeki gizlilik sayfasını tarayıcıda açar. Google Play, gizlilik politikasına uygulama içinden de ulaşılmasını istediği için bu bağlantı kaldırılmamıştır.
+
+| Dosya | Ne işe yarar |
+|---|---|
+| `index.html` | Gizlilik politikası. Google Play Console'a bu sayfanın adresi yazılır. |
+| `hesap-silme.html` | “Verilerimi nasıl silerim?” sayfası. Play Console › Veri güvenliği › Veri silme bağlantısı. |
+| `kullanim-kosullari.html` | Kullanım koşulları ve fikrî mülkiyet hakları. |
+| `yapay-zeka-icerikleri.html` | Yapay zekâ ile oluşturulan müzik ve görseller (Lyria, ChatGPT, SynthID, C2PA). |
+| `acik-kaynak-lisanslari.html` | Inter, Literata (SIL OFL 1.1) ve pako (MIT, Zlib) lisanslarının özgün metinleri. |
+| `README.md` | Deponun GitHub'daki açıklaması (sayfaların listesi). Kişisel bilgi içermez. |
+| `.nojekyll` | Boş dosya. GitHub Pages'e sayfaları olduğu gibi yayımlamasını söyler (Jekyll dönüştürmesi yapılmaz). Adı noktayla başlar; bazı bilgisayarlarda gizli dosya olarak görünür. |
+
+HTML dosyalarını elle düzenlemeyin; derleme yeniden yazar. Tek kaynaklar şunlardır:
+
+- `tools/v62_17/gizlilik/govde.html` ve `silme_govde.html`
+- `tools/v62_17/kosullar/govde.html`
+- `tools/v62_17/yz/govde.html`
+- lisans metinleri: `tools/v62_5/yazi/OFL-*.txt` ve `tools/v62_14/lisans/`
+
+Değiştirdikten sonra `python3 tools/v62_17/build6217.py` çalıştırın. Aynı sayfalar iki yere yazılır:
+
+- bu klasör;
+- depo kökü (`gizlilik.html`, `hesap-silme.html`, `kullanim-kosullari.html`, `yapay-zeka-icerikleri.html`, `acik-kaynak-lisanslari.html`).
+
+Sayfalarda GitHub kullanıcı adı, kişisel e-posta ya da depo adı **yoktur**. Tek istisna açık kaynak lisansları sayfasıdır: orada yazı tiplerinin kendi telif satırları (ör. `github.com/rsms/inter`) lisansın gereği olarak aynen durur. Geliştirici adı ve iletişim e-postası `tools/v62_5/ayar.json` içindeki `gelistirici` ve `iletisimEposta` alanlarından gelir. Bu alanlar boş bırakılırsa sayfa “Play Store sayfasındaki geliştirici iletişim adresi” der.
+
+## Adresteki kullanıcı adı
+
+GitHub Pages adresi her zaman sahibinin adını içerir: `https://<sahip>.github.io/<depo>/`. Kişisel hesapla yayımlarsanız kullanıcı adınız sayfa metninde görünmez, ama **adreste** görünür. Bunu önlemenin iki yolu var:
+
+1. **Ücretsiz bir GitHub kuruluşu (organization) açın.** Örnek ad: `dkab-uygulama`. Depoyu orada `dkab-uygulama.github.io` adıyla oluşturursanız adres `https://dkab-uygulama.github.io/` olur ve kişisel adınız görünmez.
+2. **Kendi alan adınızı bağlayın** (ör. `gizlilik.ornekalanadi.com.tr`). Alan adı ücretlidir.
+
+## Adım adım: kuruluş hesabıyla yayımlama
+
+Bu adımları kendi GitHub hesabınızla siz yapacaksınız. GitHub'da hesap ya da depo oluşturulmadı.
+
+1. github.com'a girin. Sağ üstte **+** › **New organization** › **Free** planını seçin. Bir ad verin (ör. `dkab-uygulama`) ve iletişim e-postanızı girin. Bu e-posta herkese gösterilmez.
+2. Kuruluşun sayfasında **New repository**'ye basın. Depo adını tam olarak `dkab-uygulama.github.io` yapın (kuruluş adı + `.github.io`). **Public** seçip oluşturun.
+3. **Add file › Upload files** ile `gizlilik-sitesi/` klasöründeki **beş HTML dosyasını ve `README.md`'yi** yükleyin, **Commit changes**'e basın.
+   - `.nojekyll` dosyası gizli olduğu için seçim penceresinde görünmeyebilir. O zaman **Add file › Create new file** deyin, ad kutusuna `.nojekyll` yazın, içini boş bırakın ve **Commit changes**'e basın.
+4. **Settings › Pages** bölümünde *Source* = **Deploy from a branch**, *Branch* = `main` / `(root)` seçip **Save**'e basın.
+5. 1–3 dakika sonra `https://dkab-uygulama.github.io/` adresini açın ve sayfanın göründüğünü denetleyin.
+6. `tools/v62_5/ayar.json` içindeki `gizlilikUrl` değerini yeni adresle değiştirin (ör. `https://dkab-uygulama.github.io/`). Ardından `python3 tools/v62_17/build6217.py` ile yeniden derleyin ve APK/AAB'yi yeniden üretin. Uygulamadaki “Gizlilik politikası” bağlantısı yeni adrese gider.
+7. Google Play Console'a şu iki adresi girin:
+   - **Uygulama içeriği › Gizlilik politikası**: `https://dkab-uygulama.github.io/`
+   - **Veri güvenliği › Veri silme**: `https://dkab-uygulama.github.io/hesap-silme.html`
+
+**Önemli:** Şu anki uygulama, `tools/v62_5/ayar.json` dosyasında yazan eski adresi (`…/Thrclvr/gizlilik.html`) açar. Bu adres ancak depo kökündeki sayfalar GitHub Pages'in yayımladığı dala (`main`) ulaşınca çalışır. Siteyi yukarıdaki gibi ayrı bir depoda yayımlarsanız, 6. adımdaki yeniden derleme gerekir.
