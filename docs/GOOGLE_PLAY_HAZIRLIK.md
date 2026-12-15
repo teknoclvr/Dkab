@@ -1,10 +1,16 @@
-# Google Play'e yükleme rehberi (V62.16)
+# Google Play'e yükleme rehberi (V62.17)
 
-Bu rehber, uygulamayı Google Play'de yayımlamak için **sizin** Play Console'da yapacağınız adımları sırayla anlatır. Kod tarafındaki durum `docs/V62.16_rapor.md` dosyasındadır. Reklamla ilgili Veri güvenliği, Reklamlar, Reklam kimliği ve Aileler beyanları ayrıca `docs/V62.16_reklam_veri_guvenligi.md` dosyasındadır.
+Bu rehber, uygulamayı Google Play'de yayımlamak için **sizin** Play Console'da yapacağınız adımları sırayla anlatır. Kod tarafındaki durum `docs/V62.17_rapor.md` (ve reklam için `docs/V62.16_rapor.md`) dosyasındadır. Reklamla ilgili Veri güvenliği, Reklamlar, Reklam kimliği ve Aileler beyanları ayrıca `docs/V62.16_reklam_veri_guvenligi.md` dosyasındadır.
 
 > **Not:** Play Console'da, Google Cloud'da ya da GitHub ayarlarında hiçbir şey yapılmadı. Aşağıdakilerin hepsi sizin yapacağınız işlemlerdir.
 
-**V62.15 rehberinden farklar (önemli)**
+**V62.16 rehberinden farklar (V62.17)**
+- **Belgeler artık uygulamanın içinde değil.** Gizlilik politikası, kullanım koşulları, yapay zekâ destekli içerikler ve açık kaynak lisansları yalnız internet sitesinde (`yayin/gizlilik-sitesi/`, 5 sayfa) yayımlanır.
+- Uygulamada tek bir **“Gizlilik politikası”** bağlantısı kalır ve sitedeki sayfayı tarayıcıda açar. Google Play, gizlilik politikasına uygulama içinden de ulaşılmasını ister; bu bağlantıyı kaldırmayın.
+- **Bu yüzden 0. adım (sayfaların yayında olması) artık daha da önemli:** sayfa yayında değilse uygulamadaki bağlantı boş sayfaya çıkar.
+- Veri güvenliği, Reklamlar ve Aileler cevapları V62.16 ile aynıdır.
+
+**V62.15 rehberinden farklar (V62.16)**
 - **Reklam:** Android uygulamasında artık Google AdMob reklamı var.
   - Yalnız ana ekranlarda ve mod seçim ekranında, uygulamanın altında “Reklam” yazan ayrı bir şeritte küçük bir banner görünür.
   - Çocuklara yönelik ayarlar açıktır: kişiselleştirilmiş reklam yok, en çok G düzeyi içerik.
@@ -25,13 +31,13 @@ Play, gizlilik politikası adresinin açılmasını ister. Uygulamanın içerik 
   - `https://thrclvr1.github.io/Thrclvr/gizlilik.html`
   - `https://thrclvr1.github.io/Thrclvr/kullanim-kosullari.html`
   - `https://thrclvr1.github.io/Thrclvr/hesap-silme.html`
-- **Ayrı bir politika deposu kullanıyorsanız:** `yayin/gizlilik-sitesi/` klasörünün içeriğini oraya kopyalayın. Klasörde üç sayfa var: `index.html`, `kullanim-kosullari.html`, `hesap-silme.html`.
+- **Ayrı bir belge deposu kullanıyorsanız (önerilen):** `yayin/gizlilik-sitesi/` klasöründeki beş sayfayı oraya kopyalayın: `index.html`, `kullanim-kosullari.html`, `hesap-silme.html`, `yapay-zeka-icerikleri.html`, `acik-kaynak-lisanslari.html`. Adım adım anlatım klasördeki `README.md` dosyasında. Yeni adresi bana verin; `tools/v62_5/ayar.json` › `gizlilikUrl` değiştirilip uygulama yeniden derlenmeli, çünkü uygulamadaki bağlantı bu adrese gider.
 
 ## Hazır dosyalar
 
 | Ne | Dosya / adres | Play Console'da nereye |
 |---|---|---|
-| Uygulama paketi (AAB) | `apk/play/din-kulturu-v62.16.aab` — versionCode 6216, sürüm adı 62.16, hedef API 36 (Android 16), en düşük API 24 | Test ya da Üretim › Yeni sürüm |
+| Uygulama paketi (AAB) | `apk/play/din-kulturu-v62.17.aab` — versionCode 6217, sürüm adı 62.17, hedef API 36 (Android 16), en düşük API 24 | Test ya da Üretim › Yeni sürüm |
 | Uygulama simgesi 512×512 | `docs/play/simge-512.png` | Mağaza girişi › Grafikler |
 | Tanıtım görseli 1024×500 | `docs/play/tanitim-1024x500.png` (V62.16: “Reklamsız” yerine “Hesap gerekmez”) | Mağaza girişi › Grafikler |
 | Telefon ekran görüntüleri (8 adet, 1080×1920) | `docs/play/ekran/01-mod-secimi.png` … `08-koleksiyon.png` (V62.15 ekranları; tarayıcıda çekildiği için alttaki reklam şeridi görünmez, isterseniz telefonunuzdan çekilenleri kullanın) | Mağaza girişi › Telefon ekran görüntüleri |
@@ -107,7 +113,7 @@ GİZLİLİK
 • Öğrenme kayıtların yalnız telefonunda saklanır, kimseye gönderilmez
 • İstersen uygulama içinden yedekleyebilir ya da tamamen silebilirsin
 
-Uygulamadaki fon müzikleri ve iki kütüphane görseli yapay zekâ araçlarıyla üretilmiştir (ayrıntı: Genel Ayarlar › Uygulama hakkında).
+Uygulamadaki fon müzikleri ve iki kütüphane görseli yapay zekâ araçlarıyla üretilmiştir (ayrıntı: uygulamanın internet sitesindeki “Yapay Zekâ Destekli İçerikler” sayfası).
 ```
 
 **Mağaza metinlerinde kullanmayın:**
@@ -134,7 +140,7 @@ Uygulama resmî bir kurum uygulaması değildir; bu, Play'in yanıltıcı beyan 
 | **Veri güvenliği** | 5. bölüme bakın. |
 | **Kamu / devlet uygulaması** | Hayır. |
 | **Finans, sağlık, haber, VPN** | Hayır / ilgili değil. |
-| **Hesap silme** | Uygulamada hesap oluşturma yok. Form sorarsa uygulama içindeki yol: **Profilim › Ayarlar › Verilerim › Bu cihazdaki bütün verilerimi sil** (aynı seçenek Genel Ayarlar › Gizlilik politikası › Verilerim'de de var). Web adresi: `hesap-silme.html`. |
+| **Hesap silme** | Uygulamada hesap oluşturma yok. Form sorarsa uygulama içindeki yol: **Profilim › Ayarlar › Verilerim › Bu cihazdaki bütün verilerimi sil** (aynı seçenek Genel Ayarlar › Verilerim'de de var). Web adresi: `hesap-silme.html`. |
 | **Yapay zekâ ile üretilmiş içerik** | Play Console ayrıca sorarsa: müzikler (Google Gemini / Lyria) ve iki görsel (OpenAI ChatGPT) yapay zekâ ile üretildi. Uygulama kullanıcıya yapay zekâ ile içerik ürettirmez. |
 
 ## 5. Veri güvenliği formu — taslak
@@ -161,7 +167,7 @@ Uygulama resmî bir kurum uygulaması değildir; bu, Play'in yanıltıcı beyan 
 
 1. **Test › Kapalı test** bölümünde bir test kanalı oluşturun ve test kullanıcı listesini ekleyin.
 2. **Yeni sürüm oluştur**'a dokunun. İlk yüklemede **Play Uygulama İmzalama**'yı kabul edin. Sizin anahtarınız “yükleme anahtarı” olur; Google uygulamayı kendi anahtarıyla imzalar.
-3. `apk/play/din-kulturu-v62.16.aab` dosyasını yükleyin (sürüm adı `62.16`).
+3. `apk/play/din-kulturu-v62.17.aab` dosyasını yükleyin (sürüm adı `62.17`).
 4. Yüklemeden sonra **Ön lansman raporu**nu inceleyin. Bu rapor, Google'ın test cihazlarında yaptığı otomatik denemelerin sonucudur. Çökme ya da erişilebilirlik uyarısı varsa bana iletin.
 5. İncelemeye gönderin. Kapalı test koşulları tamamlanınca **Üretim** için başvurun.
 6. Sonraki her sürümü **aynı yükleme anahtarıyla** imzalayın. versionCode derlemede `V31.VER`'den kendiliğinden büyür. Anahtar depoda değil; yedeğini güvenli bir yerde iki kopya tutun.
@@ -169,7 +175,7 @@ Uygulama resmî bir kurum uygulaması değildir; bu, Play'in yanıltıcı beyan 
 ## 7. Bilmeniz gerekenler
 
 **Elle kurulmuş APK ile Play sürümü birbirinin üzerine kurulamaz.** Play, uygulamayı Google'ın imza anahtarıyla dağıtır; `apk/` klasöründeki APK ise sizin anahtarınızla imzalıdır. Telefonunda elle kurulmuş APK olan kişi şu sırayı izlemelidir:
-1. Uygulamada **Profilim › Verileri yedekle** (ya da Genel Ayarlar › Gizlilik politikası › Verilerim › Verileri yedekle) ile yedek dosyasını kaydetsin.
+1. Uygulamada **Profilim › Verileri yedekle** (ya da Genel Ayarlar › Verilerim › Verileri yedekle) ile yedek dosyasını kaydetsin.
 2. Eski uygulamayı kaldırsın. **Android yedeği kapalı olduğu için kaldırınca bütün veriler silinir; yedek almadan kaldırmayın.**
 3. Play'den kursun.
 4. **Profilim › Yedekten geri yükle** ile dosyayı seçsin.
@@ -184,7 +190,7 @@ Bu yol tarayıcıda (ayrı cihaz benzetimiyle) doğrulandı; **gerçek telefonda
 
 ## 8. Gerçek reklamı açma (bu sürümde açılmadı) — KULLANICI İŞLEMİ GEREKLİ
 
-V62.16 paketleri yalnız Google'ın **test** reklam kimliklerini içerir. Uygulama Play'e bu hâliyle yüklenirse reklam alanında yalnız “Test Ad” etiketli test reklamları çıkar ve gelir oluşmaz.
+V62.16 ve V62.17 paketleri yalnız Google'ın **test** reklam kimliklerini içerir. Uygulama Play'e bu hâliyle yüklenirse reklam alanında yalnız “Test Ad” etiketli test reklamları çıkar ve gelir oluşmaz.
 
 **Gerçek reklam için sıra:**
 1. Kapalı testte, gerçek telefonda test reklamlarını deneyin:

@@ -1,0 +1,72 @@
+{
+ "tarih": "2026-12-15T11:51:44.386Z",
+ "gecen": 13,
+ "toplam": 13,
+ "S": [
+  {
+   "ad": "A1 sürüm V62.17, index.html aynı; bütün veri blokları (ders içeriği, oyunlar, yıllık plan, Merak, müzik, görsel) V62.16 ile bayt bayt aynı; eski sürüm dosyaları/APK'lar değişmedi; HTML'de PIN, gmail adresi, özel anahtar, web reklam kodu yok",
+   "ok": true,
+   "a": "{\"blok\":20,\"fark\":[],\"degisen\":[]}"
+  },
+  {
+   "ad": "A2 uygulama dosyasında belge metni yok: gizlilik politikası ve kullanım koşulları metni boş, yapay zekâ içerikleri / açık kaynak / belgeler kartları yok; açık kaynak lisans metinleri (OFL, MIT, Zlib) lisans gereği dosyada gösterilmeyen metin olarak duruyor",
+   "ok": true,
+   "a": "{\"giz\":0,\"kk\":0,\"kalan\":[],\"lis\":6774}"
+  },
+  {
+   "ad": "A3 web sitesi (depo kökü + yayin/gizlilik-sitesi): 5 sayfa iki yerde aynı (gizlilik, hesap/veri silme, kullanım koşulları, YENİ yapay zekâ destekli içerikler, YENİ açık kaynak lisansları), her sayfada beşine gezinme; gizlilikte “Belgelerin yeri” ve yeni silme yolu (Genel Ayarlar › Verilerim); kullanıcı adı/GitHub/kişisel e-posta yok",
+   "ok": true,
+   "a": "{\"var1\":true,\"ayni\":true,\"nav\":true}"
+  },
+  {
+   "ad": "G1 Genel Ayarlar listesi: yalnız “Ayarlar” ve “Uygulama” grupları; Gizlilik politikası / Kullanım koşulları / Fikrî mülkiyet bölümleri yok; yerine “Verilerim”",
+   "ok": true,
+   "a": "{\"gr\":[\"Ayarlar\",\"Uygulama\"],\"bol\":[\"Genel ayarlar\",\"Görünüm ve tema\",\"Ses ve bildirimler\",\"Verilerim\",\"Uygulama hakkında\",\"Sürüm bilgisi\",\"Sorun bildir\"]}"
+  },
+  {
+   "ad": "G2 Verilerim: Verileri yedekle / Yedekten geri yükle / Bütün verilerimi sil düğmeleri aynen; tek bağlantı “Gizlilik politikası” → çevrimiçi sayfa (ayar.json gizlilikUrl) tarayıcıda açılır; uygulama içinde politika penceresi açılmaz; dokunma alanı ≥ 44 px",
+   "ok": true,
+   "a": "{\"v\":{\"dug\":[\"Verileri yedekle\",\"Yedekten geri yükle\",\"Bu cihazdaki bütün verilerimi sil\"],\"a\":[[\"Gizlilik politikası\",\"https://thrclvr1.github.io/Thrclvr/gizlilik.html\",\"_blank\",44]]},\"ac1\":[\"https://thrclvr1.github.io/Thrclvr/gizlilik.html\"],\"bolum1\":\"veri\"}"
+  },
+  {
+   "ad": "G3 Uygulama hakkında: tanıtım kartı + çevrimiçi “Gizlilik politikası” bağlantısı + telif satırı; Yapay Zekâ Destekli İçerikler, Reklamlar, Açık kaynak bileşenler, Belgeler kartları ve lisans metni yok",
+   "ok": true,
+   "a": "Genel Ayarlar\nUygulama hakkında\n\nDin Kültürü Öğrenme Platformu\n\nDin Kültürü ve Ahlak Bilgisi dersine yönelik, 4–12. sınıflar için dijital öğrenme platformu. Konu anlatımları, özetler, kartlar, testler ve oyunlarla öğrenmeyi; Öğretmen Modu ile haftalık ders planlamayı destekler.\n\nİki öğrenme alanı: Elmas (sade ve hızlı) ve Altın (keşif odaklı). İçerikler ve ilerleme kaydı aynıdır.\nÇevrimdışı çalışır: Ders içerikleri uygulamanın içindedir. Hesap, giriş ve satın alma yoktur.\nReklamlar: Android uygulamasında yalnız ana ekranların altında ve mod seçim ekranında, “Reklam” etiketli küçük bir alan bul"
+  },
+  {
+   "ad": "G4 Sürüm bilgisi: uygulama sürümü 62.17 gösterilir; “Belgelerin yürürlük tarihi” yok",
+   "ok": true,
+   "a": "Genel Ayarlar\nSürüm bilgisi\nUygulama sürümü\n62.17\nPlatform\nWeb sürümü\nDers içeriği\nSürüm 1 (uygulamayla gelen)\n\n© 2026 Din Kültürü Öğrenme Platformu. Tüm hakları saklıdır."
+  },
+  {
+   "ad": "G5 eski çağrılar güvenli: bolum('gizlilik') → Verilerim; Kullanım koşulları / Fikrî mülkiyet / eski gizlilik penceresi çağrıları çevrimiçi sayfayı açar (uygulama içi metin yok)",
+   "ok": true,
+   "a": "{\"e1\":\"veri\",\"e2\":[\"https://thrclvr1.github.io/Thrclvr/gizlilik.html\",\"https://thrclvr1.github.io/Thrclvr/gizlilik.html\",\"https://thrclvr1.github.io/Thrclvr/gizlilik.html\"]}"
+  },
+  {
+   "ad": "G6 internet yokken bağlantı: sayfa açılmaya çalışılmaz, kısa uyarı gösterilir (“… internet bağlantısı gerekir”); uygulama çalışmaya devam eder",
+   "ok": true,
+   "a": "{\"n\":0,\"toast\":\"Gizlilik politikasını okumak için internet bağlantısı gerekir.\"}"
+  },
+  {
+   "ad": "G7 açılışta ve Genel Ayarlar boyunca kendiliğinden dış istek yalnız içerik manifesti (belgeler indirilmez)",
+   "ok": true,
+   "a": "[]"
+  },
+  {
+   "ad": "Y1 Ayarlar › Verilerim (APK benzetimi): “Gizlilik politikası” bağlantısı çevrimiçi sayfayı açar (uygulama içi pencere yok); “Kullanım koşulları” bağlantısı yok; “Genel Ayarlar” bağlantısı duruyor",
+   "ok": true,
+   "a": "{\"a\":[[\"Gizlilik politikası\",\"https://thrclvr1.github.io/Thrclvr/gizlilik.html\"],[\"Genel Ayarlar\",\"#\"]],\"ac\":[\"https://thrclvr1.github.io/Thrclvr/gizlilik.html\"]}"
+  },
+  {
+   "ad": "Y2 APK benzetimi: reklam alanı kararı değişmedi (Elmas ana sayfa açık, ders ekranı kapalı)",
+   "ok": true,
+   "a": "[true,false]"
+  },
+  {
+   "ad": "Z1 sayfa hatası yok",
+   "ok": true,
+   "a": "[]"
+  }
+ ]
+}
