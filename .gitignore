@@ -43,6 +43,8 @@ tools/tanitim/.ses/
 tools/v51_8/.okunur/
 tests/v51_8/.gerileme/
 tools/tanitim/.kayit2/
+tools/tanitim/.kayit3/
+tools/tanitim/.vo3/
 # 4K tanıtım videosu GitHub dosya sınırını (100 MB) aşabildiği için depoya eklenmez; render.js ile yeniden üretilir
 docs/tanitim/*-4k.mp4
 tools/v51_9/.okunur/
