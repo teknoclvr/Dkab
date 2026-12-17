@@ -1,6 +1,6 @@
 # DKAB uygulaması — belgeler sitesini yayımlama rehberi
 
-**Yayın durumu (17.12.2026):** Site `thrclvr1/Dikab` deposunda yayında. Gizlilik politikası adresi **https://thrclvr1.github.io/Dikab/** (adreste büyük **D** gerekir; küçük harfli `/dikab/` 404 verir). Beş sayfa bu adreste açıldı ve depodaki dosyalarla bayt bayt aynı. V62.19'dan beri uygulamadaki “Gizlilik politikası” bağlantısı bu adresi açar. Play Console'daki gizlilik politikası adresini de bu adresle değiştirin; veri silme sayfası `https://thrclvr1.github.io/Dikab/hesap-silme.html`.
+**Yayın durumu (17.12.2026):** GitHub kullanıcı adı `teknoclvr` oldu; site `teknoclvr/Dikab` deposunda yayında. Gizlilik politikası adresi **https://teknoclvr.github.io/Dikab/** (adreste büyük **D** gerekir; küçük harfli `/dikab/` 404 verir). Eski adres `thrclvr1.github.io/Dikab/` artık **404** verir (GitHub, kullanıcı adı değişince Pages adresini yönlendirmez); V62.19 ve önceki uygulamalardaki bağlantı bu yüzden açılmaz. V62.20'den beri uygulamadaki “Gizlilik politikası” bağlantısı yeni adresi açar. Beş sayfa yeni adreste açıldı ve depodaki dosyalarla bayt bayt aynı. Play Console'daki gizlilik politikası adresini **https://teknoclvr.github.io/Dikab/** yapın; veri silme sayfası `https://teknoclvr.github.io/Dikab/hesap-silme.html`. Kullanıcı adı yeniden değişirse: `tools/v62_5/ayar.json` › `gizlilikUrl` + yeni sürüm derlemesi + yeni APK/AAB + Play Console adresleri.
 
 Bu rehber sizin içindir; ayrı depoya yüklenmez. `gizlilik-sitesi/` klasörü, uygulamanın belgelerini **ayrı bir GitHub Pages sitesi** olarak yayımlamak için hazırdır. V62.17'den beri bu belgeler **uygulamanın içinde metin olarak yer almaz**; yalnız bu sitede okunur. Uygulamada yalnız bir **“Gizlilik politikası”** bağlantısı kalır. Bu bağlantı, Genel Ayarlar › Verilerim, Uygulama hakkında ve Ayarlar › Verilerim bölümlerinde bulunur ve sitedeki gizlilik sayfasını tarayıcıda açar. Google Play, gizlilik politikasına uygulama içinden de ulaşılmasını istediği için bu bağlantı kaldırılmamıştır.
 
@@ -16,12 +16,12 @@ Bu rehber sizin içindir; ayrı depoya yüklenmez. `gizlilik-sitesi/` klasörü,
 
 HTML dosyalarını elle düzenlemeyin; derleme yeniden yazar. Tek kaynaklar şunlardır:
 
-- `tools/v62_19/gizlilik/govde.html` ve `silme_govde.html` (V62.19'dan beri; derleme `python3 tools/v62_19/build6219.py`)
-- `tools/v62_17/kosullar/govde.html`
+- `tools/v62_20/gizlilik/govde.html` ve `silme_govde.html` (V62.20'den beri; derleme `python3 tools/v62_20/build6220.py`)
+- `tools/v62_20/kosullar/govde.html`
 - `tools/v62_17/yz/govde.html`
 - lisans metinleri: `tools/v62_5/yazi/OFL-*.txt` ve `tools/v62_14/lisans/`
 
-Değiştirdikten sonra en son sürümün derleme betiğini (V62.19: `python3 tools/v62_19/build6219.py`) çalıştırın. Aynı sayfalar iki yere yazılır:
+Değiştirdikten sonra en son sürümün derleme betiğini (V62.20: `python3 tools/v62_20/build6220.py`) çalıştırın. Aynı sayfalar iki yere yazılır:
 
 - bu klasör;
 - depo kökü (`gizlilik.html`, `hesap-silme.html`, `kullanim-kosullari.html`, `yapay-zeka-icerikleri.html`, `acik-kaynak-lisanslari.html`).
@@ -50,4 +50,4 @@ Bu adımları kendi GitHub hesabınızla siz yapacaksınız. GitHub'da hesap ya 
    - **Uygulama içeriği › Gizlilik politikası**: `https://dkab-uygulama.github.io/`
    - **Veri güvenliği › Veri silme**: `https://dkab-uygulama.github.io/hesap-silme.html`
 
-**Önemli:** Şu anki uygulama, `tools/v62_5/ayar.json` dosyasında yazan eski adresi (`…/Thrclvr/gizlilik.html`) açar. Bu adres ancak depo kökündeki sayfalar GitHub Pages'in yayımladığı dala (`main`) ulaşınca çalışır. Siteyi yukarıdaki gibi ayrı bir depoda yayımlarsanız, 6. adımdaki yeniden derleme gerekir.
+**Önemli (eski not, V62.18 ve öncesi):** O sürümler `…/Thrclvr/gizlilik.html` adresini açıyordu. V62.20 `https://teknoclvr.github.io/Dikab/` adresini açar.
