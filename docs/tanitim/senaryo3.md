@@ -4,7 +4,7 @@
 
 | Dosya | Biçim | Süre | Kullanım |
 |---|---|---|---|
-| `dkab-tanitim-v62.21-16x9.mp4` | 1920×1080, 30 fps, H.264, AAC 256 kb/sn | 62 sn | Google Play mağaza girişi (YouTube'a yüklenir, bağlantısı Play Console'a yazılır) |
+| `dkab-tanitim-v62.21-16x9.mp4` | 1920×1080, 30 fps, H.264, AAC 256 kb/sn, 42,4 MB; ses −13,1 LUFS (tepe −1,0 dBFS) | 62 sn | Google Play mağaza girişi (YouTube'a yüklenir, bağlantısı Play Console'a yazılır) |
 
 - **Ses:** yalnız müzik ve efekt. Tamamen kodla sentezlendi (`tools/tanitim/muzik3.py`); uygulamanın yapay zekâ ile üretilmiş müzikleri kullanılmadı.
 - **Seslendirme yok** (bkz. 4. bölüm). Anlatım ekrandaki yazılarla yapılır; Google Play videoları zaten sessiz başlar.
