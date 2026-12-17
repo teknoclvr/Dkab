@@ -1,6 +1,6 @@
 # DKAB uygulaması — belgeler sitesini yayımlama rehberi
 
-**Yayın durumu (17.12.2026):** Site `thrclvr1/Dikab` deposunda yayında. Gizlilik politikası adresi **https://thrclvr1.github.io/Dikab/** (adreste büyük **D** gerekir; küçük harfli `/dikab/` 404 verir). Beş sayfa bu adreste açıldı ve depodaki dosyalarla bayt bayt aynı. Uygulamadaki bağlantı henüz eski adresi gösteriyor; yeni adres V62.19 derlemesiyle uygulamaya girecek.
+**Yayın durumu (17.12.2026):** Site `thrclvr1/Dikab` deposunda yayında. Gizlilik politikası adresi **https://thrclvr1.github.io/Dikab/** (adreste büyük **D** gerekir; küçük harfli `/dikab/` 404 verir). Beş sayfa bu adreste açıldı ve depodaki dosyalarla bayt bayt aynı. V62.19'dan beri uygulamadaki “Gizlilik politikası” bağlantısı bu adresi açar. Play Console'daki gizlilik politikası adresini de bu adresle değiştirin; veri silme sayfası `https://thrclvr1.github.io/Dikab/hesap-silme.html`.
 
 Bu rehber sizin içindir; ayrı depoya yüklenmez. `gizlilik-sitesi/` klasörü, uygulamanın belgelerini **ayrı bir GitHub Pages sitesi** olarak yayımlamak için hazırdır. V62.17'den beri bu belgeler **uygulamanın içinde metin olarak yer almaz**; yalnız bu sitede okunur. Uygulamada yalnız bir **“Gizlilik politikası”** bağlantısı kalır. Bu bağlantı, Genel Ayarlar › Verilerim, Uygulama hakkında ve Ayarlar › Verilerim bölümlerinde bulunur ve sitedeki gizlilik sayfasını tarayıcıda açar. Google Play, gizlilik politikasına uygulama içinden de ulaşılmasını istediği için bu bağlantı kaldırılmamıştır.
 
@@ -16,12 +16,12 @@ Bu rehber sizin içindir; ayrı depoya yüklenmez. `gizlilik-sitesi/` klasörü,
 
 HTML dosyalarını elle düzenlemeyin; derleme yeniden yazar. Tek kaynaklar şunlardır:
 
-- `tools/v62_17/gizlilik/govde.html` ve `silme_govde.html`
+- `tools/v62_19/gizlilik/govde.html` ve `silme_govde.html` (V62.19'dan beri; derleme `python3 tools/v62_19/build6219.py`)
 - `tools/v62_17/kosullar/govde.html`
 - `tools/v62_17/yz/govde.html`
 - lisans metinleri: `tools/v62_5/yazi/OFL-*.txt` ve `tools/v62_14/lisans/`
 
-Değiştirdikten sonra `python3 tools/v62_17/build6217.py` çalıştırın. Aynı sayfalar iki yere yazılır:
+Değiştirdikten sonra en son sürümün derleme betiğini (V62.19: `python3 tools/v62_19/build6219.py`) çalıştırın. Aynı sayfalar iki yere yazılır:
 
 - bu klasör;
 - depo kökü (`gizlilik.html`, `hesap-silme.html`, `kullanim-kosullari.html`, `yapay-zeka-icerikleri.html`, `acik-kaynak-lisanslari.html`).
@@ -45,7 +45,7 @@ Bu adımları kendi GitHub hesabınızla siz yapacaksınız. GitHub'da hesap ya 
    - `.nojekyll` dosyası gizli olduğu için seçim penceresinde görünmeyebilir. O zaman **Add file › Create new file** deyin, ad kutusuna `.nojekyll` yazın, içini boş bırakın ve **Commit changes**'e basın.
 4. **Settings › Pages** bölümünde *Source* = **Deploy from a branch**, *Branch* = `main` / `(root)` seçip **Save**'e basın.
 5. 1–3 dakika sonra `https://dkab-uygulama.github.io/` adresini açın ve sayfanın göründüğünü denetleyin.
-6. `tools/v62_5/ayar.json` içindeki `gizlilikUrl` değerini yeni adresle değiştirin (ör. `https://dkab-uygulama.github.io/`). Ardından `python3 tools/v62_17/build6217.py` ile yeniden derleyin ve APK/AAB'yi yeniden üretin. Uygulamadaki “Gizlilik politikası” bağlantısı yeni adrese gider.
+6. `tools/v62_5/ayar.json` içindeki `gizlilikUrl` değerini yeni adresle değiştirin (ör. `https://dkab-uygulama.github.io/`). Ardından yeni bir sürüm derlemesiyle (V62.19 bunu yaptı) yeniden derleyin ve APK/AAB'yi yeniden üretin. Uygulamadaki “Gizlilik politikası” bağlantısı yeni adrese gider.
 7. Google Play Console'a şu iki adresi girin:
    - **Uygulama içeriği › Gizlilik politikası**: `https://dkab-uygulama.github.io/`
    - **Veri güvenliği › Veri silme**: `https://dkab-uygulama.github.io/hesap-silme.html`

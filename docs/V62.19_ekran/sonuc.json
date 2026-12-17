@@ -1,0 +1,51 @@
+{
+ "surum": "V62.19",
+ "tarih": "2026-12-17T11:20:48.428Z",
+ "sonuc": [
+  {
+   "ad": "A1 sürüm V62.19, index.html aynı; değişen TEK veri bloğu seed-icerik628 ve onda yalnız `adres` boşaldı (genel anahtar, aralık aynen); ders içeriği, sureler/dualar, oyunlar, Merak, müzik, görsel blokları V62.18 ile bayt bayt aynı; eski sürüm dosyaları/APK'lar değişmedi",
+   "ok": true,
+   "a": "{\"blok\":20,\"fark\":[\"seed-icerik628\"],\"adres18\":\"https://thrclvr1.github.io/Thrclvr/icerik/\",\"adres19\":\"\",\"degisen\":[]}"
+  },
+  {
+   "ad": "A2 HTML içinde eski (gizlenecek) depo adresi yok; yeni belgeler adresi 3 yerde (V62.Belge, V62.Gizlilik5, V62.Hizmet)",
+   "ok": true,
+   "a": ""
+  },
+  {
+   "ad": "N1 Elmas: açılıştan sonra 13,5 sn (ve “internet geldi” olayından sonra) içerik güncelleme isteği yok — sayfanın kendi adresi dışında hiçbir dış istek gitmedi (karşılaştırma: V62.18 aynı sürede 1 içerik isteği gönderdi: …/icerik/manifest.json)",
+   "ok": true,
+   "a": "{\"dis\":[],\"adres\":\"\"}"
+  },
+  {
+   "ad": "N2 Altın: açılıştan sonra 13,5 sn (ve “internet geldi” olayından sonra) içerik güncelleme isteği yok — sayfanın kendi adresi dışında hiçbir dış istek gitmedi (karşılaştırma: V62.18 aynı sürede 1 içerik isteği gönderdi: …/icerik/manifest.json)",
+   "ok": true,
+   "a": "{\"dis\":[],\"adres\":\"\"}"
+  },
+  {
+   "ad": "L1 Genel Ayarlar › Verilerim ve Uygulama hakkında: “Gizlilik politikası” bağlantısı https://thrclvr1.github.io/Dikab/ adresini gösteriyor ve dokununca tarayıcıda bu adres açılıyor; V62.Belge / V62.Gizlilik5 / V62.Hizmet aynı adres",
+   "ok": true,
+   "a": "{\"v\":[\"https://thrclvr1.github.io/Dikab/\"],\"hk\":[\"https://thrclvr1.github.io/Dikab/\"],\"a1\":[\"https://thrclvr1.github.io/Dikab/\"],\"a2\":[\"https://thrclvr1.github.io/Dikab/\",\"https://thrclvr1.github.io/Dikab/\"],\"hepsi\":{\"belge\":\"https://thrclvr1.github.io/Dikab/\",\"giz\":\"https://thrclvr1.github.io/Dikab/\",\"hiz\":\"https://thrclvr1.github.io/Dikab/\"}}"
+  },
+  {
+   "ad": "L2 internet yokken bağlantı açılmıyor, “Gizlilik politikasını okumak için internet bağlantısı gerekir.” uyarısı çıkıyor",
+   "ok": true,
+   "a": "{\"acilan\":0,\"t\":true}"
+  },
+  {
+   "ad": "V1 Ayarlar › Verilerim: “Ders içeriği güncellemesi” kartı “Otomatik içerik güncellemesi kapalı. Ders içerikleri uygulamanın içindedir; yeni içerik uygulama güncellemesiyle gelir.” diyor; “Şimdi denetle” düğmesi ve paket imzası açıklaması yok; ekrandaki github.io bağlantıları yalnız yeni adres",
+   "ok": true,
+   "a": "{\"linkler\":[\"https://thrclvr1.github.io/Dikab/\"],\"kesit\":\"Ders içeriği güncellemesi\\nKullanılan içerik\\nSürüm 1 · uygulamayla geldi · 13 Ara 2026 18:48\\nDurum\\nOtomatik içerik güncellemesi kapalı. Ders içerikleri uygulamanın içindedir; yeni içerik uygulama güncellemesiyle gelir.\\nSon denetim\\n—\\nSilinince neler olur?\\nProfil\\nTakma adın ve seçtiğin s\"}"
+  },
+  {
+   "ad": "W1 web: gizlilik politikası 4. bölüm “Ders içeriği güncellemeleri (kapalı)”, yürürlük 17 Aralık 2026; eski “(etkin)” / paket indirme / imza doğrulama cümleleri yok; 5 sayfada depo adı yok ve “Uygulama sürümü 62.19”; depo kökündeki kopya da aynı metin",
+   "ok": true,
+   "a": "[]"
+  },
+  {
+   "ad": "Z1 sayfa hatası yok",
+   "ok": true,
+   "a": "[]"
+  }
+ ]
+}
