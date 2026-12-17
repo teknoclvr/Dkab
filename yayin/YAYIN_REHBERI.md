@@ -1,5 +1,7 @@
 # DKAB uygulaması — belgeler sitesini yayımlama rehberi
 
+**Yayın durumu (17.12.2026):** Site `thrclvr1/Dikab` deposunda yayında. Gizlilik politikası adresi **https://thrclvr1.github.io/Dikab/** (adreste büyük **D** gerekir; küçük harfli `/dikab/` 404 verir). Beş sayfa bu adreste açıldı ve depodaki dosyalarla bayt bayt aynı. Uygulamadaki bağlantı henüz eski adresi gösteriyor; yeni adres V62.19 derlemesiyle uygulamaya girecek.
+
 Bu rehber sizin içindir; ayrı depoya yüklenmez. `gizlilik-sitesi/` klasörü, uygulamanın belgelerini **ayrı bir GitHub Pages sitesi** olarak yayımlamak için hazırdır. V62.17'den beri bu belgeler **uygulamanın içinde metin olarak yer almaz**; yalnız bu sitede okunur. Uygulamada yalnız bir **“Gizlilik politikası”** bağlantısı kalır. Bu bağlantı, Genel Ayarlar › Verilerim, Uygulama hakkında ve Ayarlar › Verilerim bölümlerinde bulunur ve sitedeki gizlilik sayfasını tarayıcıda açar. Google Play, gizlilik politikasına uygulama içinden de ulaşılmasını istediği için bu bağlantı kaldırılmamıştır.
 
 | Dosya | Ne işe yarar |
