@@ -1,6 +1,6 @@
 {
-  "_aciklama": "V62.16 AdMob ayarları (GİZLİ DEĞİL). Şu an YALNIZ Google'ın herkese açık TEST kimlikleri. Gerçek uygulama/birim kimliği ancak Families uyumu ve politika denetimi tamamlanınca yazılır ve gercekReklamOnay true yapılır; aksi hâlde Android derlemesi durur. Ayrıntı: docs/V62.16_rapor.md",
-  "etkin": true,
+  "_aciklama": "V62.16 AdMob ayarları (GİZLİ DEĞİL). V62.21'den beri \"etkin\": false → REKLAMSIZ derleme: Google Mobile Ads SDK, AdMob kimliği ve reklam alanı uygulamaya hiç girmez (kullanıcı kararı: AdMob işlemleri sonra). Reklamı açmak: AdMob'dan gerçek kimlikler + Play/AdMob beyanları tamamlanınca uygulamaKimligi/bannerBirimi yazılır, gercekReklamOnay ve etkin true yapılır; gizlilik politikası (Reklamlar bölümü), koşullar, Play Veri güvenliği ve 'Reklam içeriyor' beyanı birlikte değişir. Şu an yalnız Google'ın herkese açık TEST kimlikleri. Ayrıntı: docs/V62.16_rapor.md, docs/V62.21_rapor.md",
+  "etkin": false,
   "uygulamaKimligi": "ca-app-pub-3940256099942544~3347511713",
   "bannerBirimi": "ca-app-pub-3940256099942544/6300978111",
   "gercekReklamOnay": false

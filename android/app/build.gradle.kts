@@ -43,6 +43,10 @@ val reklam: Map<*, *> = groovy.json.JsonSlurper().parse(rootProject.file("../too
 val REKLAM_TEST_YAYINCI = "ca-app-pub-3940256099942544"
 val reklamUygulama = reklam["uygulamaKimligi"] as String
 val reklamBanner = reklam["bannerBirimi"] as String
+// V62.21: "etkin": false → reklamsız derleme: Google Mobile Ads SDK bağımlılığı, AdMob kimliği ve gerçek Reklam sınıfı
+// uygulamaya HİÇ girmez (Google Play SDK'yı uygulamada bulup "reklam içeriyor" saymasın). Kaynak: src/reklam/ ya da src/reklamsiz/.
+val reklamEtkin = reklam["etkin"] == true
+val reklamKlasor = if (reklamEtkin) "src/reklam" else "src/reklamsiz"
 val reklamTest = reklamUygulama.startsWith("$REKLAM_TEST_YAYINCI~") && reklamBanner.startsWith("$REKLAM_TEST_YAYINCI/")
 if (!reklamTest && reklam["gercekReklamOnay"] != true) {
     throw GradleException("V62.16: gerçek AdMob kimliği gercekReklamOnay=true olmadan kullanılamaz (tools/v62_16/reklam.json)")
@@ -68,12 +72,19 @@ android {
         // V62.16: AdMob uygulama kimliği (manifest meta-data) ve banner birimi
         manifestPlaceholders["admobUygulama"] = reklamUygulama
         buildConfigField("String", "REKLAM_BANNER", "\"$reklamBanner\"")
-        buildConfigField("boolean", "REKLAM_ETKIN", (reklam["etkin"] == true).toString())
+        buildConfigField("boolean", "REKLAM_ETKIN", reklamEtkin.toString())
         buildConfigField("boolean", "REKLAM_TEST", reklamTest.toString())
     }
 
     buildFeatures {
         buildConfig = true
+    }
+
+    // V62.21: reklamlı / reklamsız kaynak seçimi (Reklam.java + AdMob kimliği bildirimi)
+    sourceSets {
+        getByName("main") { java.srcDir("$reklamKlasor/java") }
+        getByName("debug") { manifest.srcFile("$reklamKlasor/AndroidManifest.xml") }
+        getByName("release") { manifest.srcFile("$reklamKlasor/AndroidManifest.xml") }
     }
 
     signingConfigs {
@@ -121,6 +132,7 @@ dependencies {
     implementation("androidx.webkit:webkit:1.12.1")
     // V62.16: Google Mobile Ads SDK (AdMob) — Google Play "Families Self-Certified Ads SDK" listesinde
     // (play-services-ads 19.0.0 ve üstü). Yalnız banner; aracılık (mediation) bağdaştırıcısı YOK, UMP YOK.
-    implementation("com.google.android.gms:play-services-ads:25.6.0")
+    // V62.21: yalnız reklamlı derlemede (tools/v62_16/reklam.json "etkin": true).
+    if (reklamEtkin) implementation("com.google.android.gms:play-services-ads:25.6.0")
     // V62.9: Google girişi kaldırıldı (credentials / googleid bağımlılıkları yok).
 }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- V62.21: yalnız reklamlı derlemede (tools/v62_16/reklam.json "etkin": true) ana bildirime eklenir. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- V62.16: AdMob uygulama kimliği; tools/v62_16/reklam.json → build.gradle.kts manifestPlaceholders -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobUygulama}" />
+    </application>
+</manifest>

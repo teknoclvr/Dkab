@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Saat doğrulaması, ders içeriği güncellemesi, (V62.16) Android sürümünde ana ekran banner reklamı. Uygulamanın kendisi çevrimdışı çalışır. -->
+    <!-- Saat doğrulaması ve kullanıcının açtığı bağlantılar (reklamlı derlemede ayrıca ana ekran banner reklamı). Uygulamanın kendisi çevrimdışı çalışır. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- V62.4: günlük yerel hatırlatma (sunucu yok). Android 13+ izni kullanıcıdan istenir; açılışta yeniden planlanır. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -33,10 +33,7 @@
         android:supportsRtl="true"
         android:enableOnBackInvokedCallback="true">
 
-        <!-- V62.16: AdMob uygulama kimliği; tools/v62_16/reklam.json → build.gradle.kts manifestPlaceholders (şu an TEST kimliği) -->
-        <meta-data
-            android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="${admobUygulama}" />
+        <!-- V62.21: AdMob uygulama kimliği yalnız reklamlı derlemede src/reklam/AndroidManifest.xml'den gelir. -->
 
         <activity
             android:name=".MainActivity"

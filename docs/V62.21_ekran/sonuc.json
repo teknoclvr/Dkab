@@ -1,0 +1,71 @@
+{
+ "surum": "V62.21",
+ "tarih": "2026-12-17T19:19:12.403Z",
+ "sonuc": [
+  {
+   "ad": "A1 sürüm V62.21, index.html aynı; HİÇBİR veri bloğu değişmedi (ders içeriği, sureler/dualar, oyunlar, Merak, müzik, görsel V62.20 ile bayt bayt aynı); eski sürüm dosyaları/APK'lar değişmedi",
+   "ok": true,
+   "a": "{\"blok\":20,\"fark\":[],\"degisen\":[]}"
+  },
+  {
+   "ad": "A2 HTML içinde eski kullanıcı adı (thrclvr) yok; gizlilik adresi https://teknoclvr.github.io/Dikab/ 3 yerde (V62.20 ile aynı)",
+   "ok": true,
+   "a": ""
+  },
+  {
+   "ad": "D1 Android APK ve AAB: reklam kitaplığı (com.google.android.gms.ads) kod içinde YOK; içindeki index.html depodaki ile aynı",
+   "ok": true,
+   "a": "{\"apkAds\":false,\"aabAds\":false,\"apkIdx\":true,\"aabIdx\":true,\"dosyalar\":[]}"
+  },
+  {
+   "ad": "D2 APK manifesti: sürüm 6221; izinler yalnız INTERNET, POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED (gizlilik 7. bölümle aynı); AdMob uygulama kimliği yok",
+   "ok": true,
+   "a": "{\"izin\":[\"android.permission.INTERNET\",\"android.permission.POST_NOTIFICATIONS\",\"android.permission.RECEIVE_BOOT_COMPLETED\"]}"
+  },
+  {
+   "ad": "D3 yapılandırma: reklam.json etkin=false, gercekReklamOnay=false; build.gradle reklam kitaplığını yalnız etkin=true iken ekliyor (src/reklam ↔ src/reklamsiz)",
+   "ok": true,
+   "a": "{\"etkin\":false,\"onay\":false}"
+  },
+  {
+   "ad": "N1 Elmas: açılıştan sonra 13,5 sn (ve “internet geldi” olayından sonra) içerik güncelleme isteği yok — sayfanın kendi adresi dışında hiçbir dış istek gitmedi",
+   "ok": true,
+   "a": "{\"dis\":[],\"adres\":\"\"}"
+  },
+  {
+   "ad": "N2 Altın: açılıştan sonra 13,5 sn (ve “internet geldi” olayından sonra) içerik güncelleme isteği yok — sayfanın kendi adresi dışında hiçbir dış istek gitmedi",
+   "ok": true,
+   "a": "{\"dis\":[],\"adres\":\"\"}"
+  },
+  {
+   "ad": "L1 Genel Ayarlar › Verilerim ve Uygulama hakkında: “Gizlilik politikası” bağlantısı https://teknoclvr.github.io/Dikab/ adresini gösteriyor ve dokununca tarayıcıda bu adres açılıyor; V62.Belge / V62.Gizlilik5 / V62.Hizmet aynı adres",
+   "ok": true,
+   "a": "{\"v\":[\"https://teknoclvr.github.io/Dikab/\"],\"hk\":[\"https://teknoclvr.github.io/Dikab/\"],\"a1\":[\"https://teknoclvr.github.io/Dikab/\"],\"a2\":[\"https://teknoclvr.github.io/Dikab/\",\"https://teknoclvr.github.io/Dikab/\"],\"hepsi\":{\"belge\":\"https://teknoclvr.github.io/Dikab/\",\"giz\":\"https://teknoclvr.github.io/Dikab/\",\"hiz\":\"https://teknoclvr.github.io/Dikab/\"}}"
+  },
+  {
+   "ad": "L2 internet yokken bağlantı açılmıyor, “Gizlilik politikasını okumak için internet bağlantısı gerekir.” uyarısı çıkıyor",
+   "ok": true,
+   "a": "{\"acilan\":0,\"t\":true}"
+  },
+  {
+   "ad": "H1 Genel Ayarlar › Uygulama hakkında: “Reklam yok: Uygulamada reklam gösterilmez.” yazıyor; “Reklamlar (Android uygulaması)”, AdMob, “reklam hizmetine”, “ana ekran reklamı” ifadeleri yok",
+   "ok": true,
+   "a": "[\"Reklam yok: Uygulamada reklam gösterilmez.\"]"
+  },
+  {
+   "ad": "V1 Ayarlar › Verilerim: “Ders içeriği güncellemesi” kartı “Otomatik içerik güncellemesi kapalı. Ders içerikleri uygulamanın içindedir; yeni içerik uygulama güncellemesiyle gelir.” diyor; “Şimdi denetle” düğmesi ve paket imzası açıklaması yok; ekrandaki github.io bağlantıları yalnız yeni adres",
+   "ok": true,
+   "a": "{\"linkler\":[\"https://teknoclvr.github.io/Dikab/\"],\"kesit\":\"Ders içeriği güncellemesi\\nKullanılan içerik\\nSürüm 1 · uygulamayla geldi · 13 Ara 2026 18:48\\nDurum\\nOtomatik içerik güncellemesi kapalı. Ders içerikleri uygulamanın içindedir; yeni içerik uygulama güncellemesiyle gelir.\\nSon denetim\\n—\\nSilinince neler olur?\\nProfil\\nTakma adın ve seçtiğin s\"}"
+  },
+  {
+   "ad": "W1 web: 5 sayfada “web sürümü”, kullanıcı/depo adı ve reklam hizmeti (AdMob, banner, “Reklam” etiketi) ifadesi yok; “Uygulama sürümü 62.21”; gizlilik Kısaca “Reklam yok”, 5. bölüm “Uygulamada reklam yoktur”, izinler yalnız İnternet / Bildirim / Cihaz açıldığında; koşullar “Uygulamada reklam yoktur”; depo kökündeki kopyalar aynı",
+   "ok": true,
+   "a": "[]"
+  },
+  {
+   "ad": "Z1 sayfa hatası yok",
+   "ok": true,
+   "a": "[]"
+  }
+ ]
+}
