@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Din Kültürü Öğrenme Platformu — Oyunlar</title>
+<style>
+@font-face{font-family:Inter;src:url(../v62_5/yazi/inter-normal-latin.woff2) format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;src:url(../v62_5/yazi/inter-normal-latin-ext.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Literata;src:url(../v62_5/yazi/literata-normal-latin.woff2) format('woff2');font-weight:200 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Literata;src:url(../v62_5/yazi/literata-normal-latin-ext.woff2) format('woff2');font-weight:200 900;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Literata;src:url(../v62_5/yazi/literata-italic-latin.woff2) format('woff2');font-style:italic;font-weight:200 900;unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:Literata;src:url(../v62_5/yazi/literata-italic-latin-ext.woff2) format('woff2');font-style:italic;font-weight:200 900;unicode-range:U+0100-02AF,U+1E00-1E9F}
+
+@page{size:A4;margin:0}
+:root{
+  --gece:#15110c; --gece2:#211a12; --gece3:#2c2318;
+  --altin:#c9a24a; --altin2:#e8cd86; --altin3:#8a6a26;
+  --fildisi:#f7f2e6; --kagit:#fbf8f1; --murekkep:#241d14; --soluk:#6b5f4e; --cizgi:#e4d9c2;
+  --zumrut:#1f7a64;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#888}
+body{font-family:Inter,system-ui,sans-serif;color:var(--murekkep);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:10pt;line-height:1.5}
+.sayfa{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;break-after:page;background:var(--kagit);padding:18mm 17mm 16mm}
+.sayfa:last-child{page-break-after:auto;break-after:auto}
+.koyu{background:radial-gradient(120% 70% at 50% 0%,#2a2116 0%,var(--gece) 62%) ,var(--gece);color:#efe6d2}
+.koyu .soluk{color:#b9ab90}
+
+/* yazı */
+.ust{font:600 7.6pt/1 Inter;letter-spacing:.22em;text-transform:uppercase;color:var(--altin3)}
+.koyu .ust{color:var(--altin)}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+h2{font-size:24pt;line-height:1.12;margin:3mm 0 3mm}
+h3{font-size:13pt;line-height:1.2;margin-bottom:1.6mm}
+.giris{font-size:11pt;line-height:1.55;color:var(--soluk);max-width:150mm}
+.koyu .giris{color:#cbbd9f}
+.cizgi{width:16mm;height:.6mm;background:linear-gradient(90deg,var(--altin),var(--altin2));border-radius:1mm;margin:5mm 0}
+ul.liste{list-style:none}
+ul.liste li{position:relative;padding-left:4.6mm;margin:1.3mm 0;font-size:9.6pt}
+ul.liste li::before{content:"";position:absolute;left:0;top:1.85mm;width:1.7mm;height:1.7mm;border-radius:50%;background:var(--altin)}
+.soluk{color:var(--soluk)}
+b{font-weight:650}
+
+/* cihazlar */
+.tel{background:linear-gradient(160deg,#2b2620,#0b0907);border-radius:7.2mm;padding:1.7mm;box-shadow:0 0 0 .25mm #4a4033,0 6mm 14mm -4mm rgba(20,12,0,.45),0 2mm 5mm rgba(20,12,0,.18)}
+.tel img{display:block;width:100%;border-radius:5.7mm}
+.tab{background:linear-gradient(160deg,#2b2620,#0b0907);border-radius:4.6mm;padding:2.4mm;box-shadow:0 0 0 .25mm #4a4033,0 7mm 16mm -5mm rgba(20,12,0,.5),0 2mm 5mm rgba(20,12,0,.2)}
+.tab img{display:block;width:100%;border-radius:2.4mm}
+.koyu .tel,.koyu .tab{box-shadow:0 0 0 .3mm #5a4b32,0 8mm 18mm -4mm rgba(0,0,0,.7)}
+.etiket{font:600 7.4pt/1 Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--altin3);margin-bottom:1.4mm}
+.koyu .etiket{color:var(--altin)}
+
+/* alt bilgi */
+.alt{position:absolute;left:17mm;right:17mm;bottom:9mm;display:flex;justify-content:space-between;font-size:7.4pt;color:#a3967f;letter-spacing:.04em}
+.koyu .alt{color:#8d7f66}
+
+/* 1 — kapak */
+.kapak{padding:0}
+.kapak .bas{position:absolute;top:22mm;left:0;right:0;text-align:center}
+.kapak .simge{width:24mm;height:24mm;border-radius:5.4mm;box-shadow:0 0 0 .35mm rgba(232,205,134,.55),0 5mm 14mm rgba(0,0,0,.55)}
+.kapak h1{font-size:31pt;line-height:1.08;margin:7mm auto 0;max-width:160mm;color:#f6ecd4}
+.kapak .alt-baslik{margin:4mm auto 0;font-size:11.5pt;color:#cdbd99;max-width:140mm}
+.kapak .ayrac{margin:6mm auto 0;width:40mm;height:.5mm;background:linear-gradient(90deg,transparent,var(--altin),transparent)}
+.kapak .sahne{position:absolute;left:0;right:0;top:110mm;height:160mm}
+.kapak .tel{position:absolute;width:59mm}
+.kapak .t1{left:20mm;top:18mm;transform:rotate(-5deg)}
+.kapak .t2{left:72mm;top:0;width:66mm;z-index:2}
+.kapak .t3{left:131mm;top:18mm;transform:rotate(5deg)}
+.kapak .isik{position:absolute;left:50%;top:95mm;width:170mm;height:120mm;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(201,162,74,.28),transparent);filter:blur(2mm)}
+.kapak .serit{position:absolute;left:0;right:0;bottom:0;height:24mm;background:linear-gradient(180deg,rgba(21,17,12,0),var(--gece) 40%);display:flex;align-items:flex-end;justify-content:center;gap:2.6mm;padding-bottom:10mm;z-index:3}
+.hap{font:600 8.4pt/1 Inter;letter-spacing:.06em;padding:2.2mm 3.8mm;border-radius:10mm;border:.3mm solid rgba(232,205,134,.5);color:#f0e2bd;background:rgba(201,162,74,.08)}
+
+
+.kart{background:#fff;border:.3mm solid var(--cizgi);border-radius:3.4mm;padding:4.4mm 4.6mm}
+.kart h3{font-size:11pt;margin-bottom:1.4mm}
+.kart p{font-size:8.9pt;color:var(--soluk);line-height:1.45}
+.koyu .kart{background:rgba(255,248,230,.04);border-color:rgba(232,205,134,.22)}
+.koyu .kart h3{color:#f6ecd4}.koyu .kart p{color:#c6b694}
+.no{display:inline-grid;place-items:center;width:6.4mm;height:6.4mm;border-radius:50%;background:linear-gradient(160deg,var(--altin2),var(--altin));color:#2a1f0c;font:700 8.6pt/1 Inter;margin-bottom:2.4mm}
+.etk{display:flex;flex-wrap:wrap;gap:1.8mm;margin:2.6mm 0 1mm}
+.etk span{font:600 8.2pt/1 Inter;padding:1.9mm 3mm;border-radius:8mm;background:#efe6d1;color:#5a4626}
+.koyu .etk span{background:rgba(201,162,74,.14);color:#ecd9a8}
+.koyu h2{color:#f6ecd4}
+.dip{position:absolute;left:17mm;right:17mm;bottom:50mm;font-size:7.2pt;color:#a3967f;line-height:1.45}
+.kapanis{position:absolute;left:0;right:0;bottom:0;height:46mm;background:radial-gradient(90% 140% at 50% 0%,#2a2116,var(--gece));color:#efe6d2;display:flex;align-items:center;gap:6mm;padding:0 17mm}
+.kapanis img{width:20mm;height:20mm;border-radius:4.6mm;box-shadow:0 0 0 .3mm rgba(232,205,134,.5)}
+.kapanis h3{font-size:14pt;color:#f6ecd4;margin:0}
+.kapanis p{font-size:8.6pt;color:#c6b694;margin-top:1mm}
+.kapanis .sag{margin-left:auto;text-align:right;font-size:8.4pt;color:#d9c9a6;line-height:1.6}
+.kapanis .sag b{color:var(--altin2)}
+
+/* oyun kartı: telefon + açıklama */
+.ikiz{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:7mm}
+.uclu{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm;margin-top:7mm}
+.oy{display:flex;flex-direction:column;align-items:center;text-align:center}
+.ikiz .tel{width:67mm}.uclu .tel{width:55mm}
+.oy h3{font-size:13pt;margin-top:5mm}
+.oy p{font-size:9pt;color:var(--soluk);line-height:1.45;max-width:76mm}
+.koyu .oy p{color:#cbbd9f}
+.oy .tur{font:600 7pt/1 Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--altin3);margin-top:2.2mm}
+.koyu .oy .tur{color:var(--altin)}
+.not{margin-top:2mm;font-size:8.4pt;color:var(--altin3);font-weight:600}
+.koyu .not{color:var(--altin2)}
+
+/* 2 — oyun dünyası */
+.genel{display:grid;grid-template-columns:auto auto 1fr;gap:6mm;align-items:start;margin-top:6mm}
+.genel .tel{width:55mm}
+.aile{display:flex;flex-direction:column;gap:3.4mm}
+.aile .kart{padding:3.6mm 4mm}
+.aile .kart h3{font-size:10.6pt}
+.sayilar{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:14mm}
+.sayi{border-top:.5mm solid var(--altin);padding-top:2.6mm}
+.sayi b{display:block;font:600 22pt/1 Literata,Georgia,serif;color:var(--murekkep)}
+.sayi span{font-size:8.6pt;color:var(--soluk)}
+
+/* 6 — kütüphane */
+.kut-b{margin-top:6mm}
+.kut-a{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:6mm}
+.kut-l{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm;margin-top:6mm}
+.kut-l li{font-size:9.2pt}
+.kut-a p{font-size:9.2pt;color:#cbbd9f}
+.koyu ul.liste li{color:#e2d6bb}
+
+/* 7 — zaman + lab */
+.satir{display:grid;grid-template-columns:46mm 46mm 1fr;gap:5mm;align-items:center;margin-top:6mm}
+.satir .tel{width:46mm}
+.satir h3{font-size:14pt}
+.satir p{font-size:9.3pt;color:var(--soluk);margin-bottom:2mm}
+
+/* 8 — sınıf dünyaları */
+.dunya{display:grid;grid-template-columns:56mm 56mm 1fr;gap:5mm;margin-top:6mm;align-items:start}
+.dunya .tel{width:56mm}
+.dlist{list-style:none;font-size:9pt}
+.dlist li{display:flex;gap:2.4mm;padding:1.55mm 0;border-bottom:.25mm solid rgba(232,205,134,.16);color:#e2d6bb}
+.dlist li b{color:var(--altin2);min-width:6mm;font-weight:650}
+.gorevler{display:grid;grid-template-columns:repeat(4,1fr);gap:3.4mm;margin-top:7mm}
+.gorevler .kart{padding:3.4mm 3.6mm}
+.gorevler h3{font-size:10pt}
+
+/* 9 — hızlı etkinlikler */
+.izgara{display:grid;grid-template-columns:repeat(4,1fr);gap:4.6mm 4mm;margin-top:5mm}
+.izgara .h{display:flex;flex-direction:column;align-items:center}
+.izgara .tel{width:37.5mm;border-radius:5mm;padding:1.3mm}
+.izgara .tel img{border-radius:3.9mm}
+.izgara b{font-size:9pt;margin-top:2.4mm;font-weight:650}
+.izgara span{font-size:7.8pt;color:var(--soluk);text-align:center;line-height:1.35}
+
+/* 10 — kapanış */
+.nasil{margin-top:9mm;border:.3mm solid var(--cizgi);border-radius:3.4mm;padding:5mm 5.4mm;background:linear-gradient(180deg,#fff,#fbf6ea)}
+.nasil ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:2.6mm}
+.nasil li{display:flex;gap:2.6mm;align-items:flex-start}
+.nasil li .no{flex:none;margin:0}
+.nasil li b{font-size:10.4pt}
+.nasil li p{font-size:8.8pt;color:var(--soluk);line-height:1.4}
+.nasil .ek{margin-top:3.6mm;font-size:8.8pt;color:var(--soluk)}
+.alti{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:7mm}
+.alti .kart{display:flex;gap:3mm;align-items:flex-start;padding:4mm 4.4mm}
+.alti svg{flex:none;width:7mm;height:7mm}
+.alti h3{font-size:10.6pt}
+</style>
+</head>
+<body>
+
+<!-- 1. KAPAK -->
+<section class="sayfa koyu kapak">
+  <div class="bas">
+    <img class="simge" src=".oyun_brosur/simge.png" alt="">
+    <h1>Oyunlarla öğren</h1>
+    <p class="alt-baslik">Din Kültürü Öğrenme Platformu’nun oyunları:<br>ders konularından kurulan bilgi, kelime, takım ve hikâye oyunları</p>
+    <div class="ayrac"></div>
+  </div>
+  <div class="isik"></div>
+  <div class="sahne">
+    <div class="tel t1"><img src=".oyun_brosur/a_halka.jpg" alt=""></div>
+    <div class="tel t2"><img src=".oyun_brosur/a_zirve.jpg" alt=""></div>
+    <div class="tel t3"><img src=".oyun_brosur/a_harf.jpg" alt=""></div>
+  </div>
+  <div class="serit">
+    <span class="hap">Yarışma</span><span class="hap">Kelime</span><span class="hap">Takım</span><span class="hap">Hikâyeli görevler</span><span class="hap">Hızlı etkinlikler</span>
+  </div>
+</section>
+
+<!-- 2. OYUN DÜNYASI -->
+<section class="sayfa">
+  <div class="ust">Oyun Dünyası</div>
+  <h2>Bütün oyunlar tek yerde</h2>
+  <p class="giris">Oyun Dünyası’nda önce sınıf seçilir; oyunlar o sınıfın ders konularından kurulur. Sorular, kavramlar ve olaylar uygulamadaki ders içeriğinden gelir.</p>
+  <div class="genel">
+    <div class="tel "><img src=".oyun_brosur/a_dunya.jpg" alt=""></div>
+    <div class="tel "><img src=".oyun_brosur/a_liste.jpg" alt=""></div>
+    <div class="aile">
+      <div class="kart"><span class="no">1</span><h3>Bilgi ve kelime oyunları</h3><p>Zirve Yarışı, Bilgi Arenası, Harf Halkası, Harf Avı, Beni Bul!, Gizemli Şahsiyet, Çark Çevirme.</p></div>
+      <div class="kart"><span class="no">2</span><h3>Takım oyunları</h3><p>Kelimeyi Anlat Bakalım ve Gizli Bilgin: aynı telefonla sınıfta ya da evde birlikte.</p></div>
+      <div class="kart"><span class="no">3</span><h3>Hikâyeli ve keşif oyunları</h3><p>Kayıp Bilgeliğin Kütüphanesi, Zamanın İzinde, Bilgi Laboratuvarı ve her sınıfın kendi dünyası.</p></div>
+      <div class="kart"><span class="no">4</span><h3>Hızlı etkinlikler</h3><p>Konu sonunda kısa tekrar: eşleştir, grupla, boşluk doldur, sırala, hatayı bul.</p></div>
+    </div>
+  </div>
+  <div class="sayilar">
+    <div class="sayi"><b>4–12</b><span>her sınıf için ayrı oyun seçkisi</span></div>
+    <div class="sayi"><b>600+</b><span>konulara bağlı hızlı etkinlik</span></div>
+    <div class="sayi"><b>9</b><span>sınıf dünyası, ünite ünite görevler</span></div>
+  </div>
+  <div class="alt"><span>Din Kültürü Öğrenme Platformu · Oyunlar</span><span>2</span></div>
+</section>
+
+<!-- 3. YARIŞMA -->
+<section class="sayfa koyu">
+  <div class="ust">Yarışma oyunları</div>
+  <h2>Soru soru zirveye</h2>
+  <p class="giris">Kolaydan zora ilerleyen sorular, anında geri bildirim ve doğru cevabın kısa açıklaması.</p>
+  <div class="ikiz">
+    <div class="oy"><div class="tel "><img src=".oyun_brosur/a_zirve.jpg" alt=""></div><div class="tur">Yarışma</div><h3 style="margin-top:1.6mm">Zirve Yarışı</h3><p>Kolaydan zora 10 soru ve ödül basamakları. İki joker: seçeneklerin yarısını eleme ve soruyu değiştirme. İstersen puanınla çekilebilirsin.</p></div>
+    <div class="oy"><div class="tel "><img src=".oyun_brosur/a_arena.jpg" alt=""></div><div class="tur">Yarışma</div><h3 style="margin-top:1.6mm">Bilgi Arenası</h3><p>Kategoriyi (ör. Kur’an) ve zorluğu seç, soruları yanıtla. Her cevaptan sonra doğru bilginin kısa açıklaması gelir.</p></div>
+  </div>
+  <div class="alt"><span>Din Kültürü Öğrenme Platformu · Oyunlar</span><span>3</span></div>
+</section>
+
+<!-- 4. KELİME -->
+<section class="sayfa">
+  <div class="ust">Kelime ve ipucu oyunları</div>
+  <h2>Harften kavrama, ipucundan kişiye</h2>
+  <p class="giris">Kavramları ezberlemek yerine ipuçlarıyla, harf harf düşünerek bulmak.</p>
+  <div class="uclu">
+    <div class="oy"><div class="tel "><img src=".oyun_brosur/a_halka.jpg" alt=""></div><div class="tur">Kelime</div><h3 style="margin-top:1.6mm">Harf Halkası</h3><p>Her harf için cevabı o harfle başlayan bir soru. Süre işler; bilemediğin harfi pas geçip sonra dönersin.</p></div>
+    <div class="oy"><div class="tel "><img src=".oyun_brosur/a_harf.jpg" alt=""></div><div class="tur">Kelime</div><h3 style="margin-top:1.6mm">Harf Avı</h3><p>İpucundaki kavramı tahmin et. Her denemede harfler renklenir: yerinde, kelimede var ya da yok.</p></div>
+    <div class="oy"><div class="tel "><img src=".oyun_brosur/a_benibul.jpg" alt=""></div><div class="tur">İpucu</div><h3 style="margin-top:1.6mm">Beni Bul!</h3><p>İpuçları birer birer açılır; şahsiyeti, mekânı, olayı ya da kavramı ne kadar erken bulursan o kadar çok puan.</p><div class="not">Gizemli Şahsiyet: aynı oyun yalnız şahsiyetlerle.</div></div>
+  </div>
+  <div class="alt"><span>Din Kültürü Öğrenme Platformu · Oyunlar</span><span>4</span></div>
+</section>
+
+<!-- 5. TAKIM -->
+<section class="sayfa koyu">
+  <div class="ust">Takım oyunları</div>
+  <h2>Tek telefonla, birlikte</h2>
+  <p class="giris">Sınıfta ya da evde, telefonu elden ele vererek oynanan grup oyunları.</p>
+  <div class="ikiz">
+    <div class="oy"><div class="tel "><img src=".oyun_brosur/a_anlat.jpg" alt=""></div><div class="tur">Takım</div><h3 style="margin-top:1.6mm">Kelimeyi Anlat Bakalım</h3><p>İki takım yarışır. Anlatıcı kavramı yasaklı kelimeleri kullanmadan anlatır; süre dolana kadar Doğru +1, Pas ya da Yasaklı −1.</p></div>
+    <div class="oy"><div class="tel "><img src=".oyun_brosur/a_gizli.jpg" alt=""></div><div class="tur">Grup · 3–8 kişi</div><h3 style="margin-top:1.6mm">Gizli Bilgin</h3><p>Telefon sırayla dolaşır; herkes kavramı görür, biri görmez. Konuşarak kavramı bilmeyen oyuncuyu bulun.</p></div>
+  </div>
+  <div class="alt"><span>Din Kültürü Öğrenme Platformu · Oyunlar</span><span>5</span></div>
+</section>
+
+<!-- 6. KÜTÜPHANE -->
+<section class="sayfa koyu">
+  <div class="ust">Hikâyeli oyun</div>
+  <h2>Kayıp Bilgeliğin Kütüphanesi</h2>
+  <p class="giris">Üç boyutlu kütüphane odalarında dolaşarak ünite ünite mühürleri çözmek. Bölümünü öğrenci seçer.</p>
+  <div class="kut-b"><div class="tab"><img src=".oyun_brosur/l_oda.jpg" alt=""></div></div>
+  <div class="kut-a">
+    <div class="tab"><img src=".oyun_brosur/l_ipucu.jpg" alt=""></div>
+    <div class="tab"><img src=".oyun_brosur/l_bulmaca.jpg" alt=""></div>
+  </div>
+  <ul class="liste kut-l">
+    <li>Okuma kürsüsü ve gök küresi gibi nesnelerdeki bilgiler deftere yazılır.</li>
+    <li>Toplanan bilgilerle bulmacalar ve şifreli kapılar açılır.</li>
+    <li>İlerleme kaydedilir; kalınan yerden devam edilir.</li>
+  </ul>
+  <div class="alt"><span>Din Kültürü Öğrenme Platformu · Oyunlar</span><span>6</span></div>
+</section>
+
+<!-- 7. ZAMAN + LAB -->
+<section class="sayfa">
+  <div class="ust">Hikâyeli oyunlar</div>
+  <h2>Olayları sırala, istasyonları tamamla</h2>
+  <div class="satir">
+    <div class="tel "><img src=".oyun_brosur/h_zaman_giris.jpg" alt=""></div><div class="tel "><img src=".oyun_brosur/h_zaman.jpg" alt=""></div>
+    <div><div class="etiket">Zamanın İzinde</div><h3>Tarih doğru sırada</h3>
+      <p>Olaylar kitaptaki sırasına dizilir, ardından ipuçlarından olaydaki kişi ya da yer bulunur. Yanlış yerleşen kart havuza döner; takılınca ipucu istenir.</p>
+      <div class="etk"><span>Kolay</span><span>Orta</span><span>Zor</span></div>
+      <p style="font-size:8.4pt">Seviyeler sırayla açılır.</p></div>
+  </div>
+  <div class="satir">
+    <div class="tel "><img src=".oyun_brosur/h_lab_liste.jpg" alt=""></div><div class="tel "><img src=".oyun_brosur/h_lab.jpg" alt=""></div>
+    <div><div class="etiket">Bilgi Laboratuvarı</div><h3>Her ünite bir laboratuvar</h3>
+      <p>İstasyonlarda sınıflandır, sırala, eşleştir, eksik parçayı tamamla ve yanlış bilgiyi yakala.</p>
+      <div class="etk"><span>Sınıflandır</span><span>Eşleştir</span><span>Eksik parça</span><span>Yanlışı yakala</span></div></div>
+  </div>
+  <div class="alt"><span>Din Kültürü Öğrenme Platformu · Oyunlar</span><span>7</span></div>
+</section>
+
+<!-- 8. SINIF DÜNYALARI -->
+<section class="sayfa koyu">
+  <div class="ust">Sınıf dünyaları</div>
+  <h2>Her sınıfın kendi macerası</h2>
+  <p class="giris">Her ünite bir bölge, her bölgede görevler. Görevler bitince kapı açılır ve sıradaki bölgeye geçilir.</p>
+  <div class="dunya">
+    <div class="tel "><img src=".oyun_brosur/h_kubbe.jpg" alt=""></div><div class="tel "><img src=".oyun_brosur/h_kubbe_gorev.jpg" alt=""></div>
+    <ul class="dlist">
+      <li><b>4</b>Işık Bahçesi</li><li><b>5</b>Gözlem Kubbesi</li><li><b>6</b>Kervan Yolu</li>
+      <li><b>7</b>Zaman Kapıları</li><li><b>8</b>LGS Kulesi</li><li><b>9</b>Akademi Arşivi</li>
+      <li><b>10</b>Medeniyet Atlası</li><li><b>11</b>Düşünce Konseyi</li><li><b>12</b>Mezuniyet Projesi</li>
+    </ul>
+  </div>
+  <div class="gorevler">
+    <div class="kart"><h3>Keşif notu</h3><p>Saklı notu bul, oku; Günce’ye eklensin.</p></div>
+    <div class="kart"><h3>Karakterle konuş</h3><p>Rehber karakterin sorusunu yanıtla.</p></div>
+    <div class="kart"><h3>Bulmaca</h3><p>Sınıflandır, sırala, eşleştir.</p></div>
+    <div class="kart"><h3>Kapı</h3><p>Bütün görevler bitince bölge tamamlanır.</p></div>
+  </div>
+  <p style="margin-top:4mm;font-size:7.8pt;color:#9d8f74">Karakterler kurgusaldır; görev içerikleri ders konularından alınır.</p>
+  <div class="alt"><span>Din Kültürü Öğrenme Platformu · Oyunlar</span><span>8</span></div>
+</section>
+
+<!-- 9. HIZLI ETKİNLİKLER -->
+<section class="sayfa">
+  <div class="ust">Hızlı etkinlikler</div>
+  <h2>Konu bitti, kısa bir tekrar</h2>
+  <p class="giris">Her konunun kendi etkinlikleri vardır. Altın ve Elmas öğrenme alanlarının ikisinde de oynanır.</p>
+  <div class="izgara">
+    <div class="h"><div class="tel "><img src=".oyun_brosur/g_quiz.jpg" alt=""></div><b>Doğru cevabı bul</b><span>Çoktan seçmeli, açıklamalı</span></div>
+    <div class="h"><div class="tel "><img src=".oyun_brosur/g_eleme.jpg" alt=""></div><b>Eleme turu</b><span>Yanlış şıkları tek tek ele</span></div>
+    <div class="h"><div class="tel "><img src=".oyun_brosur/g_eksik.jpg" alt=""></div><b>Eksik kelime</b><span>Cümledeki boşluğu tamamla</span></div>
+    <div class="h"><div class="tel "><img src=".oyun_brosur/g_hata.jpg" alt=""></div><b>Hata avcısı</b><span>Dört bilgiden yanlışı bul</span></div>
+    <div class="h"><div class="tel "><img src=".oyun_brosur/g_matching.jpg" alt=""></div><b>Kavram köprüsü</b><span>Kavramı açıklamasıyla eşleştir</span></div>
+    <div class="h"><div class="tel "><img src=".oyun_brosur/g_grouping.jpg" alt=""></div><b>Gruplandırma</b><span>Kartları doğru gruba koy</span></div>
+    <div class="h"><div class="tel "><img src=".oyun_brosur/g_wheel.jpg" alt=""></div><b>Çark çevirme</b><span>Çarkı çevir, soruyu yanıtla</span></div>
+    <div class="h"><div class="tel "><img src=".oyun_brosur/g_wordsearch.jpg" alt=""></div><b>Zihin sandığı</b><span>Harf tablosunda kelimeleri bul</span></div>
+  </div>
+  <div class="etk" style="margin-top:4mm"><span>Sıralama</span><span>Zaman yolculuğu</span><span>Kelimeyi Anlat Bakalım</span><span>Beni Bul!</span></div>
+  <div class="alt"><span>Din Kültürü Öğrenme Platformu · Oyunlar</span><span>9</span></div>
+</section>
+
+<!-- 10. KAPANIŞ -->
+<section class="sayfa">
+  <div class="ust">Oyunlar nasıl işler?</div>
+  <h2>Oyun, dersin bir parçası</h2>
+  <p class="giris">Oyunlar ayrı bir içerik değildir; öğrencinin okuduğu konuların soruları, kavramları ve olaylarıyla kurulur.</p>
+  <div class="alti">
+    <div class="kart"><svg viewBox="0 0 24 24" fill="none" stroke="#8a6a26" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/></svg><div><h3>Ders konularından</h3><p>Sınıf seçilince yalnız o sınıfın programına uygun oyunlar gelir.</p></div></div>
+    <div class="kart"><svg viewBox="0 0 24 24" fill="none" stroke="#8a6a26" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V9"/><path d="M12 19V5"/><path d="M19 19v-7"/></svg><div><h3>Kolaydan zora</h3><p>Hikâyeli oyunlarda seviyeler sırayla açılır; ipuçları ve açıklamalar takılınca yardım eder.</p></div></div>
+    <div class="kart"><svg viewBox="0 0 24 24" fill="none" stroke="#8a6a26" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><div><h3>Günlük ve haftalık görevler</h3><p>Puanlar, yıldızlar ve başarımlar Oyun Dünyası’nda görünür.</p></div></div>
+    <div class="kart"><svg viewBox="0 0 24 24" fill="none" stroke="#8a6a26" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.5h2"/></svg><div><h3>Kayıtlar telefonda kalır</h3><p>Puan ve ilerleme kimseye gönderilmez; hesap ve giriş yok.</p></div></div>
+    <div class="kart"><svg viewBox="0 0 24 24" fill="none" stroke="#8a6a26" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5a12 12 0 0 1 16 0"/><path d="M7.5 13a7 7 0 0 1 9 0"/><circle cx="12" cy="17" r="1.2"/><path d="M3 3l18 18"/></svg><div><h3>İnternetsiz oynanır</h3><p>Oyunlar ve içerikleri uygulamanın içindedir.</p></div></div>
+    <div class="kart"><svg viewBox="0 0 24 24" fill="none" stroke="#8a6a26" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M14.5 18.5a4 4 0 0 1 6 0"/></svg><div><h3>Tek başına ya da grupla</h3><p>Bireysel oyunların yanında aynı telefonla oynanan takım oyunları.</p></div></div>
+  </div>
+
+  <div class="nasil">
+    <div class="etiket">Nereden açılır?</div>
+    <ol>
+      <li><span class="no">1</span><div><b>Oyunlar</b><p>Alt menüden Oyunlar’a dokun.</p></div></li>
+      <li><span class="no">2</span><div><b>Sınıf</b><p>Sınıfını ya da bakmak istediğin sınıfı seç.</p></div></li>
+      <li><span class="no">3</span><div><b>Oyun</b><p>Oyunu seç; hikâyeli oyunlarda bölümü sen seçersin.</p></div></li>
+    </ol>
+    <p class="ek">Konu ekranındaki <b>Kendini Dene</b> bölümünden o konunun hızlı etkinlikleri de açılır.</p>
+  </div>
+
+  <p class="dip">Bağımsız bir eğitim uygulamasıdır; Millî Eğitim Bakanlığının ya da başka bir resmî kurumun uygulaması değildir. Ekran görüntüleri uygulamanın V62.21 sürümünden alınmıştır (Altın öğrenme alanı, gece görünümü). Gizlilik politikası: teknoclvr.github.io/Dikab</p>
+
+  <div class="kapanis">
+    <img src=".oyun_brosur/simge.png" alt="">
+    <div>
+      <h3>Din Kültürü Öğrenme Platformu</h3>
+      <p>Ders · Tekrar · Test · Oyun · 4–12. sınıf</p>
+    </div>
+    <div class="sag"><b>Yakında Google Play’de</b><br>Android uygulaması</div>
+  </div>
+</section>
+</body>
+</html>
