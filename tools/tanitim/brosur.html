@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Din Kültürü Öğrenme Platformu — Tanıtım</title>
+<style>
+@font-face{font-family:Inter;src:url(../v62_5/yazi/inter-normal-latin.woff2) format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;src:url(../v62_5/yazi/inter-normal-latin-ext.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Literata;src:url(../v62_5/yazi/literata-normal-latin.woff2) format('woff2');font-weight:200 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Literata;src:url(../v62_5/yazi/literata-normal-latin-ext.woff2) format('woff2');font-weight:200 900;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Literata;src:url(../v62_5/yazi/literata-italic-latin.woff2) format('woff2');font-style:italic;font-weight:200 900;unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:Literata;src:url(../v62_5/yazi/literata-italic-latin-ext.woff2) format('woff2');font-style:italic;font-weight:200 900;unicode-range:U+0100-02AF,U+1E00-1E9F}
+
+@page{size:A4;margin:0}
+:root{
+  --gece:#15110c; --gece2:#211a12; --gece3:#2c2318;
+  --altin:#c9a24a; --altin2:#e8cd86; --altin3:#8a6a26;
+  --fildisi:#f7f2e6; --kagit:#fbf8f1; --murekkep:#241d14; --soluk:#6b5f4e; --cizgi:#e4d9c2;
+  --zumrut:#1f7a64;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#888}
+body{font-family:Inter,system-ui,sans-serif;color:var(--murekkep);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:10pt;line-height:1.5}
+.sayfa{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;break-after:page;background:var(--kagit);padding:18mm 17mm 16mm}
+.sayfa:last-child{page-break-after:auto;break-after:auto}
+.koyu{background:radial-gradient(120% 70% at 50% 0%,#2a2116 0%,var(--gece) 62%) ,var(--gece);color:#efe6d2}
+.koyu .soluk{color:#b9ab90}
+
+/* yazı */
+.ust{font:600 7.6pt/1 Inter;letter-spacing:.22em;text-transform:uppercase;color:var(--altin3)}
+.koyu .ust{color:var(--altin)}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+h2{font-size:24pt;line-height:1.12;margin:3mm 0 3mm}
+h3{font-size:13pt;line-height:1.2;margin-bottom:1.6mm}
+.giris{font-size:11pt;line-height:1.55;color:var(--soluk);max-width:150mm}
+.koyu .giris{color:#cbbd9f}
+.cizgi{width:16mm;height:.6mm;background:linear-gradient(90deg,var(--altin),var(--altin2));border-radius:1mm;margin:5mm 0}
+ul.liste{list-style:none}
+ul.liste li{position:relative;padding-left:4.6mm;margin:1.3mm 0;font-size:9.6pt}
+ul.liste li::before{content:"";position:absolute;left:0;top:1.85mm;width:1.7mm;height:1.7mm;border-radius:50%;background:var(--altin)}
+.soluk{color:var(--soluk)}
+b{font-weight:650}
+
+/* cihazlar */
+.tel{background:linear-gradient(160deg,#2b2620,#0b0907);border-radius:7.2mm;padding:1.7mm;box-shadow:0 0 0 .25mm #4a4033,0 6mm 14mm -4mm rgba(20,12,0,.45),0 2mm 5mm rgba(20,12,0,.18)}
+.tel img{display:block;width:100%;border-radius:5.7mm}
+.tab{background:linear-gradient(160deg,#2b2620,#0b0907);border-radius:4.6mm;padding:2.4mm;box-shadow:0 0 0 .25mm #4a4033,0 7mm 16mm -5mm rgba(20,12,0,.5),0 2mm 5mm rgba(20,12,0,.2)}
+.tab img{display:block;width:100%;border-radius:2.4mm}
+.koyu .tel,.koyu .tab{box-shadow:0 0 0 .3mm #5a4b32,0 8mm 18mm -4mm rgba(0,0,0,.7)}
+.etiket{font:600 7.4pt/1 Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--altin3);margin-bottom:1.4mm}
+.koyu .etiket{color:var(--altin)}
+
+/* alt bilgi */
+.alt{position:absolute;left:17mm;right:17mm;bottom:9mm;display:flex;justify-content:space-between;font-size:7.4pt;color:#a3967f;letter-spacing:.04em}
+.koyu .alt{color:#8d7f66}
+
+/* 1 — kapak */
+.kapak{padding:0}
+.kapak .bas{position:absolute;top:22mm;left:0;right:0;text-align:center}
+.kapak .simge{width:24mm;height:24mm;border-radius:5.4mm;box-shadow:0 0 0 .35mm rgba(232,205,134,.55),0 5mm 14mm rgba(0,0,0,.55)}
+.kapak h1{font-size:31pt;line-height:1.08;margin:7mm auto 0;max-width:160mm;color:#f6ecd4}
+.kapak .alt-baslik{margin:4mm auto 0;font-size:11.5pt;color:#cdbd99;max-width:140mm}
+.kapak .ayrac{margin:6mm auto 0;width:40mm;height:.5mm;background:linear-gradient(90deg,transparent,var(--altin),transparent)}
+.kapak .sahne{position:absolute;left:0;right:0;top:110mm;height:160mm}
+.kapak .tel{position:absolute;width:59mm}
+.kapak .t1{left:20mm;top:18mm;transform:rotate(-5deg)}
+.kapak .t2{left:72mm;top:0;width:66mm;z-index:2}
+.kapak .t3{left:131mm;top:18mm;transform:rotate(5deg)}
+.kapak .isik{position:absolute;left:50%;top:95mm;width:170mm;height:120mm;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(201,162,74,.28),transparent);filter:blur(2mm)}
+.kapak .serit{position:absolute;left:0;right:0;bottom:0;height:24mm;background:linear-gradient(180deg,rgba(21,17,12,0),var(--gece) 40%);display:flex;align-items:flex-end;justify-content:center;gap:2.6mm;padding-bottom:10mm;z-index:3}
+.hap{font:600 8.4pt/1 Inter;letter-spacing:.06em;padding:2.2mm 3.8mm;border-radius:10mm;border:.3mm solid rgba(232,205,134,.5);color:#f0e2bd;background:rgba(201,162,74,.08)}
+
+/* 2 — iki deneyim */
+.ikili{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:7mm}
+.ikili .kol{display:flex;flex-direction:column;align-items:center;text-align:center}
+.ikili .tel{width:60mm;margin-bottom:5mm}
+.ikili h3{font-size:14pt}
+.ikili p{font-size:9.6pt;color:var(--soluk);max-width:70mm}
+.uclu{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:8mm}
+.kart{background:#fff;border:.3mm solid var(--cizgi);border-radius:3.4mm;padding:4.4mm 4.6mm}
+.kart h3{font-size:11pt;margin-bottom:1.4mm}
+.kart p{font-size:8.9pt;color:var(--soluk);line-height:1.45}
+.no{display:inline-grid;place-items:center;width:6.4mm;height:6.4mm;border-radius:50%;background:linear-gradient(160deg,var(--altin2),var(--altin));color:#2a1f0c;font:700 8.6pt/1 Inter;margin-bottom:2.4mm}
+
+/* 3 — altın alan */
+.blok{display:grid;grid-template-columns:118mm 1fr;gap:7mm;align-items:center}
+.blok.ters{grid-template-columns:1fr 118mm}
+.blok h3{font-size:15pt;color:#f6ecd4}
+.blok p{font-size:9.4pt;color:#cbbd9f;margin-bottom:2mm}
+.koyu ul.liste li{color:#e2d6bb}
+.alinti{font-family:Literata,Georgia,serif;font-style:italic;font-size:10pt;color:var(--altin2);border-left:.6mm solid var(--altin);padding-left:3mm;margin-top:2.6mm}
+
+/* 4 — oyunlar */
+.oyun{display:grid;grid-template-columns:58mm 1fr;gap:9mm;margin-top:7mm}
+.oyun .tel{width:58mm}
+.etk{display:flex;flex-wrap:wrap;gap:1.8mm;margin:2.6mm 0 1mm}
+.etk span{font:600 8.2pt/1 Inter;padding:1.9mm 3mm;border-radius:8mm;background:#efe6d1;color:#5a4626}
+.kutup{margin-top:8mm;display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+
+/* 5 — öğretmen */
+.adimlar{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm;margin-top:8mm;align-items:start}
+.adim{display:flex;flex-direction:column}
+.adim .tab{margin-bottom:4mm}
+.adim h3{font-size:11.5pt;display:flex;align-items:center;gap:2.4mm}
+.adim h3 .no{margin:0}
+.adim p{font-size:8.9pt;color:var(--soluk);line-height:1.45}
+.ok{position:relative}
+.ok:not(:last-child)::after{content:"";position:absolute;right:-4.6mm;top:38mm;width:3.2mm;height:3.2mm;border-top:.6mm solid var(--altin);border-right:.6mm solid var(--altin);transform:rotate(45deg)}
+
+/* 6 — merak + güven */
+.merak{display:grid;grid-template-columns:auto auto 1fr;gap:6mm;align-items:start;margin-top:6mm}
+.merak .tel{width:55mm}
+.guven{margin-top:10mm;display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.guven .kart{padding:4mm 4.4mm;display:flex;gap:3mm;align-items:flex-start}
+.guven svg{flex:none;width:7mm;height:7mm}
+.kapanis{position:absolute;left:0;right:0;bottom:0;height:46mm;background:radial-gradient(90% 140% at 50% 0%,#2a2116,var(--gece));color:#efe6d2;display:flex;align-items:center;gap:6mm;padding:0 17mm}
+.kapanis img{width:20mm;height:20mm;border-radius:4.6mm;box-shadow:0 0 0 .3mm rgba(232,205,134,.5)}
+.kapanis h3{font-size:14pt;color:#f6ecd4;margin:0}
+.kapanis p{font-size:8.6pt;color:#c6b694;margin-top:1mm}
+.kapanis .sag{margin-left:auto;text-align:right;font-size:8.4pt;color:#d9c9a6;line-height:1.6}
+.kapanis .sag b{color:var(--altin2)}
+.dip{position:absolute;left:17mm;right:17mm;bottom:50mm;font-size:7.2pt;color:#a3967f;line-height:1.45}
+</style>
+</head>
+<body>
+
+<!-- 1. KAPAK -->
+<section class="sayfa koyu kapak">
+  <div class="bas">
+    <img class="simge" src=".brosur/simge.png" alt="">
+    <h1>Din Kültürü Öğrenme Platformu</h1>
+    <p class="alt-baslik">4–12. sınıf Din Kültürü ve Ahlak Bilgisi dersi için<br>konu anlatımı, tekrar, test ve oyunlarla öğrenme uygulaması</p>
+    <div class="ayrac"></div>
+  </div>
+  <div class="isik"></div>
+  <div class="sahne">
+    <div class="tel t1"><img src=".brosur/k_elmas.jpg" alt=""></div>
+    <div class="tel t2"><img src=".brosur/k_altin.jpg" alt=""></div>
+    <div class="tel t3"><img src=".brosur/o_altin_oyunlari.jpg" alt=""></div>
+  </div>
+  <div class="serit">
+    <span class="hap">Elmas</span><span class="hap">Altın</span><span class="hap">Öğretmen Modu</span><span class="hap">İnternetsiz çalışır</span>
+  </div>
+</section>
+
+<!-- 2. İKİ DENEYİM -->
+<section class="sayfa">
+  <div class="ust">Öğrenciler için</div>
+  <h2>Aynı ders, iki farklı deneyim</h2>
+  <p class="giris">Her konu aynı içerikle iki öğrenme alanında açılır. Öğrenci istediği an alan değiştirir; kaldığı yer ve kayıtları iki alanda da aynıdır.</p>
+  <div class="ikili">
+    <div class="kol">
+      <div class="tel"><img src=".brosur/k_elmas.jpg" alt=""></div>
+      <div class="etiket">Elmas</div>
+      <h3>Sade ve hızlı</h3>
+      <p>Konuya doğrudan gir, oku, tekrar et. Gündüz ve gece görünümüyle.</p>
+    </div>
+    <div class="kol">
+      <div class="tel"><img src=".brosur/k_altin.jpg" alt=""></div>
+      <div class="etiket">Altın</div>
+      <h3>Okul koridorunda öğrenmek</h3>
+      <p>Sınıf kapıları, keşif haritası ve oyun dünyalarıyla daha zengin bir deneyim.</p>
+    </div>
+  </div>
+  <div class="uclu">
+    <div class="kart"><div class="no">1</div><h3>Öğren · Pekiştir · Kendini Dene</h3><p>Her konuda anlatım, özet, “30 Saniyede”, kavram kartları ve mini test.</p></div>
+    <div class="kart"><div class="no">2</div><h3>Her sınıf kendi programıyla</h3><p>5–7 ve 9–11. sınıflar 2026 Türkiye Yüzyılı Maarif Modeli; 4, 8 ve 12. sınıflar 2018 programı. İki program ayrı tutulur.</p></div>
+    <div class="kart"><div class="no">3</div><h3>Tek aramada</h3><p>Konu, ünite, kavram, kişi ve eser aynı arama kutusundan bulunur.</p></div>
+  </div>
+  <div class="alt"><span>Din Kültürü Öğrenme Platformu</span><span>2</span></div>
+</section>
+
+<!-- 3. ALTIN ALAN -->
+<section class="sayfa koyu">
+  <div class="ust">Altın öğrenme alanı</div>
+  <h2 style="color:#f6ecd4">Her sınıf, bir kapının ardında</h2>
+  <p class="giris">Altın alanda öğrenci okul koridorunda yürür; 4’ten 12’ye her sınıfın kendi kapısı vardır. Kapıdan girince sınıfın üniteleri ve konuları açılır.</p>
+  <div class="tab" style="margin-top:6mm"><img src=".brosur/c_kapi.jpg" alt=""></div>
+
+  <div class="blok" style="margin-top:11mm">
+    <div class="tab"><img src=".brosur/h_neden.jpg" alt=""></div>
+    <div>
+      <div class="etiket">Kavram Haritası</div>
+      <h3>Kavramlar arasındaki bağ, ders metninden</h3>
+      <ul class="liste">
+        <li>Bir kavramı seç; dersle ilişkili kavramlar çevresinde görünür.</li>
+        <li><b>Neden ilişkili?</b> sorusunun cevabı, iki kavramın birlikte geçtiği ders cümlesidir.</li>
+        <li><b>İlgili derse git</b> ile o cümlenin geçtiği derse gidilir; cümle işaretli açılır.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="alt"><span>Din Kültürü Öğrenme Platformu</span><span>3</span></div>
+</section>
+
+<!-- 4. OYUNLAR -->
+<section class="sayfa">
+  <div class="ust">Oyunlar</div>
+  <h2>Ders kayıtlarından kurulan oyunlar</h2>
+  <p class="giris">Oyunlar konunun kendi bilgileriyle hazırlanır; oynarken aynı kavramlar, kişiler ve olaylar tekrar edilir.</p>
+  <div class="oyun">
+    <div class="tel"><img src=".brosur/o_altin_oyunlari.jpg" alt=""></div>
+    <div>
+      <div class="etiket">Altın oyunları</div>
+      <h3>Kolaydan zora, sınıfına göre</h3>
+      <div class="etk"><span>Zirve Yarışı</span><span>Beni Bul!</span><span>Gizemli Şahsiyet</span><span>Harf Halkası</span><span>Harf Avı</span><span>Bilgi Arenası</span></div>
+      <div class="etiket" style="margin-top:5mm">Etkinlik oyunları</div>
+      <div class="etk"><span>Eşleştirme</span><span>Sıralama</span><span>Boşluk doldurma</span><span>Çark Çevirme</span></div>
+
+      <div style="margin-top:8mm">
+        <div class="etiket">Kayıp Bilgeliğin Kütüphanesi</div>
+        <h3>Odayı incele, ipuçlarını topla, mühürlü kapıyı aç</h3>
+        <p class="soluk" style="font-size:9.4pt">Ünitenin bilgileriyle kurulmuş bir oda oyunu. Okuma kürsüsü ve gök küresi gibi nesnelerdeki bilgiler deftere yazılır; mühürlü kapının bulmacası bu bilgilerle çözülür.</p>
+      </div>
+    </div>
+  </div>
+  <div class="kutup">
+    <div class="tab"><img src=".brosur/l_oda.jpg" alt=""></div>
+    <div class="tab"><img src=".brosur/l_bulmaca.jpg" alt=""></div>
+  </div>
+  <div class="alt"><span>Din Kültürü Öğrenme Platformu</span><span>4</span></div>
+</section>
+
+<!-- 5. ÖĞRETMEN -->
+<section class="sayfa">
+  <div class="ust">Öğretmenler için</div>
+  <h2>Öğretmen Modu: haftanın dersi üç adımda</h2>
+  <p class="giris">Yıllık plana göre hazırlanan haftalık listede, haftanın kazanımından ilgili konuya ve ders içeriğine doğrudan geçilir.</p>
+  <div class="adimlar">
+    <div class="adim ok">
+      <div class="tab"><img src=".brosur/t_hafta.jpg" alt=""></div>
+      <h3><span class="no">1</span>Kazanım</h3>
+      <p>Haftayı seç; ünite, konu ve kazanım tek kartta.</p>
+    </div>
+    <div class="adim ok">
+      <div class="tab"><img src=".brosur/t_icerik.jpg" alt=""></div>
+      <h3><span class="no">2</span>İlgili içerik</h3>
+      <p>“İçeriği aç” kazanımla ilişkili konuları listeler.</p>
+    </div>
+    <div class="adim ok">
+      <div class="tab"><img src=".brosur/t_ders.jpg" alt=""></div>
+      <h3><span class="no">3</span>Ders içeriği</h3>
+      <p>Konu öğretmen görünümünde açılır; öğrenci görünümü de önizlenebilir.</p>
+    </div>
+  </div>
+  <div class="uclu" style="margin-top:9mm">
+    <div class="kart"><h3>Hazır yıllık plan</h3><p>2026–2027 eğitim yılı yıllık planına göre haftalık konu listesi.</p></div>
+    <div class="kart"><h3>Kendi planın</h3><p>Kendi yıllık plan dosyanı (Excel ya da CSV) ekleyebilir, istediğin zaman hazır plana dönebilirsin.</p></div>
+    <div class="kart"><h3>Sınıflarım ve notlar</h3><p>Sınıflarını ekle, haftaya not düş; kayıtlar yalnız bu cihazda tutulur.</p></div>
+  </div>
+  <div class="alt"><span>Din Kültürü Öğrenme Platformu</span><span>5</span></div>
+</section>
+
+<!-- 6. MERAK + GÜVEN + KAPANIŞ -->
+<section class="sayfa">
+  <div class="ust">Her gün</div>
+  <h2>DKAB Merak Köşesi</h2>
+  <div class="merak">
+    <div class="tel"><img src=".brosur/m_kart.jpg" alt=""></div>
+    <div class="tel"><img src=".brosur/m_bolum.jpg" alt=""></div>
+    <div>
+      <p class="giris" style="font-size:10.4pt">Her gün bir merak sorusu. İsteğe bağlı Android bildirimine dokununca soru açılır; cevabı dersin kendi metninde, işaretli olarak gösterilir.</p>
+      <div class="cizgi"></div>
+      <div class="etiket">Sureler ve Dualar</div>
+      <p class="soluk" style="font-size:9.4pt">Arapça metin, okunuş ve meal bir arada.</p>
+      <div class="etiket" style="margin-top:4mm">Bilgi Atlası</div>
+      <p class="soluk" style="font-size:9.4pt">Kavramlar, kişiler ve eserler tek yerde.</p>
+    </div>
+  </div>
+
+  <div class="guven">
+    <div class="kart"><svg viewBox="0 0 24 24" fill="none" stroke="#8a6a26" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><h3 style="font-size:10.4pt">Hesap ve giriş yok</h3><p>Takma ad ve sınıf yeter; gerçek ad istenmez.</p></div></div>
+    <div class="kart"><svg viewBox="0 0 24 24" fill="none" stroke="#8a6a26" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.5h2"/></svg><div><h3 style="font-size:10.4pt">Kayıtlar telefonda kalır</h3><p>Öğrenme kayıtları kimseye gönderilmez; analiz ya da izleme hizmeti yok.</p></div></div>
+    <div class="kart"><svg viewBox="0 0 24 24" fill="none" stroke="#8a6a26" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5a12 12 0 0 1 16 0"/><path d="M7.5 13a7 7 0 0 1 9 0"/><circle cx="12" cy="17" r="1.2"/><path d="M3 3l18 18"/></svg><div><h3 style="font-size:10.4pt">İnternetsiz çalışır</h3><p>Ders içerikleri uygulamanın içindedir.</p></div></div>
+    <div class="kart"><svg viewBox="0 0 24 24" fill="none" stroke="#8a6a26" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/><path d="M4 4l16 16"/></svg><div><h3 style="font-size:10.4pt">Satın alma yok</h3><p>Uygulama içi satın alma ve ücretli içerik yok.</p></div></div>
+  </div>
+
+  <p class="dip">Bağımsız bir eğitim uygulamasıdır; Millî Eğitim Bakanlığının ya da başka bir resmî kurumun uygulaması değildir. Ekran görüntüleri uygulamanın V62.21 sürümünden alınmıştır. Gizlilik politikası: teknoclvr.github.io/Dikab</p>
+
+  <div class="kapanis">
+    <img src=".brosur/simge.png" alt="">
+    <div>
+      <h3>Din Kültürü Öğrenme Platformu</h3>
+      <p>Elmas · Altın · Öğretmen Modu · 4–12. sınıf</p>
+    </div>
+    <div class="sag"><b>Yakında Google Play’de</b><br>Android uygulaması</div>
+  </div>
+</section>
+
+</body>
+</html>
