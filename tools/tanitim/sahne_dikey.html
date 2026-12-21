@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>DKAB dikey premium tanıtım (gündüz)</title>
+<!-- Dikey (9:16, 1080×1920) premium tanıtım videosu (V62.21, gündüz) kurgu motoru. render_dikey.js her kare için await window.ciz(t) çağırır.
+     Akış: Merak Köşesi bildirimi → Elmas + Altın → koridor/sınıf → Öğren · Pekiştir · Kendini Dene → Kavram Haritası → Keşif →
+     “oyun zamanı” → oyunlar (Çark, Kavram Köprüsü, Zirve, Harf Halkası/Avı, Zamanın İzinde, Kütüphane) → Öğretmen Modu → kapanış.
+     Ekranlar uygulamanın GERÇEK kayıtlarıdır (.kayit_kisa/, .kayit_oyun2/, .kayit_genel2/); burada yalnız cihaz çerçevesi, eğim, kamera,
+     dışarı taşan büyütülmüş ekran parçası (gerçek kaydın kırpımı), dokunma işareti ve yazı eklenir.
+     TEK İSTİSNA: açılıştaki Android bildirimi (telefonun çizdiği öğe) kullanıcının gerçek cihaz görüntüsündeki metinlerle yeniden çizilir
+     (sahne3.html ile aynı; operatör adı/durum çubuğu yok). Arka plan açık renk; geometrik desen/yıldız yok (ışık parçacıkları yuvarlak). -->
+<style>
+@font-face{font-family:Literata;font-weight:200 900;src:url(../v62_5/yazi/literata-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-024F}
+@font-face{font-family:Literata;font-weight:200 900;src:url(../v62_5/yazi/literata-normal-latin.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../v62_5/yazi/inter-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-024F}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../v62_5/yazi/inter-normal-latin.woff2) format('woff2')}
+html,body{margin:0;background:#000;overflow:hidden}
+canvas{display:block}
+</style></head><body>
+<canvas id="c"></canvas>
+<script>
+'use strict';
+const W = 1080, H = 1920, cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const X = cv.getContext('2d');
+const OFF = [0, 1].map(() => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; });
+const KL = {k: '/tools/tanitim/.kayit_kisa/', o: '/tools/tanitim/.kayit_oyun2/', g: '/tools/tanitim/.kayit_genel2/'};
+
+/* ---------------- yardımcılar ---------------- */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const E = { l: u => u, io: u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, o: u => 1 - Math.pow(1 - u, 3),
+  s: u => u * u * (3 - 2 * u), i: u => u * u * u, b: u => { const c = 1.6; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); } };
+const lerp = (a, b, u) => a + (b - a) * u;
+function K(t, p) {   // kamera anahtar kareleri [[t,[x,y,s],ease]]; ölçek logaritmik aradeğerlenir
+  if (t <= p[0][0]) return p[0][1];
+  for (let i = 1; i < p.length; i++) if (t <= p[i][0]) {
+    const [t0, v0] = p[i - 1], [t1, v1, e] = p[i]; const u = E[e || 'io'](clamp(t1 > t0 ? (t - t0) / (t1 - t0) : 1, 0, 1));
+    if (!Array.isArray(v0)) return lerp(v0, v1, u);
+    return [lerp(v0[0], v1[0], u), lerp(v0[1], v1[1], u), Math.exp(lerp(Math.log(v0[2]), Math.log(v1[2]), u))];
+  }
+  return p[p.length - 1][1];
+}
+const ss = (a, b, t) => E.s(clamp((t - a) / (b - a), 0, 1));
+const Z = (t, a, b, gir = .3, cik = .3) => Math.min(ss(a, a + gir, t), 1 - ss(b - cik, b, t));
+const RAD = Math.PI / 180;
+
+/* ---------------- görseller (ad = "klasör~dosya", dizi karesi "klasör~dizi/0000") ---------------- */
+const IMG = new Map(), EKSIK = new Set(); const N = {};
+function im(ad) { const v = IMG.get(ad); if (v) { IMG.delete(ad); IMG.set(ad, v); return v; } EKSIK.add(ad); return null; }
+function yolu(ad) { if (ad === 'simge') return '/docs/play/simge-512.png'; const [k, d] = ad.split('~'); return KL[k] + d + (d.includes('/') ? '.jpg' : '.png'); }
+async function yukleEksik() {
+  const L = [...EKSIK]; EKSIK.clear();
+  await Promise.all(L.map(async ad => { const i = new Image(); i.src = yolu(ad); await i.decode(); IMG.set(ad, i); }));
+  while (IMG.size > 80) IMG.delete(IMG.keys().next().value);
+}
+const seqAd = (ad, u) => { const n = N[ad]; return ad + '/' + String(clamp(Math.round(u * (n - 1)), 0, n - 1)).padStart(4, '0'); };
+const seq = (ad, u) => im(seqAd(ad, u));
+const oynaU = (ad, t, t0, h = 1) => clamp((t - t0) * 30 * h / (N[ad] - 1), 0, 1);
+const oyna = (ad, t, t0, h = 1) => seq(ad, oynaU(ad, t, t0, h));
+const oynaAd = (ad, t, t0, h = 1) => seqAd(ad, oynaU(ad, t, t0, h));
+
+/* ---------------- cihazlar (r = dönme, sk = dikey kayma) ---------------- */
+const tel = (cx, cy, hs = 1300, r = 0, sk = 0) => ({tur: 'tel', w: 390, h: 844, cx, cy, k: hs / 844, r, sk});
+const ytab = (cx, cy, ws = 1000, r = 0, sk = 0) => ({tur: 'yt', w: 1280, h: 800, cx, cy, k: ws / 1280, r, sk});
+const dtab = (cx, cy, hs = 1400, r = 0, sk = 0) => ({tur: 'dt', w: 820, h: 1180, cx, cy, k: hs / 1180, r, sk});
+function nokta(d, x, y) {
+  const px = (x - d.w / 2) * d.k, py = (y - d.h / 2) * d.k + (d.sk || 0) * (x - d.w / 2) * d.k, cs = Math.cos(d.r || 0), sn = Math.sin(d.r || 0);
+  return [d.cx + px * cs - py * sn, d.cy + px * sn + py * cs];
+}
+const merkez = (d, r) => nokta(d, r[0] + r[2] / 2, r[1] + r[3] / 2);
+function kare(d, r, pay = 1.18, ox = W / 2, oy = H / 2, enfazla = 6) {
+  const s = Math.min(enfazla, W / (r[2] * d.k * pay), H / (r[3] * d.k * pay));
+  const [mx, my] = merkez(d, r); return [mx - (ox - W / 2) / s, my - (oy - H / 2) / s, s];
+}
+const tum = (d, pay = 1.1, ox = W / 2, oy = H / 2) => kare(d, [0, 0, d.w, d.h], pay, ox, oy);
+function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
+function cihaz(c, d, icerik, isik = -1) {
+  const sw = d.w * d.k, sh = d.h * d.k, x = d.cx - sw / 2, y = d.cy - sh / 2;
+  const tl = d.tur === 'tel', b = (tl ? 14 : 19) * d.k / (tl ? 1.066 : 1.156), R = (tl ? 47 : 30) * d.k / (tl ? 1.066 : 1.156);
+  c.save();
+  c.translate(d.cx, d.cy); c.rotate(d.r || 0); c.transform(1, d.sk || 0, 0, 1, 0, 0); c.translate(-d.cx, -d.cy);
+  c.shadowColor = 'rgba(70,52,22,.30)'; c.shadowBlur = 90 * d.k; c.shadowOffsetY = 44 * d.k; c.shadowOffsetX = 8 * d.k;
+  rr(c, x - b, y - b, sw + 2 * b, sh + 2 * b, R + b); c.fillStyle = '#141317'; c.fill();
+  c.shadowColor = 'transparent';
+  // altın kenar (premium)
+  const g = c.createLinearGradient(x - b, y - b, x + sw + b, y + sh + b);
+  g.addColorStop(0, '#e9d4a0'); g.addColorStop(.3, '#8a6a2c'); g.addColorStop(.55, '#f4e2b0'); g.addColorStop(.8, '#7a5a22'); g.addColorStop(1, '#d9bd7c');
+  c.lineWidth = 4 * d.k; c.strokeStyle = g; rr(c, x - b + 2 * d.k, y - b + 2 * d.k, sw + 2 * b - 4 * d.k, sh + 2 * b - 4 * d.k, R + b - 2 * d.k); c.stroke();
+  rr(c, x, y, sw, sh, R); c.save(); c.clip(); c.fillStyle = '#fff'; c.fillRect(x, y, sw, sh);
+  c.translate(x, y); c.scale(d.k, d.k); icerik(c); c.restore();
+  c.save(); rr(c, x, y, sw, sh, R); c.clip();
+  const r = c.createLinearGradient(x, y, x + sw * .9, y + sh * .7); r.addColorStop(0, 'rgba(255,255,255,.10)'); r.addColorStop(.45, 'rgba(255,255,255,0)');
+  c.fillStyle = r; c.fillRect(x, y, sw, sh);
+  if (isik >= 0 && isik <= 1) {   // cama düşen ışık süpürmesi
+    const sx = x - sw * .6 + (sw * 2.2) * isik, gg = c.createLinearGradient(sx - 160 * d.k, y, sx + 160 * d.k, y + 120 * d.k);
+    gg.addColorStop(0, 'rgba(255,250,235,0)'); gg.addColorStop(.5, 'rgba(255,250,235,.26)'); gg.addColorStop(1, 'rgba(255,250,235,0)'); c.fillStyle = gg; c.fillRect(x, y, sw, sh); }
+  c.restore();
+  if (tl) { c.fillStyle = '#0a0a0c'; c.beginPath(); c.arc(d.cx, y + 13 * d.k, 5.2 * d.k, 0, 7); c.fill(); }
+  c.restore();
+}
+function ekran(c, d, i, a = 1) { if (i) { c.globalAlpha = a; c.drawImage(i, 0, 0, d.w, d.h); c.globalAlpha = 1; } }
+function sirali(c, d, L, t, gec = .25) {   // [[t, ad], …]
+  let i = 0; for (let j = 0; j < L.length; j++) if (t >= L[j][0]) i = j;
+  ekran(c, d, im(L[Math.max(0, i - 1)][1]));
+  ekran(c, d, im(L[i][1]), i ? ss(L[i][0], L[i][0] + gec, t) : 1);
+}
+// parmak işareti (dünya koordinatı; s = kamera ölçeği)
+function parmak(c, p, u, s) {
+  if (u <= 0 || u >= 1) return;
+  const r0 = 34 / s, a = Math.min(ss(0, .15, u), 1 - ss(.65, 1, u)), bas = u < .2 ? 1.25 - u * 1.25 : u < .35 ? .82 : .82 + (u - .35) * .3;
+  c.save();
+  if (u > .22) { const v = (u - .22) / .78; c.strokeStyle = `rgba(255,255,255,${.95 * (1 - v)})`; c.lineWidth = 5 / s; c.beginPath(); c.arc(p[0], p[1], r0 * (1 + v * 2.4), 0, 7); c.stroke();
+    c.strokeStyle = `rgba(170,126,44,${.5 * (1 - v)})`; c.lineWidth = 2.4 / s; c.beginPath(); c.arc(p[0], p[1], r0 * (1.08 + v * 2.4), 0, 7); c.stroke(); }
+  c.globalAlpha = a; c.shadowColor = 'rgba(40,30,10,.45)'; c.shadowBlur = 22 / s; c.shadowOffsetY = 6 / s;
+  c.fillStyle = 'rgba(255,255,255,.92)'; c.beginPath(); c.arc(p[0], p[1], r0 * bas, 0, 7); c.fill();
+  c.shadowColor = 'transparent'; c.strokeStyle = 'rgba(140,100,40,.40)'; c.lineWidth = 2 / s; c.stroke();
+  c.restore();
+}
+const cam = (c, k) => { c.save(); c.translate(W / 2, H / 2); c.scale(k[2], k[2]); c.translate(-k[0], -k[1]); };
+const ekr = (k, p) => [(p[0] - k[0]) * k[2] + W / 2, (p[1] - k[1]) * k[2] + H / 2];
+// cihazdaki bir bölgenin etrafında altın ışık çerçevesi (dünya koordinatı)
+function vurgu(c, d, r, a, s) {
+  if (a <= 0) return; const p = [nokta(d, r[0] - 6, r[1] - 6), nokta(d, r[0] + r[2] + 6, r[1] + r[3] + 6)];
+  c.save(); c.globalAlpha = a; c.shadowColor = 'rgba(232,180,70,.9)'; c.shadowBlur = 30 / s; c.strokeStyle = '#e0b04c'; c.lineWidth = 5 / s;
+  rr(c, p[0][0], p[0][1], p[1][0] - p[0][0], p[1][1] - p[0][1], 16 / s); c.stroke(); c.restore();
+}
+// Dışarı taşan kart: cihazdaki gerçek ekran parçası büyütülüp ekrana çıkar. u: 0 → 1
+function cikar(c, ad, d, k, r, hedef, u, o = {}) {
+  const i = im(ad); if (!i || u <= 0) return;
+  const sc = i.width / d.w, [mx, my] = ekr(k, merkez(d, r)), w0 = r[2] * d.k * k[2];
+  const e = E.b(clamp(u, 0, 1)), x = lerp(mx, hedef.x, e), y = lerp(my, hedef.y, e), w = lerp(w0, hedef.w, e), h = w * r[3] / r[2];
+  c.save(); c.globalAlpha = Math.min(1, u * 4) * (o.a == null ? 1 : o.a); c.translate(x, y); c.rotate((o.rot || 0) * RAD * clamp(u, 0, 1));
+  c.shadowColor = 'rgba(50,36,14,.40)'; c.shadowBlur = 70; c.shadowOffsetY = 30;
+  rr(c, -w / 2 - 12, -h / 2 - 12, w + 24, h + 24, 32); c.fillStyle = '#fffdf8'; c.fill(); c.shadowColor = 'transparent';
+  c.save(); rr(c, -w / 2, -h / 2, w, h, 22); c.clip(); c.drawImage(i, r[0] * sc, r[1] * sc, r[2] * sc, r[3] * sc, -w / 2, -h / 2, w, h); c.restore();
+  const g = c.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); g.addColorStop(0, '#f0d897'); g.addColorStop(.5, '#b8862b'); g.addColorStop(1, '#ecd08a');
+  c.strokeStyle = o.renk || g; c.lineWidth = 3.5; rr(c, -w / 2 - 12, -h / 2 - 12, w + 24, h + 24, 32); c.stroke();
+  if (o.etiket) { c.font = '750 28px Inter'; c.letterSpacing = '4px'; c.textAlign = 'center'; const tw = c.measureText(o.etiket).width + 48;
+    rr(c, -tw / 2, -h / 2 - 40, tw, 54, 27); c.fillStyle = o.renk || '#b8862b'; c.fill(); c.fillStyle = '#fff'; c.fillText(o.etiket, 2, -h / 2 - 3); }
+  c.restore();
+}
+
+/* ---------------- arka plan (gündüz, premium) ---------------- */
+const TON = {
+  e: {a: '#f7f9ff', b: '#e7ecfb', blob: ['rgba(120,146,255,.30)', 'rgba(170,140,255,.18)'], yaz: '#161b36', vurgu: '#3552d6', alt: 'rgba(30,36,70,.72)', isaret: 'rgba(53,82,214,.14)', toz: '160,180,255'},
+  a: {a: '#fffbf2', b: '#f4e6c8', blob: ['rgba(232,184,92,.36)', 'rgba(255,176,120,.16)'], yaz: '#1f1910', vurgu: '#a8761a', alt: 'rgba(56,44,26,.74)', isaret: 'rgba(214,166,64,.24)', toz: '230,190,110'},
+};
+// ışık parçacıkları: yuvarlak, yavaşça yükselir (sabit tohum)
+const TOZ = Array.from({length: 46}, (_, i) => { const r = (n) => { const x = Math.sin(i * 127.1 + n * 311.7) * 43758.5453; return x - Math.floor(x); };
+  return {x: r(1) * W, y: r(2) * H, s: 3 + r(3) * 11, h: 14 + r(4) * 34, f: r(5) * 6.28, a: .25 + r(6) * .5}; });
+function toz(c, t, renk) {
+  c.save(); for (const p of TOZ) { const y = ((p.y - t * p.h) % H + H) % H, x = p.x + Math.sin(t * .6 + p.f) * 22, a = p.a * (.6 + .4 * Math.sin(t * 1.3 + p.f));
+    const g = c.createRadialGradient(x, y, 0, x, y, p.s * 2.4); g.addColorStop(0, `rgba(${renk},${a})`); g.addColorStop(1, `rgba(${renk},0)`); c.fillStyle = g; c.fillRect(x - p.s * 3, y - p.s * 3, p.s * 6, p.s * 6); }
+  c.restore();
+}
+function zemin(c, t, ton = 'a') {
+  if (ton === 'ea') {
+    const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#eef2ff'); g.addColorStop(.5, '#fcf9f3'); g.addColorStop(1, '#f7ead0');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    blob(c, W * .2 + Math.sin(t * .5) * 50, H * .3, 700, TON.e.blob[0]); blob(c, W * .8 + Math.cos(t * .4) * 50, H * .72, 760, TON.a.blob[0]);
+    toz(c, t, '220,200,150'); kenar(c); return;
+  }
+  const T = TON[ton], g = c.createLinearGradient(0, 0, W * .4, H); g.addColorStop(0, T.a); g.addColorStop(1, T.b);
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  blob(c, W * (.78 + .06 * Math.sin(t * .45)), H * (.26 + .03 * Math.cos(t * .5)), 760, T.blob[0]);
+  blob(c, W * (.15 + .05 * Math.cos(t * .4)), H * (.8 + .03 * Math.sin(t * .6)), 640, T.blob[1]);
+  toz(c, t, T.toz); kenar(c);
+}
+function blob(c, x, y, r, renk) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, renk); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H); }
+function kenar(c) {   // hafif vinyet
+  const g = c.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, H * .75); g.addColorStop(0, 'rgba(90,64,20,0)'); g.addColorStop(1, 'rgba(90,64,20,.10)');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+}
+
+/* ---------------- yazı ---------------- */
+// iki satırlı kalın manşet (2. satır vurgu renginde); o: {x, y, hiza:'sol'|'orta', s1, s2, ton, boy, alt, kutu}
+function manset(c, o, t, t0, t1) {
+  const T = TON[o.ton || 'a'], fs = o.boy || 96, cik = 1 - ss(t1 - .3, t1, t); if (t < t0 || cik <= 0) return;
+  const orta = o.hiza !== 'sol'; c.save(); c.textBaseline = 'alphabetic'; c.letterSpacing = '-1px';
+  c.font = `800 ${fs}px Inter`; const bos = c.measureText(' ').width;
+  const sat = [[o.s1, T.yaz], [o.s2, T.vurgu]].filter(s => s[0]);
+  const gen = sat.map(s => c.measureText(s[0]).width), enGen = Math.max(...gen);
+  const altY = o.y + sat.length * fs * 1.12 + 10;
+  if (o.kutu) { const a = Math.min(ss(t0, t0 + .3, t), cik), pad = 44; c.save(); c.font = '500 34px Inter'; const ag = o.alt ? c.measureText(o.alt).width : 0; c.restore();
+    const bw = Math.max(enGen, ag) + pad * 2, by = o.y - fs - pad * .45, kh = (o.alt ? altY + 22 : o.y + (sat.length - 1) * fs * 1.12 + fs * .3 + pad * .55) - by, bx = orta ? o.x - bw / 2 : o.x - pad;
+    c.save(); c.globalAlpha = a * .95; c.shadowColor = 'rgba(50,36,14,.24)'; c.shadowBlur = 44; c.shadowOffsetY = 14;
+    rr(c, bx, by, bw, kh, 30); c.fillStyle = 'rgba(255,252,244,.96)'; c.fill(); c.shadowColor = 'transparent';
+    const g = c.createLinearGradient(bx, by, bx + bw, by + kh); g.addColorStop(0, 'rgba(226,192,112,.9)'); g.addColorStop(.5, 'rgba(176,132,46,.55)'); g.addColorStop(1, 'rgba(226,192,112,.9)');
+    c.strokeStyle = g; c.lineWidth = 2.5; c.stroke(); c.restore(); }
+  sat.forEach(([s, renk], i) => {
+    const y = o.y + i * fs * 1.12; let x = orta ? o.x - gen[i] / 2 : o.x;
+    if (i === 1) { const v = ss(t0 + .45, t0 + .85, t); c.save(); c.globalAlpha = cik; c.fillStyle = T.isaret; c.fillRect(x - 8, y - fs * .34, (gen[i] + 16) * v, fs * .42); c.restore(); }
+    s.split(' ').forEach((k, j) => {
+      const b0 = t0 + i * .16 + j * .06, g = ss(b0, b0 + .32, t), kw = c.measureText(k).width;
+      if (g > 0) { c.save(); c.globalAlpha = Math.min(g, cik); c.translate(x + kw / 2, y - fs * .35); const sc = .55 + .45 * E.b(g); c.scale(sc, sc);
+        c.fillStyle = renk; c.textAlign = 'center'; c.fillText(k, 0, fs * .35); c.restore(); }
+      x += kw + bos;
+    });
+  });
+  if (o.alt) { const g = ss(t0 + .5, t0 + .9, t); c.globalAlpha = Math.min(g, cik); c.letterSpacing = '0px'; c.font = '500 34px Inter'; c.fillStyle = T.alt; c.textAlign = orta ? 'center' : 'left';
+    c.fillText(o.alt, o.x, altY + (1 - E.o(g)) * 14); }
+  c.restore();
+}
+function rozet(c, x, y, s, ton, a, boy = 24) {
+  if (a <= 0) return; c.save(); c.globalAlpha = a; c.font = `750 ${boy}px Inter`; c.letterSpacing = '4px';
+  const w = c.measureText(s).width + 44, h = boy * 2.1; const g = c.createLinearGradient(x, y, x + w, y + h);
+  if (ton === 'e') { g.addColorStop(0, '#8fa3ff'); g.addColorStop(1, '#3552d6'); } else { g.addColorStop(0, '#f4dea4'); g.addColorStop(1, '#c49a3e'); }
+  c.shadowColor = 'rgba(40,30,10,.25)'; c.shadowBlur = 18; c.shadowOffsetY = 6;
+  rr(c, x - w / 2, y - h / 2, w, h, h / 2); c.fillStyle = g; c.fill(); c.shadowColor = 'transparent';
+  c.fillStyle = ton === 'e' ? '#fff' : '#2a1f0c'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, x + 2, y + 1); c.restore();
+}
+function yaziK(c, s, x, y, renk, font, a, hiza = 'center') { if (a <= 0) return; c.save(); c.globalAlpha = a; c.font = font; c.fillStyle = renk; c.textAlign = hiza; c.fillText(s, x, y); c.restore(); }
+// altın ince çizgi (ortadan iki yana açılır)
+function cizgi(c, x, y, w, u, a = 1) { if (u <= 0) return; c.save(); c.globalAlpha = a; const g = c.createLinearGradient(x - w / 2, 0, x + w / 2, 0);
+  g.addColorStop(0, 'rgba(196,154,62,0)'); g.addColorStop(.5, 'rgba(196,154,62,.95)'); g.addColorStop(1, 'rgba(196,154,62,0)'); c.fillStyle = g; c.fillRect(x - w / 2 * u, y - 1.5, w * u, 3);
+  c.fillStyle = '#c49a3e'; c.beginPath(); c.arc(x, y, 5 * u, 0, 7); c.fill(); c.restore(); }
+
+/* ---------------- Android kilit ekranı ve bildirim (kullanıcının gerçek cihaz görüntüsündeki metinler; sahne3.html ile aynı) ---------------- */
+const BILDIRIM = {ust: 'Din Kültürü Öğrenme Platformu', ust2: '4. Sınıf · İslam Tarihi', baslik: 'DKAB Merak Köşesi',
+  govde: "Hz. Muhammed'in (sav) çocukluk yıllarında Mekke'de çocuklar neden sütannelere verilirdi?", son: 'Cevabı keşfetmek için dokun.'};
+const BR = [10, 318, 370, 112];
+function sar(c, s, gen) { const K = s.split(' '), L = []; let l = ''; for (const k of K) { const d = l ? l + ' ' + k : k; if (c.measureText(d).width > gen && l) { L.push(l); l = k; } else l = d; } L.push(l); return L; }
+function kilit(c, t, kartY) {
+  c.fillStyle = '#26333a'; c.fillRect(0, 0, 390, 844);
+  for (const [x, y, r, col] of [[60, 90, 260, '#2f6f7a'], [330, 200, 220, '#3d7c86'], [210, 470, 230, '#9a5a4c'], [80, 600, 220, '#7a4a3c'], [330, 650, 200, '#4c6a52'], [200, 800, 240, '#3c4466']]) {
+    const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(38,51,58,0)'); c.fillStyle = g; c.fillRect(0, 0, 390, 844); }
+  c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(0, 0, 390, 844);
+  c.fillStyle = '#fff'; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+  c.font = '500 34px Inter'; c.fillText('16:14', 26, 104); c.font = '400 15px Inter'; c.fillText('17 Ara Per', 128, 104);
+  if (kartY == null) return;
+  c.save(); c.translate(0, kartY);
+  const [x, y, w, h] = BR;
+  c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 18; c.shadowOffsetY = 6;
+  const g = c.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, 'rgba(60,34,22,.97)'); g.addColorStop(1, 'rgba(46,24,14,.97)');
+  rr(c, x, y, w, h, 34); c.fillStyle = g; c.fill(); c.shadowColor = 'transparent';
+  const s = im('simge'); if (s) { c.save(); rr(c, x + 15, y + 15, 44, 44, 12); c.clip(); c.drawImage(s, x + 15, y + 15, 44, 44); c.restore(); }
+  const tx = x + 74; c.fillStyle = '#fff';
+  c.font = '400 10px Inter'; c.fillText(BILDIRIM.ust, tx, y + 21); c.fillText(BILDIRIM.ust2, tx + c.measureText(BILDIRIM.ust).width + 7, y + 21);
+  c.font = '500 13.4px Inter'; c.fillText(BILDIRIM.baslik, tx, y + 40);
+  c.font = '400 12.2px Inter'; const L = sar(c, BILDIRIM.govde, w - 92); L.push(BILDIRIM.son);
+  L.forEach((l, i) => c.fillText(l, tx, y + 58 + i * 15.2));
+  c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x + w - 22, y + 20); c.lineTo(x + w - 17, y + 15); c.lineTo(x + w - 12, y + 20); c.stroke();
+  c.restore();
+}
+
+/* ======================= SAHNELER ======================= */
+const SAHNE = [];
+
+/* 1 · Merak Köşesi bildirimi → uygulama (0–7.2) */
+SAHNE.push([0, 7.2, (c, t) => {
+  zemin(c, t, 'a');
+  const tit = t > .85 && t < 1.25 ? Math.sin((t - .85) * 80) * .5 * (1 - (t - .85) / .4) : 0;   // titreşim
+  const d = tel(540, 1080, 1500, tit * RAD);
+  const bild = kare(d, BR, 1.06, 540, 1180, 2), kart = kare(d, [16, 121, 358, 330], 1.05, 540, 1180, 2), isr = [35, 200, 286, 81];
+  const k = K(t, [[0, tum(d, 1.24, 540, 1080)], [1.3, tum(d, 1.08, 540, 1080), 'o'], [2.4, bild], [3.6, [bild[0], bild[1], bild[2] * 1.03]],
+    [4.3, [bild[0], bild[1], bild[2] * 1.16], 'i'], [4.8, kart, 'o'], [5.9, kart], [6.5, kare(d, isr, 1.3, 540, 1180, 2.5)], [7.2, kare(d, isr, 1.3, 540, 1180, 2.55)]]);
+  cam(c, k);
+  const gecis = ss(4.2, 4.42, t), ikinci = E.io(clamp((t - 5.85) / .45, 0, 1));
+  cihaz(c, d, (c) => {
+    if (gecis < 1) { const ky = K(t, [[.8, -150], [1.3, 0, 'b']]); kilit(c, t, t < .8 ? null : ky); }
+    if (gecis > 0) ekran(c, d, im('g~m_kart'), gecis);
+    if (ikinci > 0) { c.save(); c.translate(390 * (1 - ikinci), 0); c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 30; c.fillRect(0, 0, 390, 844); c.shadowColor = 'transparent'; ekran(c, d, im('g~m_bolum')); c.restore(); }
+  }, (t - 1.4) / 1.2);
+  parmak(c, merkez(d, BR), (t - 3.35) / .8, k[2]);
+  parmak(c, nokta(d, 124, 421), (t - 5.25) / .8, k[2]);
+  vurgu(c, d, isr, Z(t, 6.4, 7.4, .35, .2), k[2]);
+  c.restore();
+  const fl = Z(t, 4.0, 4.6, .2, .35); if (fl > 0) { c.fillStyle = `rgba(255,246,226,${.9 * fl})`; c.fillRect(0, 0, W, H); }
+  manset(c, {x: W / 2, y: 260, s1: 'Her gün', s2: 'bir merak.', boy: 112, kutu: true, alt: 'DKAB Merak Köşesi'}, t, 1.9, 4.15);
+  manset(c, {x: W / 2, y: 250, s1: 'Cevabı', s2: 'dersin içinde bul.', boy: 96, kutu: true}, t, 4.75, 7.2);
+}]);
+
+/* 2 · Elmas ve Altın (7.2–12.2) */
+SAHNE.push([7.2, 12.2, (c, t) => {
+  zemin(c, t, 'ea');
+  const g = E.o(ss(7.3, 8.2, t)), egim = lerp(8, 4, ss(7.3, 9, t));
+  const sol = tel(300 - (1 - g) * 520, 1190, 960, egim * RAD, -.04), sag = tel(780 + (1 - g) * 520, 1190, 960, -egim * RAD, .04);
+  const k = K(t, [[7.2, [W / 2, 1100, 1]], [11.3, [W / 2, 1100, 1.03]], [12.2, [780, 1150, 1.4], 'i']]);
+  cam(c, k);
+  cihaz(c, sol, (c) => ekran(c, sol, oyna('g~e_ana_kaydir', t, 8.6, .9)), (t - 9.0) / 1.1);
+  cihaz(c, sag, (c) => ekran(c, sag, im('g~a_ana')), (t - 9.3) / 1.1);
+  c.restore();
+  const a = ss(8.0, 8.5, t);
+  rozet(c, ...ekr(k, [sol.cx - 18, 668]), 'ELMAS', 'e', a, 26); rozet(c, ...ekr(k, [sag.cx + 18, 668]), 'ALTIN', 'a', a, 26);
+  yaziK(c, 'Sade ve hızlı', ...ekr(k, [sol.cx - 18, 1760]), '#161b36', '650 34px Inter', ss(8.4, 8.9, t));
+  yaziK(c, 'Koridorlu dünya', ...ekr(k, [sag.cx + 18, 1760]), '#1f1910', '650 34px Inter', ss(8.5, 9.0, t));
+  // ortadaki geçiş düğmesi
+  const pa = ss(9.9, 10.3, t) * (1 - ss(11.6, 11.9, t)), pul = Math.max(0, Math.sin(clamp((t - 10.6) / .6, 0, 1) * Math.PI));
+  if (pa > 0) { const [px, py] = ekr(k, [W / 2, 1210]); c.save(); c.globalAlpha = pa; c.translate(px, py); const sc = 1 + .12 * pul; c.scale(sc, sc);
+    c.shadowColor = `rgba(200,150,50,${.3 + .5 * pul})`; c.shadowBlur = 30 + 40 * pul; rr(c, -84, -84, 168, 168, 84); const gg = c.createLinearGradient(-84, -84, 84, 84);
+    gg.addColorStop(0, '#5b74ff'); gg.addColorStop(1, '#d9ad4f'); c.fillStyle = gg; c.fill(); c.shadowColor = 'transparent';
+    c.strokeStyle = '#fff'; c.lineWidth = 9; c.lineCap = 'round'; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(-40, -16); c.lineTo(40, -16); c.moveTo(20, -36); c.lineTo(40, -16); c.lineTo(20, 4); c.stroke();
+    c.beginPath(); c.moveTo(40, 20); c.lineTo(-40, 20); c.moveTo(-20, 0); c.lineTo(-40, 20); c.lineTo(-20, 40); c.stroke();
+    c.restore(); }
+  manset(c, {x: W / 2, y: 250, s1: 'Ve bu sadece', s2: 'başlangıç.', boy: 100}, t, 7.4, 9.45);
+  manset(c, {x: W / 2, y: 230, s1: 'Aynı ders.', s2: 'İki ayrı dünya.', boy: 100, alt: 'Tek dokunuşla Elmas ↔ Altın'}, t, 9.55, 12.2);
+}]);
+
+/* 3 · Koridor → sınıf (12.2–17.6) */
+SAHNE.push([12.2, 17.6, (c, t) => {
+  zemin(c, t, 'a');
+  const g = ss(12.2, 13.0, t), d = ytab(W / 2, 1150, 1000, lerp(-6, 0, E.o(g)) * RAD, lerp(-.05, 0, E.o(g)));
+  const dilim = [330, 0, 620, 800];
+  const k = K(t, [[12.2, [W / 2, 1150, .9]], [13.0, tum(d, 1.04, W / 2, 1150), 'o'], [13.8, kare(d, dilim, 1.0, W / 2, 1180, 2.3)],
+    [16.6, kare(d, dilim, 1.0, W / 2, 1180, 2.36)], [17.3, tum(d, 1.03, W / 2, 1180)], [17.6, tum(d, 1.02, W / 2, 1180)]]);
+  cam(c, k);
+  cihaz(c, d, (c) => ekran(c, d, t < 15.7 ? oyna('k~y_yuru', t, 12.6, 1.1) : t < 16.1 ? im('k~y_kapi') : t < 17.15 ? oyna('k~y_gir', t, 16.1, 2.2) : im('k~y_sinif')), (t - 13.2) / 1.4);
+  parmak(c, nokta(d, 660, 702), (t - 15.6) / .7, k[2]);
+  c.restore();
+  rozet(c, W / 2, 96, 'ALTIN', 'a', ss(12.4, 12.9, t) * (1 - ss(17.2, 17.5, t)), 24);
+  manset(c, {x: W / 2, y: 290, s1: 'Koridorda yürü,', s2: 'sınıfına gir.', boy: 96, kutu: true, alt: 'Her sınıf bir kapının ardında'}, t, 12.5, 17.6);
+}]);
+
+/* 4 · Öğren · Pekiştir · Kendini Dene (17.6–21.2) */
+const SEG = [[75, 'Öğren.', 18.35], [195, 'Pekiştir.', 19.25], [315, 'Kendini dene.', 20.15]];
+SAHNE.push([17.6, 21.2, (c, t) => {
+  zemin(c, t, 'a');
+  const d = tel(540, 1350, 1180, lerp(6, 0, E.o(ss(17.6, 18.3, t))) * RAD);
+  const k = K(t, [[17.6, [540, 1150, .96]], [21.2, [540, 1150, 1.02]]]);
+  cam(c, k);
+  cihaz(c, d, (c) => sirali(c, d, [[0, 'k~k_ogren'], [19.4, 'k~k_kodlama'], [20.3, 'k~k_test']], t, .12), (t - 17.9) / 1.2);
+  SEG.forEach(([x, , tt]) => parmak(c, nokta(d, x, 380), (t - tt) / .75, k[2]));
+  c.restore();
+  yaziK(c, 'Her konu üç adımda', W / 2, 150, TON.a.alt, '600 40px Inter', ss(17.7, 18.1, t));
+  SEG.forEach(([, s, tt], i) => {
+    const gir = ss(17.75 + i * .12, 18.15 + i * .12, t), aktif = t >= tt + .15 && (i === 2 || t < SEG[i + 1][2] + .15), on = ss(tt + .1, tt + .35, t) * (aktif ? 1 : 0);
+    const y = 290 + i * 130, sc = 1 + .1 * on;
+    c.save(); c.globalAlpha = gir; c.translate(W / 2, y); c.scale(sc, sc); c.font = '800 104px Inter'; c.letterSpacing = '-2px'; c.textAlign = 'center';
+    const tw = c.measureText(s).width;
+    if (aktif) { c.fillStyle = TON.a.isaret; c.fillRect(-tw / 2 - 10, -42, tw + 20, 50); }
+    c.fillStyle = aktif ? TON.a.vurgu : 'rgba(31,25,16,.86)'; c.fillText(s, 0, (1 - E.o(gir)) * 40);
+    c.restore();
+  });
+}]);
+
+/* 5 · Öğren (21.2–24.6) */
+SAHNE.push([21.2, 24.6, (c, t) => {
+  zemin(c, t, 'a');
+  const d = tel(540, 1230, 1300, lerp(-5, -2, ss(21.2, 22.6, t)) * RAD);
+  const k = K(t, [[21.2, tum(d, 1.12, 540, 1180)], [24.6, tum(d, 1.06, 540, 1180)]]);
+  cam(c, k);
+  cihaz(c, d, (c) => ekran(c, d, t < 23.4 ? oyna('k~k_kaydir', t, 21.4) : im('k~k_30')));
+  c.restore();
+  cikar(c, 'k~k_30', d, k, [28, 510, 334, 250], {x: 560, y: 1470, w: 860}, ss(23.5, 24.15, t), {etiket: '30 SANİYEDE', rot: 2});
+  manset(c, {x: W / 2, y: 230, s1: 'Önce konuyu anla,', s2: '30 saniyede tekrar et.', boy: 78, kutu: true, alt: 'Anlatım · Özet · 30 Saniyede · Hikâye'}, t, 21.4, 24.6);
+}]);
+
+/* 6 · Pekiştir (24.6–29.2) */
+SAHNE.push([24.6, 29.2, (c, t) => {
+  zemin(c, t, 'a');
+  const d = tel(540, 1230, 1300, lerp(5, 2, ss(24.6, 26, t)) * RAD);
+  const k = K(t, [[24.6, tum(d, 1.12, 540, 1180)], [29.2, tum(d, 1.06, 540, 1180)]]);
+  cam(c, k);
+  cihaz(c, d, (c) => t >= 28.25 ? ekran(c, d, oyna('k~k_kart_cevir', t, 28.1)) : sirali(c, d, [[0, 'k~k_kodlama'], [26.9, 'k~k_tablo'], [27.4, 'k~k_karisan'], [27.9, 'k~k_kart']], t, .15));
+  parmak(c, nokta(d, 195, 640), (t - (28.1 + 7 / 30)) / .8, k[2]);
+  c.restore();
+  const yel = ss(26.7, 27.3, t), son = 1 - ss(27.95, 28.25, t);
+  cikar(c, 'k~k_kodlama', d, k, [28, 495, 334, 250], {x: lerp(540, 230, E.io(yel)), y: lerp(1380, 1560, E.io(yel)), w: lerp(900, 400, E.io(yel))}, ss(25.1, 25.8, t),
+    {etiket: 'KODLAMA', rot: lerp(-2, -6, yel), a: son});
+  cikar(c, 'k~k_tablo', d, k, [12, 510, 366, 250], {x: 540, y: 1500, w: 420}, ss(26.95, 27.55, t), {etiket: 'TABLO', rot: 0, a: son});
+  cikar(c, 'k~k_karisan', d, k, [28, 510, 334, 250], {x: 850, y: 1560, w: 400}, ss(27.4, 28.0, t), {etiket: 'KARIŞANLAR', rot: 6, a: son});
+  manset(c, {x: W / 2, y: 230, s1: 'Pekiştir: kodla,', s2: 'akılda kalsın.', boy: 92, kutu: true, alt: 'Kodlama · Tablo · Karışanlar · Kartlar'}, t, 24.8, 29.2);
+}]);
+
+/* 7 · Kendini Dene (29.2–32.4) */
+SAHNE.push([29.2, 32.4, (c, t) => {
+  zemin(c, t, 'a');
+  const d = tel(540, 1230, 1300, lerp(-5, 0, E.o(ss(29.2, 29.9, t))) * RAD), sor = [0, 120, 390, 560];
+  const k = K(t, [[29.2, tum(d, 1.12, 540, 1180)], [29.9, kare(d, sor, 1.03, 540, 1240, 1.25), 'o'], [32.4, kare(d, sor, 1.03, 540, 1240, 1.3)]]);
+  cam(c, k);
+  cihaz(c, d, (c) => ekran(c, d, oyna('k~k_test_cevap', t, 29.6)));
+  parmak(c, nokta(d, 200, 476), (t - (29.6 + 9 / 30)) / .8, k[2]);
+  c.restore();
+  cikar(c, 'k~k_test2', d, k, [44, 625, 302, 150], {x: 540, y: 1610, w: 860}, ss(30.4, 31.0, t), {etiket: 'ANINDA', rot: -2, renk: '#2f8a4c'});
+  manset(c, {x: W / 2, y: 230, s1: 'Kendini dene,', s2: 'cevabı hemen gör.', boy: 92, kutu: true, alt: 'Mini test · Sınav odaklı sorular'}, t, 29.4, 32.4);
+}]);
+
+/* 8 · Kavram Haritası (32.4–37.9) */
+SAHNE.push([32.4, 37.9, (c, t) => {
+  zemin(c, t, 'a');
+  const g = ss(32.4, 33.2, t), d = ytab(W / 2, 1150, 1000, lerp(5, 0, E.o(g)) * RAD, lerp(.05, 0, E.o(g)));
+  const harita = [120, 160, 740, 580], panel = [860, 160, 400, 590], ders = [330, 330, 620, 220];
+  const k = K(t, [[32.4, [W / 2, 1150, .9]], [33.1, tum(d, 1.04, W / 2, 1150), 'o'], [33.8, kare(d, harita, 1.0, W / 2, 1180, 2.2)],
+    [34.8, kare(d, harita, 1.0, W / 2, 1180, 2.25)], [35.3, kare(d, panel, 1.0, W / 2, 1180, 2.45)], [36.5, kare(d, panel, 1.0, W / 2, 1180, 2.5)],
+    [37.2, kare(d, ders, 1.0, W / 2, 1180, 2.6)], [37.9, kare(d, ders, 1.0, W / 2, 1180, 2.65)]]);
+  cam(c, k);
+  cihaz(c, d, (c) => sirali(c, d, [[0, 'k~h_harita'], [34.55, 'k~h_neden'], [36.55, 'k~h_neden2'], [36.95, 'k~h_ders']], t, .2));
+  parmak(c, nokta(d, 450, 535), (t - 34.2) / .8, k[2]);
+  parmak(c, nokta(d, 950, 672), (t - 36.6) / .7, k[2]);
+  c.restore();
+  cikar(c, 'k~h_neden', d, k, [868, 598, 388, 140], {x: 540, y: 1650, w: 940}, ss(35.4, 36.0, t), {etiket: 'NEDEN İLİŞKİLİ?', rot: -2, a: 1 - ss(36.45, 36.75, t)});
+  rozet(c, W / 2, 96, 'KAVRAM HARİTASI', 'a', ss(32.6, 33.1, t) * (1 - ss(37.5, 37.8, t)), 24);
+  manset(c, {x: W / 2, y: 290, s1: 'Kavramlar birbirine', s2: 'nasıl bağlı?', boy: 88, kutu: true}, t, 32.6, 35.3);
+  manset(c, {x: W / 2, y: 290, s1: 'Bağın nedenini', s2: 'dersin cümlesinde gör.', boy: 80, kutu: true}, t, 35.4, 36.9);
+  manset(c, {x: W / 2, y: 290, s1: 'Tek dokunuşla', s2: 'ilgili derse git.', boy: 88, kutu: true}, t, 37.0, 37.9);
+}]);
+
+/* 9 · Keşif (37.9–41.9): arama · Sureler ve Dualar · Bilgi Atlası */
+const UC = [['g~s_3', 'Arama', 225, -9, 820], ['g~a_atlas', 'Bilgi Atlası', 855, 9, 820], ['g~a_sd', 'Sureler ve Dualar', 540, 0, 1060]];
+SAHNE.push([37.9, 41.9, (c, t) => {
+  zemin(c, t, 'a');
+  const k = K(t, [[37.9, [W / 2, H / 2 + 60, .95]], [41.9, [W / 2, H / 2 + 60, 1.03]]]);
+  cam(c, k);
+  UC.forEach(([ad, s, x, r, hs], i) => {
+    const u = E.o(ss(38.0 + i * .14, 38.7 + i * .14, t)), d = tel(x, 1210 + (1 - u) * 160 + (i < 2 ? 70 : 0), hs, r * RAD);
+    c.save(); c.globalAlpha = u; cihaz(c, d, (c) => ekran(c, d, im(ad)), (t - 39 - i * .2) / 1.2); c.restore();
+    yaziK(c, s, d.cx, i < 2 ? 1840 : 1880, '#1f1910', `750 ${i < 2 ? 32 : 38}px Inter`, u * (i < 2 ? .85 : 1));
+  });
+  c.restore();
+  manset(c, {x: W / 2, y: 250, s1: 'Keşfedecek', s2: 'çok şey var.', boy: 104, alt: 'Sureler ve Dualar · Bilgi Atlası · Arama'}, t, 38.05, 41.9);
+}]);
+
+/* 10 · “Şimdi… oyun zamanı!” (41.9–43.4) */
+const CIP = [['Çark Çevirme', 230, 560, 'e'], ['Zirve Yarışı', 850, 520, 'a'], ['Kavram Köprüsü', 250, 1380, 'e'], ['Harf Halkası', 840, 1430, 'a'],
+  ['Zamanın İzinde', 300, 1650, 'a'], ['Harf Avı', 820, 1690, 'a'], ['Gruplandırma', 790, 300, 'e'], ['Kütüphane', 270, 300, 'a']];
+SAHNE.push([41.9, 43.4, (c, t) => {
+  zemin(c, t, 'ea');
+  const top = ss(43.0, 43.4, t);
+  CIP.forEach(([s, x, y, ton], i) => {
+    const g = E.b(ss(42.0 + i * .05, 42.35 + i * .05, t)); if (g <= 0) return;
+    const px = lerp(x + Math.sin(t * 2 + i) * 10, W / 2, E.i(top)), py = lerp(y + Math.cos(t * 1.7 + i) * 10, H / 2, E.i(top));
+    c.save(); c.translate(px, py); c.rotate(((i % 2 ? 1 : -1) * (3 + i % 3)) * RAD); const sc = g * (1 - .7 * top); c.scale(sc, sc); c.globalAlpha = clamp(g, 0, 1) * (1 - top);
+    c.font = '650 36px Inter'; const w = c.measureText(s).width + 80;
+    c.shadowColor = 'rgba(60,44,16,.20)'; c.shadowBlur = 30; c.shadowOffsetY = 10; rr(c, -w / 2, -38, w, 76, 38); c.fillStyle = '#fffdf8'; c.fill();
+    c.shadowColor = 'transparent'; c.strokeStyle = ton === 'e' ? 'rgba(53,82,214,.30)' : 'rgba(184,140,52,.40)'; c.lineWidth = 2; c.stroke();
+    c.fillStyle = ton === 'e' ? '#3552d6' : '#c49a3e'; c.beginPath(); c.arc(-w / 2 + 34, 0, 8, 0, 7); c.fill();
+    c.fillStyle = '#2a2114'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(s, -w / 2 + 54, 2); c.restore();
+  });
+  c.save(); const z = 1 + .35 * E.i(top); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2); c.globalAlpha = 1 - top;
+  yaziK(c, 'Şimdi…', W / 2, 860, '#1f1910', '800 96px Inter', ss(41.95, 42.25, t));
+  const u = E.b(ss(42.35, 42.75, t)); if (u > 0) { c.save(); c.translate(W / 2, 1020); c.scale(u, u); c.font = '900 150px Inter'; c.letterSpacing = '-3px'; c.textAlign = 'center';
+    const g = c.createLinearGradient(-380, -110, 380, 20); g.addColorStop(0, '#3552d6'); g.addColorStop(.5, '#a8761a'); g.addColorStop(1, '#d9a740');
+    c.fillStyle = g; c.fillText('oyun', 0, 0); c.fillText('zamanı!', 0, 150); c.restore(); }
+  c.restore();
+  const fl = Z(t, 43.15, 43.6, .2, .2); if (fl > 0) { c.fillStyle = `rgba(255,248,232,${.8 * fl})`; c.fillRect(0, 0, W, H); }
+}]);
+
+/* ekranın üst kısmını arka planla örter (gerçek kaydın kırpımı gibi; ör. Zamanın İzinde'de üstteki kaynak satırı görünmesin) */
+const ORTU = document.createElement('canvas'); ORTU.width = W; ORTU.height = H;
+function ortu(c, t, ton, y, yum = 70) {
+  const o = ORTU.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, W, H); zemin(o, t, ton);
+  o.globalCompositeOperation = 'destination-in'; const g = o.createLinearGradient(0, y - yum, 0, y); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  o.fillStyle = g; o.fillRect(0, 0, W, y); o.globalCompositeOperation = 'source-over';
+  c.drawImage(ORTU, 0, 0);
+}
+/* tek telefonlu oyun sahnesi */
+function oyunSahne(o) {
+  SAHNE.push([o.t0, o.t1, (c, t) => {
+    zemin(c, t, o.ton);
+    const d = tel(540, 1230, 1300, lerp(o.egim, o.egim * .3, ss(o.t0, o.t0 + 1.0, t)) * RAD);
+    const oy = o.oy || 1240, kk = [[o.t0, o.hemen ? kare(d, o.yakin[0][1], 1.02, 540, oy, o.yakin[0][2] * .97) : tum(d, 1.12, 540, 1180)]];
+    for (const [tt, b, s] of (o.yakin || [])) kk.push([tt, kare(d, b, 1.02, 540, oy, s), 'io']);
+    kk.push([o.t1, o.yakin ? kare(d, o.yakin.at(-1)[1], 1.02, 540, oy, o.yakin.at(-1)[2] * 1.03) : tum(d, 1.08, 540, 1180)]);
+    const k = K(t, kk);
+    cam(c, k);
+    cihaz(c, d, (c) => ekran(c, d, oyna(o.dizi, t, o.bas, o.hiz)), (t - o.t0 - .2) / 1.0);
+    for (const [f, p] of (o.dok || [])) parmak(c, nokta(d, p[0], p[1]), (t - (o.bas + f / (30 * o.hiz) - .15)) / .7, k[2]);
+    c.restore();
+    if (o.ortu) ortu(c, t, o.ton, o.ortu, 16);
+    if (o.cik) cikar(c, o.cik.ad || oynaAd(o.dizi, t, o.bas, o.hiz), d, k, o.cik.r, o.cik.hedef, ss(o.cik.t, o.cik.t + .55, t), {etiket: o.cik.etiket, rot: o.cik.rot, renk: o.cik.renk});
+    rozet(c, W / 2, 96, o.rozet, o.ton, ss(o.t0 + .1, o.t0 + .4, t) * (1 - ss(o.t1 - .3, o.t1 - .05, t)), 24);
+    manset(c, Object.assign({x: W / 2, y: 290, ton: o.ton, boy: 92, kutu: true}, o.yazi), t, o.t0 + .12, o.t1);
+  }]);
+}
+
+/* 11 · Oyunlar (43.4–57.4; 120 vuruş/dk, ölçü 2 sn) */
+oyunSahne({t0: 43.4, t1: 46.4, ton: 'e', egim: -5, dizi: 'o~de_cark', bas: 43.55, hiz: 2.2, rozet: 'ELMAS',
+  yakin: [[44.0, [0, 190, 390, 420], 1.25]], dok: [[4, [135, 568]]],
+  cik: {r: [10, 548, 370, 240], hedef: {x: 540, y: 1600, w: 920}, t: 45.25, etiket: 'SORU GELDİ', rot: -2, renk: '#3552d6'},
+  yazi: {s1: 'Çarkı çevir,', s2: 'soruyu yakala.', alt: 'Çark Çevirme'}});
+oyunSahne({t0: 46.4, t1: 48.4, ton: 'e', egim: 5, dizi: 'o~de_esles', bas: 46.45, hiz: 2.0, rozet: 'ELMAS',
+  yakin: [[46.9, [0, 150, 390, 560], 1.18]],
+  yazi: {s1: 'Kavramı', s2: 'karşılığına bağla.', alt: 'Kavram Köprüsü'}});
+oyunSahne({t0: 48.4, t1: 50.4, ton: 'a', egim: -5, dizi: 'o~da_zirve', bas: 48.45, hiz: 2.0, rozet: 'ALTIN',
+  yakin: [[48.9, [0, 90, 390, 620], 1.12]],
+  cik: {ad: 'o~da_zirve/0000', r: [8, 618, 374, 88], hedef: {x: 540, y: 1650, w: 980}, t: 49.0, etiket: 'ÖDÜL BASAMAKLARI', rot: -2},
+  yazi: {s1: 'Kolaydan zora,', s2: 'zirveye tırman.', alt: 'Zirve Yarışı'}});
+SAHNE.push([50.4, 52.4, (c, t) => {   // Harf Halkası + Harf Avı
+  zemin(c, t, 'a');
+  const g = E.o(ss(50.4, 51.0, t));
+  const sol = tel(300 - (1 - g) * 420, 1200, 960, 5 * RAD, -.03), sag = tel(780 + (1 - g) * 420, 1200, 960, -5 * RAD, .03);
+  const k = K(t, [[50.4, [W / 2, 1150, .98]], [52.4, [W / 2, 1150, 1.04]]]);
+  cam(c, k);
+  cihaz(c, sol, (c) => ekran(c, sol, oyna('o~da_halka', t, 50.45, 2.0)));
+  cihaz(c, sag, (c) => ekran(c, sag, oyna('o~da_harf', t, 50.45, 2.0)));
+  c.restore();
+  yaziK(c, 'Harf Halkası', ...ekr(k, [sol.cx - 18, 1770]), '#1f1910', '750 36px Inter', ss(50.6, 50.9, t));
+  yaziK(c, 'Harf Avı', ...ekr(k, [sag.cx + 18, 1770]), '#1f1910', '750 36px Inter', ss(50.7, 51.0, t));
+  rozet(c, W / 2, 96, 'ALTIN', 'a', ss(50.5, 50.8, t) * (1 - ss(52.1, 52.35, t)), 24);
+  manset(c, {x: W / 2, y: 290, s1: 'Harf harf,', s2: 'kavramı yakala.', boy: 96}, t, 50.52, 52.4);
+}]);
+oyunSahne({t0: 52.4, t1: 54.4, ton: 'a', egim: 0, dizi: 'o~da_zaman', bas: 52.45, hiz: 1.8, rozet: 'ALTIN',
+  yakin: [[52.8, [0, 230, 390, 400], 1.7]], hemen: 1, oy: 1420, ortu: 618, dok: [[7, [103, 459]], [31, [92, 516]], [55, [105, 459]]],
+  yazi: {s1: 'Olayları', s2: 'doğru sıraya diz.', alt: 'Zamanın İzinde'}});
+SAHNE.push([54.4, 57.4, (c, t) => {   // Kayıp Bilgeliğin Kütüphanesi
+  zemin(c, t, 'a');
+  const g = ss(54.4, 55.1, t), d = ytab(W / 2, 1150, 1000, lerp(5, 0, E.o(g)) * RAD, lerp(.05, 0, E.o(g)));
+  const dilim = [240, 40, 800, 720], muhur = [222, 296, 836, 220];
+  const k = K(t, [[54.4, [W / 2, 1150, .92]], [55.1, kare(d, dilim, 1.0, W / 2, 1180, 1.75), 'o'], [56.4, kare(d, dilim, 1.0, W / 2, 1180, 1.8)],
+    [57.0, kare(d, muhur, 1.0, W / 2, 1180, 1.6)], [57.4, kare(d, muhur, 1.0, W / 2, 1180, 1.65)]]);
+  cam(c, k);
+  const a2 = ss(56.45, 56.75, t);
+  cihaz(c, d, (c) => {
+    const u = (t - 54.6) / 1.7;
+    ekran(c, d, u < 0 ? im('o~l_oda') : seq('o~dl_don', clamp(u, 0, 1)));
+    if (a2 > 0) ekran(c, d, im('o~l_bulmaca'), a2);
+  });
+  c.restore();
+  cikar(c, 'o~l_ipucu', d, k, [362, 268, 556, 266], {x: 540, y: 1620, w: 900}, ss(55.5, 56.05, t), {etiket: 'DEFTERE YAZILDI', rot: 2, a: 1 - ss(56.3, 56.55, t)});
+  rozet(c, W / 2, 96, 'KAYIP BİLGELİĞİN KÜTÜPHANESİ', 'a', ss(54.5, 54.8, t) * (1 - ss(57.05, 57.3, t)), 22);
+  manset(c, {x: W / 2, y: 290, s1: 'Odayı keşfet,', s2: 'mühürlü kapıyı aç.', boy: 88, kutu: true}, t, 54.55, 57.4);
+}]);
+
+/* 12 · Öğretmen Modu (57.4–61.4) */
+SAHNE.push([57.4, 61.4, (c, t) => {
+  zemin(c, t, 'a');
+  const d = dtab(540, 1230, 1330, lerp(-4, 0, E.o(ss(57.4, 58.2, t))) * RAD), kaz = [118, 712, 672, 362];
+  const k = K(t, [[57.4, tum(d, 1.08, 540, 1180)], [58.1, tum(d, 1.04, 540, 1200), 'o'], [58.7, kare(d, kaz, 1.02, 540, 1300, 1.45)],
+    [59.4, kare(d, kaz, 1.02, 540, 1300, 1.46)], [60.0, tum(d, 1.04, 540, 1200)], [61.4, tum(d, 1.03, 540, 1200)]]);
+  cam(c, k);
+  cihaz(c, d, (c) => sirali(c, d, [[0, 'g~t_hafta'], [59.45, 'g~t_icerik'], [60.6, 'g~t_ders']], t, .22), (t - 57.6) / 1.2);
+  parmak(c, nokta(d, 470, 963), (t - 59.0) / .7, k[2]);
+  parmak(c, nokta(d, 245, 998), (t - 60.15) / .7, k[2]);
+  c.restore();
+  rozet(c, W / 2, 96, 'ÖĞRETMEN MODU', 'a', ss(57.5, 57.9, t) * (1 - ss(61.0, 61.3, t)), 24);
+  manset(c, {x: W / 2, y: 290, s1: 'Öğretmen için', s2: 'haftalık plan hazır.', boy: 86, kutu: true, alt: 'Yıllık plana göre hafta hafta kazanım ve içerik'}, t, 57.6, 61.4);
+}]);
+
+/* 13 · Kapanış (61.4–67.0) */
+SAHNE.push([61.4, 67.0, (c, t) => {
+  zemin(c, t, 'ea');
+  const u = ss(61.5, 62.3, t), s = im('simge'), boy = 300 * (0.8 + .2 * E.b(u)), iy = 560;
+  c.save(); c.globalAlpha = u; c.shadowColor = 'rgba(160,120,40,.45)'; c.shadowBlur = 70; c.shadowOffsetY = 20;
+  if (s) { rr(c, W / 2 - boy / 2, iy - boy / 2, boy, boy, boy * .22); c.clip(); c.shadowColor = 'transparent'; c.drawImage(s, W / 2 - boy / 2, iy - boy / 2, boy, boy);
+    const sx = lerp(-1, 2, ss(62.1, 63.3, t)); const g = c.createLinearGradient(W / 2 + (sx - .5) * boy - 80, 0, W / 2 + (sx - .5) * boy + 80, 0);
+    g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(255,248,225,.6)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(W / 2 - boy / 2, iy - boy / 2, boy, boy); }
+  c.restore();
+  yaziK(c, 'Din Kültürü', W / 2, 860, '#1f1910', '800 84px Inter', ss(61.8, 62.4, t));
+  yaziK(c, 'Öğrenme Platformu', W / 2, 960, '#1f1910', '800 84px Inter', ss(61.95, 62.55, t));
+  cizgi(c, W / 2, 1020, 560, ss(62.3, 63.0, t));
+  manset(c, {x: W / 2, y: 1130, s1: '', s2: 'Öğren. Pekiştir. Oyna.', boy: 76}, t, 62.4, 70);
+  yaziK(c, 'Elmas · Altın · Öğretmen Modu', W / 2, 1230, 'rgba(56,44,26,.78)', '600 38px Inter', ss(62.9, 63.4, t));
+  yaziK(c, '4–12. sınıf', W / 2, 1285, 'rgba(56,44,26,.78)', '500 36px Inter', ss(63.0, 63.5, t));
+  const ba = E.b(ss(63.4, 64.0, t)); if (ba > 0) {
+    c.save(); c.translate(W / 2, 1460); c.scale(ba, ba); c.font = '750 42px Inter'; const w = c.measureText('Yakında Google Play’de').width + 124;
+    c.shadowColor = 'rgba(40,30,10,.3)'; c.shadowBlur = 30; c.shadowOffsetY = 10; rr(c, -w / 2, -48, w, 96, 48); c.fillStyle = '#1f1910'; c.fill(); c.shadowColor = 'transparent';
+    c.fillStyle = '#f2da9c'; c.beginPath(); c.moveTo(-w / 2 + 44, -18); c.lineTo(-w / 2 + 44, 18); c.lineTo(-w / 2 + 74, 0); c.closePath(); c.fill();
+    c.fillStyle = '#fff'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('Yakında Google Play’de', -w / 2 + 94, 2); c.restore();
+  }
+  const kk = ss(66.4, 67.0, t); if (kk > 0) { c.fillStyle = `rgba(255,250,240,${kk})`; c.fillRect(0, 0, W, H); }
+}]);
+
+const SURE_TOPLAM = 67.0;
+window.SURE = SURE_TOPLAM;
+window.GECIS = SAHNE.slice(1).map(s => s[0]);
+const ORT = .26;
+function sahneCiz(i, c, t) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, W, H); SAHNE[i][2](c, t); }
+function bir(t) {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.fillStyle = '#fff'; X.fillRect(0, 0, W, H);
+  const L = []; SAHNE.forEach((s, i) => { if (t >= s[0] - (i ? ORT : 0) && t < s[1] + (i < SAHNE.length - 1 ? ORT : 0)) L.push(i); });
+  if (L.length === 1) { sahneCiz(L[0], X, t); return; }
+  const [a, b] = L, sinir = SAHNE[b][0], u = E.io(clamp((t - (sinir - ORT)) / (2 * ORT), 0, 1));
+  const ca = OFF[0].getContext('2d'), cb = OFF[1].getContext('2d');
+  sahneCiz(a, ca, Math.min(t, SAHNE[a][1] + ORT)); sahneCiz(b, cb, t);
+  X.drawImage(OFF[0], 0, 0);
+  X.save(); X.globalAlpha = 1 - u; X.filter = `blur(${(u * 14).toFixed(1)}px)`; const sa = 1 + u * .14; X.translate(W / 2, H / 2); X.scale(sa, sa); X.translate(-W / 2, -H / 2); X.drawImage(OFF[0], 0, 0); X.restore();
+  X.save(); X.globalAlpha = u; X.filter = `blur(${((1 - u) * 12).toFixed(1)}px)`; const sb = .9 + u * .1; X.translate(W / 2, H / 2); X.scale(sb, sb); X.translate(-W / 2, -H / 2); X.drawImage(OFF[1], 0, 0); X.restore();
+  if (u > .5) { X.save(); X.globalAlpha = (u - .5) * 2; X.drawImage(OFF[1], 0, 0); X.restore(); }
+  const f = Math.sin(Math.PI * u); if (f > .01) { X.save(); X.globalAlpha = .35 * f; X.fillStyle = '#fffaf0'; X.fillRect(0, 0, W, H); X.restore(); }
+}
+window.ciz = async (t) => {
+  for (let deneme = 0; deneme < 4; deneme++) { bir(t); if (!EKSIK.size) return true; await yukleEksik(); }
+  bir(t); return true;
+};
+window.hazir = (async () => {
+  for (const a of ['k~y_yuru', 'k~y_gir', 'k~k_kaydir', 'k~k_kart_cevir', 'k~k_test_cevap', 'g~e_ana_kaydir', 'o~de_cark', 'o~de_esles', 'o~da_zirve', 'o~da_halka', 'o~da_harf', 'o~da_zaman', 'o~dl_don']) {
+    const [kk, dd] = a.split('~'); N[a] = (await (await fetch(KL[kk] + dd + '/n.json')).json()).n; }
+  await document.fonts.load('800 80px Inter'); await document.fonts.load('500 30px Inter'); await document.fonts.load('650 30px Inter'); await document.fonts.load('900 80px Inter');
+  im('simge'); await yukleEksik(); return true;
+})();
+</script></body></html>
