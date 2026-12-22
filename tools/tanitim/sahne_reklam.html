@@ -220,7 +220,7 @@ function son(c, t) {
     const g1 = (t0) => ss(t0, t0 + .4, t), yy = (t0) => (1 - E.o(clamp((t - t0) / .5, 0, 1))) * 24;
     yazi(c, 'Din Kültürü', W / 2, 560 + yy(28.95), 112, '#241a0c', {a: g1(28.95), f: 'Literata', k: 700}); yazi(c, 'Öğrenme Platformu', W / 2, 668 + yy(29.05), 84, '#9a6a14', {a: g1(29.05), f: 'Literata', k: 700});
     yazi(c, '4–12. sınıf · Elmas ve Altın Mod', W / 2, 752 + yy(29.35), 34, 'rgba(50,36,14,.78)', {a: g1(29.35), k: 550, ls: 0});
-    const gb = g1(29.8); if (gb > 0) { c.save(); c.globalAlpha = gb; const w = 500, y = 822 + yy(29.8); rr(c, W / 2 - w / 2, y, w, 86, 43); const q = c.createLinearGradient(0, y, 0, y + 86); q.addColorStop(0, '#2c2010'); q.addColorStop(1, '#17100a'); c.fillStyle = q; c.shadowColor = 'rgba(80,50,8,.35)'; c.shadowBlur = 34; c.shadowOffsetY = 12; c.fill(); c.restore(); yazi(c, 'Yakında Google Play’de', W / 2, y0(822 + yy(29.8)), 34, '#fbe3ad', {a: gb, k: 700, ls: 0}); }
+    const gb = g1(29.8); if (gb > 0 && !location.search.includes('play')) { c.save(); c.globalAlpha = gb; const w = 500, y = 822 + yy(29.8); rr(c, W / 2 - w / 2, y, w, 86, 43); const q = c.createLinearGradient(0, y, 0, y + 86); q.addColorStop(0, '#2c2010'); q.addColorStop(1, '#17100a'); c.fillStyle = q; c.shadowColor = 'rgba(80,50,8,.35)'; c.shadowBlur = 34; c.shadowOffsetY = 12; c.fill(); c.restore(); yazi(c, 'Yakında Google Play’de', W / 2, y0(822 + yy(29.8)), 34, '#fbe3ad', {a: gb, k: 700, ls: 0}); }
   }
   const kp = ss(31.55, 31.95, t); if (kp > 0) dolu(c, `rgba(0,0,0,${kp})`);
 }

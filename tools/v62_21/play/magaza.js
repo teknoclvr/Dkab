@@ -1,11 +1,11 @@
-// Google Play mağaza ekran görüntüleri (V62.21): node tools/v62_15/play/magaza.js → docs/play/ekran/*.png (1080×1920, 9:16)
+// Google Play mağaza ekran görüntüleri (V62.21): node tools/v62_21/play/magaza.js telefon|tablet7|tablet10 → docs/play/{ekran,tablet7,tablet10}/ (hepsi 9:16, gündüz görünümü)
 // Gerçek uygulama ekranları; Misafir kullanıcı, 5. sınıf. Ödül koleksiyonunda örnek ilerleme (20 gün) gösterilir.
 const {chromium} = require('playwright');
 const path = require('path'), http = require('http'), fs = require('fs');
 const ROOT = path.resolve(__dirname, '..', '..', '..');
 const F = 'surumler/din-kulturu-platformu-v62.21.html';
 const TUR = process.argv[2] || 'telefon';
-const BOY = {telefon: [360, 640, 3, 'ekran'], tablet7: [600, 960, 2, 'tablet7'], tablet10: [800, 1280, 2, 'tablet10']}[TUR];
+const BOY = {telefon: [360, 640, 3, 'ekran'], tablet7: [675, 1200, 1.6, 'tablet7'], tablet10: [720, 1280, 2, 'tablet10']}[TUR];
 const OUT = path.join(ROOT, 'docs', 'play', BOY[3]); fs.mkdirSync(OUT, {recursive: true});
 for (const f of fs.readdirSync(OUT)) if (/\.png$/.test(f)) fs.unlinkSync(path.join(OUT, f));   // V62.2 görüntüleri yerine (git geçmişinde duruyor)
 const gun = (n) => { const d = new Date(Date.UTC(2026, 11, 14) - n * 864e5); return d.toISOString().slice(0, 10); };
@@ -17,12 +17,12 @@ const gun = (n) => { const d = new Date(Date.UTC(2026, 11, 14) - n * 864e5); ret
   const odul = {v: 1, aktif: 'misafir', h: {misafir: {gunler, sahip: {rozet: {'ilk-adim': gunler[0], istikrar: gunler[6], 'altin-yolcu': gunler[14], kasif: gunler[9]}, avatar: {kitap: gunler[0], kalem: gunler[4], dag: gunler[12]}, cerceve: {yalin: gunler[0], altin: gunler[14]}, palet: {'p61-obsidyen': gunler[7]}}, altin: {hak: gunler[14], kazan: gunler[15]}, secili: {avatar: 'dag', cerceve: 'altin'}}}};
   const b = await chromium.launch();
   const ekran = async (ad, fn, o) => {
-    o = Object.assign({koyu: true, alan: 'normal', secim: false}, o || {});
+    o = Object.assign({koyu: false, alan: 'normal', secim: false}, o || {});
     const ctx = await b.newContext({viewport: {width: BOY[0], height: BOY[1]}, deviceScaleFactor: BOY[2], isMobile: true, hasTouch: true, colorScheme: o.koyu ? 'dark' : 'light', timezoneId: 'Europe/Istanbul'});
     await ctx.route('https://**/*', (r) => r.abort());
     await ctx.addInitScript(([odul, o]) => {
       if (localStorage.getItem('__s')) return; localStorage.setItem('__s', '1');
-      const L = {'dk-lite': '0', 'dk-deneyim39': JSON.stringify({son: o.alan, hatirla: !o.secim}), 'dk-rehber517': JSON.stringify({v: 1, otomatik: false}), 'dk-gorunum54': JSON.stringify({v: 1, altin: 1}), 'dk-profil53': JSON.stringify({v: 1, h: {misafir: {sinif: 5, takma: 'Elif'}}}), 'dk-odul61': JSON.stringify(odul), 'dk-giris523': JSON.stringify({v: 1, tur: 'misafir'})};
+      const L = {'dk-lite': '0', 'dk-theme': o.koyu ? 'dark' : 'light', 'dk-ptema43': o.koyu ? 'gece' : 'gunduz', 'dk-deneyim39': JSON.stringify({son: o.alan, hatirla: !o.secim}), 'dk-rehber517': JSON.stringify({v: 1, otomatik: false}), 'dk-gorunum54': JSON.stringify({v: 1, altin: 1}), 'dk-profil53': JSON.stringify({v: 1, h: {misafir: {sinif: 5, takma: 'Elif'}}}), 'dk-odul61': JSON.stringify(odul), 'dk-giris523': JSON.stringify({v: 1, tur: 'misafir'})};
       for (const k in L) localStorage.setItem(k, L[k]);
       const iv = setInterval(() => { if (window.V61 && V61.Odul) { V61.Odul.kutla = () => {}; clearInterval(iv); } }, 5);
     }, [odul, o]);

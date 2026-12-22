@@ -2,6 +2,8 @@
 
 Bu rehber, uygulamayı Google Play'de yayımlamak için **sizin** Play Console'da yapacağınız işleri sırayla anlatır. Play Console'un istediği her dosya hazırdır; kopyalanacak metinler kutuların içindedir.
 
+> **İlk kez yapıyorsanız** sade adım adım anlatım: `docs/play/Google_Play_Adim_Adim.pdf`; kopyalanacak bütün metinler: `docs/play/metinler.txt`.
+>
 > **Not:** Play Console'da, AdMob'da, Google Cloud'da ya da GitHub ayarlarında hiçbir şey yapılmadı. Aşağıdakilerin hepsini siz yapacaksınız.
 
 **Bu sürümde değişenler (V62.21)**
@@ -22,9 +24,9 @@ Bu rehber, uygulamayı Google Play'de yayımlamak için **sizin** Play Console'd
 | **Uygulama simgesi** | `docs/play/simge-512.png` | 512×512, 32 bit PNG, saydamlık yok ✔ |
 | **Öne çıkan görsel** (tanıtım görseli) | `docs/play/tanitim-1024x500.png` | 1024×500, PNG ✔ |
 | **Telefon ekran görüntüleri** (2–8 adet) | `docs/play/ekran/01-mod-secimi.png` … `08-koleksiyon.png` | 8 adet, 1080×1920 ✔ |
-| **7 inç tablet ekran görüntüleri** | `docs/play/tablet7/01…08.png` | 8 adet, 1200×1920 ✔ |
-| **10 inç tablet ekran görüntüleri** | `docs/play/tablet10/01…08.png` | 8 adet, 1600×2560 ✔ |
-| **Tanıtım videosu** | — | İsteğe bağlı. Sizin isteğinizle sonraya bırakıldı. |
+| **7 inç tablet ekran görüntüleri** | `docs/play/tablet7/01…08.png` | 8 adet, 1080×1920 ✔ |
+| **10 inç tablet ekran görüntüleri** | `docs/play/tablet10/01…08.png` | 8 adet, 1440×2560 ✔ |
+| **Tanıtım videosu** | `docs/play/tanitim-video-16x9.mp4` | 23 sn, 1920×1080. Önce YouTube'a yüklenir (herkese açık ya da liste dışı, reklam kapalı, yaş kısıtlaması yok), sonra adresi mağaza girişine yazılır. |
 | **Gizlilik politikası adresi** | `https://teknoclvr.github.io/Dikab/` | Yayında ✔ |
 | **Hesap / veri silme adresi** | `https://teknoclvr.github.io/Dikab/hesap-silme.html` | Yayında ✔ (sorulursa) |
 
@@ -39,6 +41,7 @@ Bu rehber, uygulamayı Google Play'de yayımlamak için **sizin** Play Console'd
 8. Ödül koleksiyonu
 
 **Ekran görüntüleri hakkında:**
+- Gündüz görünümünde çekildi; üç boyutta da oran 9:16 (tablet7 1080×1920, tablet10 1440×2560).
 - Görüntüler uygulamanın gerçek ekranlarıdır. Bilgisayarda, tarayıcının telefon/tablet benzetimiyle çekildi; gerçek telefonda çekilmedi.
 - Örnek kullanıcı “Elif”, 5. sınıftır. Koleksiyonda örnek ödül ilerlemesi gösterilir.
 - İsterseniz telefonunuzdan çektiğiniz görüntüleri de kullanabilirsiniz.

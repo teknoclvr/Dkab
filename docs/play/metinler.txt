@@ -1,0 +1,76 @@
+GOOGLE PLAY — KOPYALA / YAPIŞTIR METİNLERİ (V62.21)
+Her başlığın altındaki metni olduğu gibi ilgili kutuya yapıştırın.
+
+===== 1. UYGULAMA ADI (en çok 30 karakter) =====
+Din Kültürü Öğrenme Platformu
+
+===== 2. KISA AÇIKLAMA (en çok 80 karakter) =====
+4–12. sınıf Din Kültürü: dersler, testler, oyunlar. Çevrimdışı da çalışır.
+
+===== 3. TAM AÇIKLAMA (en çok 4000 karakter) =====
+Din Kültürü Öğrenme Platformu, Din Kültürü ve Ahlak Bilgisi dersi için 4–12. sınıf öğrencilerine yönelik bir öğrenme uygulamasıdır. İçerik öğretim programlarına ve ders kitaplarına dayanır. Hesap açmadan ve internetsiz kullanılır.
+
+İKİ ÖĞRENME ALANI
+• Elmas: sade ve hızlı
+• Altın: okul koridoru, sınıf merkezleri, Kavram Haritası ve oyun dünyaları
+• İçerikler ve ilerleme kaydı iki alanda aynı
+
+DERSLERİM
+• 4’ten 12’ye kadar her sınıfın üniteleri ve konuları
+• 2026 Türkiye Yüzyılı Maarif Modeli ve 2018 programı ayrı ayrı
+• Her konuda Öğren, Pekiştir, Kendini Dene: anlatım, özet, kodlama, kavram kartları, mini test
+
+OYUNLAR
+• Konulara bağlı etkinlik oyunları: eşleştirme, sıralama, boşluk doldurma, Çark Çevirme ve daha fazlası
+• Altın alanda Harf Halkası, Zamanın İzinde ve Kayıp Bilgeliğin Kütüphanesi
+
+SURELER VE DUALAR · DKAB MERAK KÖŞESİ
+• Arapça metin, okunuş ve meal
+• Her gün bir merak sorusu (isteğe bağlı bildirim)
+
+ÖĞRETMENLER İÇİN
+• Yıllık plana göre haftalık konu listesi
+• Kendi yıllık plan dosyanı (Excel/CSV) ekleme
+
+GİZLİLİK
+• Hesap, giriş, reklam ve uygulama içi satın alma yok
+• Analiz ya da izleme hizmeti yok
+• Öğrenme kayıtların yalnız telefonunda saklanır, kimseye gönderilmez
+• İstersen uygulama içinden yedekleyebilir ya da tamamen silebilirsin
+
+Uygulamadaki fon müzikleri ve iki kütüphane görseli yapay zekâ araçlarıyla üretilmiştir (ayrıntı: uygulamanın internet sitesindeki “Yapay Zekâ Destekli İçerikler” sayfası).
+
+===== 4. SÜRÜM ADI =====
+62.21
+
+===== 5. SÜRÜM NOTU =====
+İlk sürüm: 4–12. sınıf Din Kültürü ve Ahlak Bilgisi dersleri, testler, oyunlar, sureler ve dualar, DKAB Merak Köşesi ve Öğretmen Modu.
+
+===== 6. İNCELEME EKİBİ NOTU (Uygulama erişimi) =====
+Hesap ve giriş yoktur. İlk açılışta bir takma ad yazıp sınıf seçin. Öğretmen Modu için mod seçim ekranında sağ üstteki “Öğretmen girişi”ne dokunun (şifre yoktur).
+
+===== 7. İLETİŞİM E-POSTASI (mağazada herkese görünür) =====
+report.clvr@gmail.com
+
+===== 8. WEB SİTESİ =====
+https://teknoclvr.github.io/Dikab/
+
+===== 9. GİZLİLİK POLİTİKASI ADRESİ =====
+https://teknoclvr.github.io/Dikab/
+
+===== 10. VERİ SİLME SAYFASI (sorulursa) =====
+https://teknoclvr.github.io/Dikab/hesap-silme.html
+
+===== 11. YOUTUBE VİDEO BAŞLIĞI =====
+Din Kültürü Öğrenme Platformu — tanıtım
+
+===== 12. YOUTUBE VİDEO AÇIKLAMASI =====
+4–12. sınıf Din Kültürü ve Ahlak Bilgisi için öğrenme uygulaması: Öğren, Pekiştir, Kendini Dene, Keşfet ve Oyna.
+
+===== 13. TEST KULLANICILARINA GÖNDERİLECEK MESAJ =====
+Merhaba! “Din Kültürü Öğrenme Platformu” uygulamamı Google Play’de yayımlamadan önce test ediyorum. Yardımın için 3 şey yeterli:
+1) Aşağıdaki bağlantıyı telefonunda, listeye eklediğim Gmail hesabıyla aç ve “Test kullanıcısı ol” de.
+2) Açılan sayfadan uygulamayı Google Play’den yükle.
+3) Uygulamayı en az 14 gün silme ve testten ayrılma; ara ara açıp kullan.
+Gördüğün hata ya da önerini bana yaz. Teşekkürler!
+Bağlantı: (Play Console’daki test bağlantısını buraya yapıştır)

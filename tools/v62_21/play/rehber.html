@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Google Play adım adım</title>
+<style>
+@page { size: A4; margin: 16mm 14mm; }
+* { box-sizing: border-box; }
+body { font: 11pt/1.5 Inter, system-ui, sans-serif; color: #1d1a16; margin: 0; }
+h1 { font-size: 22pt; margin: 0 0 4px; line-height: 1.2; }
+h2 { font-size: 14pt; margin: 20px 0 8px; padding: 6px 10px; background: #2c2010; color: #fbe3ad; border-radius: 8px; break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 12px 0 4px; break-after: avoid; }
+p { margin: 6px 0; }
+ol, ul { margin: 6px 0; padding-left: 20px; }
+li { margin: 4px 0; break-inside: avoid; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 10pt; }
+th, td { border: 1px solid #d8cdb8; padding: 5px 7px; text-align: left; vertical-align: top; }
+th { background: #f3ead8; }
+tr { break-inside: avoid; }
+.not { background: #f7f1e3; border-left: 4px solid #b8860b; padding: 8px 12px; margin: 10px 0; break-inside: avoid; }
+.uyari { background: #fdeee9; border-left: 4px solid #b4432a; padding: 8px 12px; margin: 10px 0; break-inside: avoid; }
+code { font-family: ui-monospace, monospace; font-size: 9.5pt; background: #f1ece1; padding: 0 4px; border-radius: 4px; word-break: break-all; }
+.kucuk { color: #6b6358; font-size: 9.5pt; }
+.yeni { break-before: page; }
+</style></head><body>
+
+<h1>Uygulamayı Google Play’de yayımlama</h1>
+<p><b>Din Kültürü Öğrenme Platformu · sürüm 62.21</b> — ilk kez yapanlar için adım adım.</p>
+
+<div class="not"><b>Başlamadan bilin</b>
+<ul>
+<li><b>Ücret:</b> Geliştirici hesabı için bir kere 25 ABD doları. Yıllık ödeme yok.</li>
+<li><b>Süre:</b> Hemen yayına çıkmaz. Yeni kişisel hesaplarda önce <b>en az 12 kişiyle, kesintisiz 14 gün kapalı test</b> gerekir. Kimlik doğrulaması ve Google incelemesi de ekleneceği için en az 3 hafta hesaplayın.</li>
+<li><b>En zor kısım:</b> 12 gönüllü bulmak. Şimdiden 15–20 kişiden (öğretmen arkadaş, veli, akraba) söz alın. Hepsinin Gmail hesabı ve Android telefonu olmalı.</li>
+</ul></div>
+
+<h2>Hazır bulundurun</h2>
+<ul>
+<li>Bir Gmail hesabı (mümkünse yalnız bu iş için)</li>
+<li>25 dolar ödeyebilecek banka ya da kredi kartı (yurt dışı ödemesine açık)</li>
+<li>Kimliğiniz (hesaptaki adla aynı)</li>
+<li>Bir Android telefon (hesap doğrulaması için)</li>
+<li>Bir bilgisayar (dosyaları yüklemek çok daha kolay)</li>
+<li>Size gönderilen <b>play-paketi.zip</b> (bilgisayara indirip klasöre çıkarın)</li>
+</ul>
+
+<h2>Zip’in içindekiler — ne nereye yüklenecek</h2>
+<table>
+<tr><th>Dosya</th><th>Nereye</th></tr>
+<tr><td><code>uygulama/din-kulturu-v62.21.aab</code></td><td>Kapalı test sürümü (Adım 5)</td></tr>
+<tr><td><code>gorseller/simge-512.png</code></td><td>Mağaza girişi › Uygulama simgesi</td></tr>
+<tr><td><code>gorseller/tanitim-1024x500.png</code></td><td>Mağaza girişi › Öne çıkan grafik</td></tr>
+<tr><td><code>gorseller/telefon/</code> (8 görsel)</td><td>Telefon ekran görüntüleri</td></tr>
+<tr><td><code>gorseller/tablet7/</code> (8 görsel)</td><td>7 inç tablet ekran görüntüleri</td></tr>
+<tr><td><code>gorseller/tablet10/</code> (8 görsel)</td><td>10 inç tablet ekran görüntüleri</td></tr>
+<tr><td><code>video/tanitim-video-16x9.mp4</code></td><td>Önce YouTube’a, sonra bağlantısı mağaza girişine (Adım 4)</td></tr>
+<tr><td><code>metinler.txt</code></td><td>Bütün kutulara kopyala-yapıştır</td></tr>
+</table>
+<p class="kucuk">Ekran görüntüleri uygulamanın gerçek ekranlarıdır; bilgisayarda telefon ve tablet benzetimiyle alındı. “Elif, 5. sınıf” örnek kullanıcıdır.</p>
+
+<h2>Adım 1 — Geliştirici hesabı açın</h2>
+<ol>
+<li>Bilgisayarda <code>https://play.google.com/console/signup</code> adresini açın ve Gmail hesabınızla girin.</li>
+<li>Hesap türü olarak <b>Kişisel (Kendim için)</b> seçin. Kurum adına yayımlayacaksanız “Kuruluş” seçilir; o yol ek belge ister.</li>
+<li><b>Geliştirici adı:</b> Mağazada uygulamanın altında herkes bunu görür. Adınız ya da kullanmak istediğiniz bir yayıncı adı.</li>
+<li>Ad, adres, telefon ve e-posta bilgilerini doğru girin; 25 doları ödeyin.</li>
+<li>İstenirse kimlik belgenizi yükleyin ve telefonunuza gelen kodu girin. Doğrulama birkaç gün sürebilir.</li>
+<li>Android telefonunuza <b>Google Play Console</b> uygulamasını kurun, aynı hesapla girin ve <b>cihaz doğrulaması</b>nı yapın.</li>
+</ol>
+
+<h2>Adım 2 — Uygulamayı oluşturun</h2>
+<p>Play Console ana sayfasında <b>Uygulama oluştur</b> (Create app):</p>
+<table>
+<tr><th>Soru</th><th>Seçin / yazın</th></tr>
+<tr><td>Uygulama adı</td><td>Din Kültürü Öğrenme Platformu</td></tr>
+<tr><td>Varsayılan dil</td><td>Türkçe (tr-TR)</td></tr>
+<tr><td>Uygulama mı, oyun mu?</td><td><b>Uygulama</b></td></tr>
+<tr><td>Ücretsiz mi, ücretli mi?</td><td><b>Ücretsiz</b> (sonradan ücretliye çevrilemez)</td></tr>
+<tr><td>Beyan kutuları</td><td>İkisini de okuyup işaretleyin</td></tr>
+</table>
+
+<h2>Adım 3 — “Uygulama içeriği” sorularını yanıtlayın</h2>
+<p>Kontrol panelindeki <b>Uygulamanızı kurun</b> listesinden ya da sol menüde <b>Politika › Uygulama içeriği</b> (App content) sayfasından:</p>
+<table>
+<tr><th>Bölüm</th><th>Yanıtınız</th></tr>
+<tr><td>Gizlilik politikası</td><td><code>https://teknoclvr.github.io/Dikab/</code></td></tr>
+<tr><td>Uygulama erişimi</td><td>“Tüm işlevler özel erişim olmadan kullanılabilir.” Açıklama kutusu varsa metinler.txt 6. madde.</td></tr>
+<tr><td>Reklamlar</td><td><b>Hayır</b>, uygulamam reklam içermiyor</td></tr>
+<tr><td>İçerik derecelendirmesi</td><td>E-posta yazın, kategori: <b>Referans, Haber veya Eğitim</b>. Şiddet, cinsellik, küfür, madde, kumar, korku, kullanıcılar arası iletişim, konum paylaşımı, satın alma: <b>hepsine Hayır</b>.</td></tr>
+<tr><td>Hedef kitle</td><td><b>9–12, 13–15, 16–17</b> ve öğretmenler için <b>18 ve üstü</b>. 13 yaş altı seçildiği için “Aileler” kuralları geçerlidir; uygulamada reklam ve veri toplama yoktur. Aileler beyanı sorulursa kabul edin.</td></tr>
+<tr><td>Veri güvenliği</td><td>“Uygulamanız kullanıcı verisi topluyor ya da paylaşıyor mu?” → <b>Hayır</b>. Formu gönderin. (Aşağıdaki nota bakın.)</td></tr>
+<tr><td>Reklam kimliği</td><td><b>Hayır</b></td></tr>
+<tr><td>Kamu / devlet uygulaması</td><td>Hayır</td></tr>
+<tr><td>Finansal özellikler</td><td>Uygulamam finansal özellik sunmuyor</td></tr>
+<tr><td>Sağlık</td><td>Uygulamam sağlık özelliği sunmuyor</td></tr>
+<tr><td>Haber uygulaması</td><td>Hayır</td></tr>
+<tr><td>Hesap oluşturma</td><td>Uygulamada hesap oluşturulamaz</td></tr>
+<tr><td>Yapay zekâ içeriği (sorulursa)</td><td>Fon müzikleri ve iki görsel yapay zekâ ile üretildi. Uygulama kullanıcıya içerik ürettirmez.</td></tr>
+</table>
+<div class="not"><b>Veri güvenliği notu:</b> Takma ad, sınıf ve öğrenme kayıtları yalnız telefonda durur, hiçbir yere gönderilmez; bu yüzden “toplanmıyor” denir. “Sorun bildir” kullanıcının kendi e-posta uygulamasını açar, göndermek kullanıcının elindedir. Daha temkinli davranmak isterseniz bunu “Evet” diye beyan etmeyi bana sorun.</div>
+
+<h2>Adım 4 — Mağaza sayfasını doldurun</h2>
+<h3>4a. Videoyu YouTube’a yükleyin</h3>
+<ol>
+<li><code>https://studio.youtube.com</code> › Oluştur › Video yükle › <code>tanitim-video-16x9.mp4</code>.</li>
+<li>Başlık ve açıklama: metinler.txt 11 ve 12. maddeler.</li>
+<li>Görünürlük: <b>Herkese açık</b> ya da <b>Liste dışı</b> (“Özel” olmaz).</li>
+<li><b>Para kazanma (reklam) kapalı</b>, yaş kısıtlaması yok, “Yerleştirmeye izin ver” açık.</li>
+<li>“Çocuklara özel mi?” sorusunu YouTube’un açıklamasını okuyup kendiniz yanıtlayın.</li>
+<li>Videonun tam adresini kopyalayın (<code>https://www.youtube.com/watch?v=…</code> biçiminde).</li>
+</ol>
+<h3>4b. Ana mağaza girişi</h3>
+<p>Sol menü: <b>Büyüme › Mağazadaki varlık › Ana mağaza girişi</b> (Main store listing).</p>
+<ol>
+<li>Uygulama adı, kısa açıklama, tam açıklama: metinler.txt 1, 2, 3.</li>
+<li>Uygulama simgesi ve öne çıkan grafik.</li>
+<li>Video kutusuna YouTube adresi.</li>
+<li>Telefon, 7 inç ve 10 inç kutularına ilgili klasördeki 8 görsel, <b>numara sırasıyla</b> (01’den 08’e).</li>
+<li><b>Kaydet</b>.</li>
+</ol>
+<h3>4c. Mağaza ayarları</h3>
+<p>Kategori: <b>Eğitim</b>. E-posta: metinler.txt 7. Web sitesi: 8. Telefon boş kalabilir.</p>
+
+<h2>Adım 5 — Kapalı testi başlatın (14 gün)</h2>
+<ol>
+<li>Sol menü: <b>Test ve yayınlama › Test › Kapalı test</b> (Closed testing). Hazır gelen kanalı açın (Manage track).</li>
+<li><b>Ülkeler</b> sekmesinde <b>Türkiye</b>’yi ekleyin.</li>
+<li><b>Test kullanıcıları</b> sekmesinde bir e-posta listesi oluşturun; gönüllülerin Gmail adreslerini ekleyip kaydedin. Geri bildirim adresi: metinler.txt 7.</li>
+<li><b>Yeni sürüm oluştur</b> › <b>Play Uygulama İmzalama</b>’yı kabul edin.</li>
+<li><code>din-kulturu-v62.21.aab</code> dosyasını yükleyin. Sürüm adı ve notu: metinler.txt 4 ve 5.</li>
+<li>Kaydet › İncele › <b>Kullanıma sunmaya başla / İncelemeye gönder</b>.</li>
+<li>Onaylanınca aynı ekrandaki <b>test katılım bağlantısını</b> kopyalayın ve metinler.txt 13 ile gönüllülere gönderin.</li>
+<li>Katılan sayısı <b>en az 12</b> olsun ve <b>14 gün boyunca</b> hiç 12’nin altına düşmesin. Ayrılan kişinin süresi sayılmaz; bu yüzden fazladan kişi ekleyin.</li>
+</ol>
+<p><b>Test sırasında not tutun:</b> Kaç kişi katıldı, ne geri bildirim geldi, neyi düzelttiniz. Bunlar bir sonraki adımda sorulacak.</p>
+
+<h2>Adım 6 — Üretime erişim başvurusu</h2>
+<p>14 gün dolunca kontrol panelinde <b>Üretime erişim için başvur</b> (Apply for production) açılır. Test süreci, uygulamanın kime yönelik olduğu ve neye hazır olduğunuz sorulur. <b>Gerçekte ne olduysa onu yazın.</b> Takılırsanız soruların ekran görüntüsünü bana gönderin, yanıtları birlikte yazalım.</p>
+
+<h2>Adım 7 — Yayınlayın</h2>
+<ol>
+<li>Onay gelince <b>Üretim</b> (Production) › Yeni sürüm oluştur.</li>
+<li>Testteki AAB’yi “Kitaplıktan ekle” ile seçin, sürüm notunu yapıştırın.</li>
+<li>Ülke: Türkiye (isterseniz başkaları). <b>İncelemeye gönder</b>.</li>
+<li>İnceleme birkaç gün sürebilir. Onaylanınca uygulama Play’de görünür.</li>
+</ol>
+
+<h2>Dikkat edilecekler</h2>
+<div class="uyari"><b>İmza anahtarı:</b> Daha önce size verilen imza zip’i (anahtar dosyası ve şifresi) gelecekteki her güncelleme için gerekir. İki ayrı güvenli yerde saklayın, kimseye göndermeyin, sohbete şifre yazmayın. Bu uygulamayı Play Console’a daha önce eski bir sürümle yüklediyseniz “yanlış anahtar” hatası alırsınız; o zaman bana söyleyin (anahtar sıfırlama istenir).</div>
+<div class="uyari"><b>Telif kontrolü:</b> Sure ve dua metinlerinin görselleri ile meallerini kullanma izniniz olduğundan emin olun. Yapay zekâ ile üretilen müziklerin ticari kullanım durumu kesin değildir. Hak sahibi şikâyet ederse uygulama kaldırılabilir.</div>
+<ul>
+<li><b>Paket adı</b> <code>tr.dkab.platform</code> bir kez yayımlanınca değişmez.</li>
+<li>Telefonunda elle kurulmuş (APK) sürüm olan kişi: önce <b>Profilim › Verileri yedekle</b>, sonra kaldır, Play’den kur, <b>Yedekten geri yükle</b>.</li>
+<li>Mağazada “resmî”, MEB logosu ya da sınav başarısı vaadi kullanmayın.</li>
+<li>Play Console’daki menü adları zamanla değişebilir. Aradığınızı bulamazsanız ekran görüntüsü gönderin.</li>
+</ul>
+<p class="kucuk">Kurallar 22 Aralık 2026’da web aramasıyla kontrol edildi; Google’ın yardım sayfaları doğrudan açılamadı. Kesin koşul Play Console’da size gösterilendir. Play Console’da sizin adınıza hiçbir işlem yapılmadı.</p>
+</body></html>
