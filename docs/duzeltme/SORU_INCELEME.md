@@ -1,0 +1,185 @@
+# Soru ve oyun içeriklerinin incelemesi
+
+Kayıt: 27 Aralık 2026 · Sürüm V62.22 · **Hiçbiri henüz düzeltilmedi.** Ana liste: `docs/DUZELTME_LISTESI.md` 9. madde.
+
+Kullanıcı isteği: “Böyle çok basit düzeyde sorular varsa bir incele, bak. Not et.”
+
+**Okunan:** 723 sorunun, 672 bilgi kartının ve eşleştirme, gruplandırma, sıralama, Olayı Sırala, Tabu, Eksik Kelime, Ben Kimim içeriklerinin hepsi. Quiz ve Eleme aynı 723 soruyu, Çark Çevirme bilgi kartlarını kullanır; oradaki düzeltme bu oyunlara da geçer.
+**Tek tek okunmayan:** Hatayı Bul turları (kartlardan kurulu; birkaç örneğe bakıldı), Kütüphane, Zamanın İzinde, Sınıf Dünyaları, Zirve Yarışı ve Harf Halkası'nın kendi kurduğu sorular, Merak Köşesi.
+“Çok kolay” ayrımı elle ve göz kararıdır; öğretmen onayı gerekir. Sayılar betikle çıkarıldı.
+
+## 1. Yanlış ya da bozuk olanlar (önce bunlar)
+
+**Sorular**
+- `Q25-TPC-5-4-03-04` — **anlamı ters.** Doğru şık “…kendimizi yalnız **hissetmemizi** sağlar”; olması gereken “yalnız hissetme**me**mizi”.
+- `Q-DKAB-7-0001` — Göç edenlere ne denir? Doğru “Muhacir”, ama “Sahabe” şıkkı da savunulabilir.
+- `Q-DKAB-5-0092` — “doğru eşleştirilmiş mi?” diye soruyor, şıklar evet/hayır değil.
+- `Q25-TPC18-8-4-05-01` — “hak ne demektir?” sorusunun cevabı hakkın değil, hakkı gözetmenin tanımı.
+- `Q-DKAB-5-0077` — “Tabloya göre” diyor, soruda tablo yok.
+- Yazım: `Q-DKAB-5-0044` “anlayıyla” → anlayışla · `Q-DKAB-5-0133` “Ibret” → İbret · `Q25-TPC-11-4-03-01` “Ibadetlerin” → İbadetlerin · `Q25-TPC-5-5-01-02` “şeklinin … değiştiği” → şekli · `Q25-TPC18-8-5-03-03` “İnsanları zorlaştırmak” → insanlara zorluk çıkarmak.
+
+**Ben Kimim?** (7 oyun, 31 kart) — cümleden ad silinince ek de gitmiş, bazıları bozulmuş:
+- 8. sınıf Şuayb: “_____ yalancılıkla suçlayarak hile düzenini sürdürmek istedi.” → sanki hile yapan **Hz. Şuayb'mış gibi** okunuyor (aslı “Şuayb'ı”).
+- 8. sınıf Muhammed: “_____ olunca el-Emin'in geldiğini görüp memnun oldular.” · Mekke: “_____, onun hiç yalan söylediğini görmediklerini…” (aslı “Mekkeliler”).
+- 7. sınıf Zemzem için ipucu “Bir yer.” (Zemzem sudur.)
+- 12. sınıf Muhammed: ipucu olarak “(Liste kitabın okuma parçasından özetlenmiştir… editör inceleyebilir.)” notu girmiş.
+- 5 ipucu “Hz.” ile kesik; 116 ipucunun 31'i yalnız “Bir kişi / Bir yer / Bir olay”. 31 kartın 14'ü Mekke ya da Medine, toplam 10 ayrı cevap var.
+
+**Eşleştirme / Gruplandırma**
+- `GM28-TPC-5-5-02-grup`: Kubbe, Minare, Şerefe için **aynı kart** (“Dışarıda”) üç kez → çözülemez.
+- Aynı oyunda iki doğru cevabı olan çiftler: `GM28-TPC-7-3-02-esles` (İtikadî / İtikadî yorum…), `GM28-TPC18-8-1-01-esles` (Terim anlamı / Kader), `GM28-DKAB18-8-U01-esles`, `GM28-TPC18-8-5-01-esles` (Nedir? / Kur'an), `GM28-TPC-7-2-01-esles` (Arafat vakfesi / Vakfe), `GM28-DKAB-7-U05-esles` (Üç cevher / Dharma / Sangha).
+- Ünite oyunlarında **ne olduğu yazmayan sıra numaraları**: `GM28-DKAB18-4-U02`, `-4-U03`, `GM28-DKAB-5-U01`, `-5-U02`, `-5-U03`, `-7-U04` (“4 — Şahitlik”, “6 — Kuba”).
+- Başlığı kaybolmuş çiftler: “Gençlik = Mekke halkı”, “Kimin için?”, “Ne dilenir?”, “Örnek”, “Sırası”, “Amaç”, “Kurucu” (`GM28-DKAB18-12-U05`: hangi din olduğu yazmıyor), “Mihrap = İçeride”, “Şadırvan = Avluda”.
+- **Birden çok kutuya uyan kartlar — oyun doğru cevabı yanlış sayıyor** (kullanıcı bildirdi: “yardım etmeyi komşuya koyuyor; arkadaşa, aileye, herkese yardım edilir”):
+  - `GM28-TPC18-4-3-02-grup` (4. sınıf, Sevgi ve Saygı): “Yardımlaşırız” yalnız Komşu'da, “Güler yüz gösterir, izin alırız” yalnız Anne baba'da, “Doğru sözlü ve güvenilir oluruz” yalnız Arkadaş'ta kabul ediliyor; hepsi herkes için geçerli. “Sevincine ortak oluruz” (Kardeşler) ile “Sevinç ve üzüntüyü paylaşırız” (Arkadaş) ayırt edilemiyor. **Oyun baştan kurulmalı.** Aynı çiftler `GM28-TPC18-4-3-02-esles` ve `GM28-DKAB18-4-U03-esles`'te de var.
+  - `GM28-TPC-7-4-03-grup`: “Müslümanlar arasında birlik sağlandı” (Evs–Hazrec) kardeşliğe de uyar.
+  - `GM28-TPC-6-4-03-grup`: “Doğruluk ve güvenilirlik” (El-Emin) ile “Güvenilir ve adil olması” (ticaret) karışıyor.
+  - `GM28-TPC-5-4-03-esles`: “Azim ve kararlılık”, “Cesaret ve kararlılık”, “Sabır” birden çok peygambere uyar.
+
+**Eksik Kelime** (102 oyun, 462 cümle)
+- 19 cümlede yanlış şıklar “I” ile yazılmış: Iftar, Imsak, Ilahi, Ihram, Irade, Insan, Inanç, Itidal, Inkâr, Inziva, Ilmihâl → hem yazım yanlışı hem yanlış şıkkı ele veriyor.
+- 7 cümle “Hz.” ile yarım kalmış: `GM30-TPC-5-4-02a`, `-6-1-02`, `-7-5-03`, `-9-5-03`, `GM30-TPC18-4-2-02`, `GM58-TPC-10-1-01`, `-11-3-04`.
+- Birden çok şık uyuyor: `GM30-TPC-9-2-03` (“_____ ve davranışlarına”: tutum / ahlak), `GM30-TPC-9-4-02` (“_____, ilim, kötülükle mücadele…”: Adalet / Hikmet), `GM30-TPC-9-3-03` (“takva ile _____ olgunlaşır”: tevazu / adalet).
+
+**Bilgi kartları**
+- `FC-DKAB-5-0104` cevabında “(hadis; künye editörde)” notu var. `FC26-TPC-7-5-02-01` cevabı “Hz.” ile yarım kalmış.
+- `FC-DKAB-4-0043` “İlk sure hangisidir? Fâtiha” → “Mushaftaki ilk sure” denmeli (ilk inen ayetler Alak). `FC-DKAB-4-0030` “Vahyi kim getirir? Melekler” → Cebrail daha doğru.
+- `FC-DKAB-5-0152` “Hangi kıssa ile anılır?” sorusunun cevabı kıssa adı değil.
+
+## 2. Çok kolay sorular (93)
+Yanlış şıklar konu dışı, saçma ya da “hiçbir şey” türünden; konuyu bilmeyen de bulur. En yoğun yer eski 4. ve 5. sınıf soruları (`Q-DKAB-4-*`, `Q-DKAB-5-*`); sonradan yazılan `Q25-*` soruları genelde daha iyi.
+
+### 4. sınıf (26)
+| Soru | Metin | Doğru | Yanlış şıklar |
+|---|---|---|---|
+| `Q-DKAB-4-0004` | Mert yeni bir bisiklet aldı ve çok sevindi. Allah'a teşekkür etmek için hangi ifadeyi söyleyebilir? | Elhamdülillah | Estağfirullah / Haram / Bismillah (hata yaptığı için) |
+| `Q-DKAB-4-0006` | Selamlaşmanın insanlar arasında ne gibi sonucu olur? | Güven ve sevgi artar, kırgınlıklar azalır | İnsanlar birbirinden uzaklaşır / Kimse kimseyle konuşmaz / Hiçbir etkisi olmaz |
+| `Q-DKAB-4-0014` | Yarın arkadaşlarınla parka gitmeyi planlıyorsun. Hangisini söylemek uygun olur? | Yarın parka gideriz inşallah | Yarın parka gideriz estağfirullah / Yarın parka gideriz sübhanallah / Yarın parka gideriz haram |
+| `Q-DKAB-4-0018` | Hangi eşleştirme doğrudur? (Konu: Bir Dua Tanıyorum: Sübhaneke Duası ve Anlamı) | Sübhaneke → namazda okunan övgü duası; Sübhanallah → kısa dinî ifade | Sübhaneke → kısa dinî ifade; Sübhanallah → namaz duası / Sübhaneke → teşekkür sözü; Sübhanallah → bağışlanma dileği / Hiçbiri |
+| `Q-DKAB-4-0021` | Sübhaneke duasında Allah'ın hangi yönü vurgulanır? | Eksikliklerden uzak olduğu ve yüceliği | Hata yaptığı / Hiçbir şeye gücü yetmediği / İnsanlara muhtaç olduğu |
+| `Q-DKAB-4-0033` | Hac ibadeti neden birlik ve beraberlik duygusunu artırır? | Farklı dil, ırk ve kültürden Müslümanları bir araya getirdiği için | Herkesi evde tuttuğu için / Yalnızca zenginleri toplayıp ayırdığı için / Hiçbir etkisi olmadığı için |
+| `Q-DKAB-4-0042` | Hangi eşleştirme doğrudur? (Konu: Bir Dua Tanıyorum: Amentü Duası ve Anlamı) | Âmentü → imanın şartlarını sayan dua; Kelime-i şehadet → şahitlik | Âmentü → şahitlik; Kelime-i şehadet → imanın şartlarını sayan dua / Âmentü → bayram duası; Kelime-i şehadet → yemek duası / Hiçbiri |
+| `Q-DKAB-4-0043` | Âmentü duasını okuyan kişi ne yapmış olur? | İmanını dile getirmiş olur | Yolculuğa çıkmış olur / Bayram namazı kılmış olur / Oruç tutmuş olur |
+| `Q-DKAB-4-0046` | Aşağıdakilerden hangisi güzel ahlaka örnektir? | Doğruyu söylemek | Sözünü kesmek / Eşyaya zarar vermek / Arkadaşını görmezden gelmek |
+| `Q-DKAB-4-0047` | Dinin amaçlarından biri neden ahlakı güzelleştirmektir? | Din insana iyiyi ve doğruyu öğrettiği için | Din yalnızca kuralları yasakladığı için / İnsanlar ahlaka ihtiyaç duymadığı için / Ahlak yalnızca çocuklar için olduğu için |
+| `Q-DKAB-4-0048` | Elif, kardeşinin oyuncağını kırdığını gizlemek yerine doğruyu söyledi ve özür diledi. Elif'in bu davranışı neyi gösterir? | Güzel ahlak | Kötü ahlak / Hiçbir şey / Hata yapmanın iyi olduğunu |
+| `Q-DKAB-4-0051` | Mert, annesine “Seni çok seviyorum” dedi ve onun işlerine yardım etti. Mert hangi değerleri göstermiştir? | Sevgi ve saygı | Kıskançlık / Umursamazlık / Kabalık |
+| `Q-DKAB-4-0052` | Aşağıdakilerden hangisi saygılı davranışın başlangıcıdır? | Selamlaşmak | Sözünü kesmek / Görmezden gelmek / Bağırmak |
+| `Q-DKAB-4-0054` | Güzel huylu arkadaşlarla vakit geçiren biri zamanla ne yaşar? | Huyu da güzelleşir | Hiçbir şey değişmez / Davranışı bozulur / Arkadaşsız kalır |
+| `Q-DKAB-4-0055` | Ayşe'nin komşusu hasta oldu. Ayşe ne yapmalıdır? | Hâlini sorup yardım teklif etmeli | Görmezden gelmeli / Gürültü yapmalı / Küsmeli |
+| `Q-DKAB-4-0056` | Fâtiha suresi namazın hangi bölümünde okunur? | Her rekâtında | Yalnızca selamda / Yalnızca secdede / Hiçbirinde okunmaz |
+| `Q-DKAB-4-0059` | Fâtiha'yı okuyan bir Müslüman neye söz vermiş olur? | Yalnızca Allah'a kulluk edeceğine ve yalnız O'ndan yardım isteyeceğine | Hiçbir konuda Allah'tan yardım istemeyeceğine / Allah'ın yanında başkalarına da kulluk edeceğine / Hiçbir zaman dua etmeyeceğine ve sadece çalışacağına |
+| `Q-DKAB-4-0066` | Namaz kılacak kişi neden önce abdest alır? | İbadet için maddi temizlik gerektiği için | Abdest gereksiz olduğu için / Sadece zaman geçsin diye / Kıyafet değiştirmek için |
+| `Q-DKAB-4-0067` | Aşağıdakilerden hangisi beden temizliğine örnektir? | Yemekten sonra diş fırçalamak | Yalnızca parfüm sıkmak / Eşyaları dağıtmak / Çöpü yere atmak |
+| `Q-DKAB-4-0069` | Aşağıdakilerden hangisi çevre temizliğine örnektir? | Çöpü çöp kutusuna atmak | Saç taramak / Tırnak kesmek / Diş fırçalamak |
+| `Q-DKAB-4-0070` | Selin sabah uyanınca yüzünü yıkadı, yemekten sonra dişlerini fırçaladı. Selin hangi alışkanlığı gösteriyor? | Beden temizliğine özen | Çevre kirletme / Düzensizlik / Umursamazlık |
+| `Q-DKAB-4-0071` | Temiz ve düzenli olmak neden önemlidir? | Sağlıklı ve huzurlu yaşamayı sağladığı için | Hiçbir yararı olmadığı için / Sadece yarışmada puan için / Başkalarını rahatsız etmek için |
+| `Q-DKAB-4-0075` | Hz. Muhammed'in çocukluğu ve gençliğiyle ilgili hangisi yanlıştır? | Hz. Hatice ile hiç tanışmamıştır | Babası Abdullah, o doğmadan önce vefat etmişti / Sütannesi Halime'dir / Hilfülfudul'a katılmıştır |
+| `Q-DKAB-4-0082` | Aşağıdakilerden hangisi yanlıştır? (Konu: Hz. Muhammed’in (sav) Mekke ve Medine Yılları) | Hz. Peygamber Medine'ye hiç gitmedi | İlk vahiy Alak suresinin ilk beş ayetidir / Veda Haccı 632'de yapıldı / Bedir Savaşı'nda Müslümanlar büyük bir zafer kazandı |
+| `Q-DKAB-4-0085` | Hangi eşleştirme doğrudur? (Konu: Bir Dua Tanıyorum: Salli ve Barik Duaları ve Anlamları) | Salli → rahmet dileği; Barik → bereket dileği | Salli → bereket dileği; Barik → rahmet dileği / İkisi de aynı / Hiçbiri |
+| `Q-DKAB-4-0089` | Salli ve Barik dualarıyla ilgili hangisi yanlıştır? | Yalnızca cenaze namazında okunur | Namazın son oturuşunda okunur / Hz. Muhammed ve ailesi için yapılır / Salavat dualarındandır |
+
+### 5. sınıf (38)
+| Soru | Metin | Doğru | Yanlış şıklar |
+|---|---|---|---|
+| `Q-DKAB-5-0002` | Aşağıdakilerden hangisi doğadaki düzene örnek gösterilemez? | Bir oyuncağın yere düşüp kırılması | Mevsimlerin sırayla gelmesi / Suyun buharlaşıp yağmur olması / Bitkilerin ışığa yönelmesi |
+| `Q-DKAB-5-0025` | Rahmân ve Rahîm ile ilgili aşağıdakilerden hangisi yanlıştır? | Rahmân ismi yalnızca yetişkinler için geçerlidir | Besmelede Rahmân ve Rahîm isimleri geçer / Rahîm ismi ahirette inananlara özel ikramı da anlatır / Kur'an'da bu iki isim çoğunlukla birlikte kullanılır |
+| `Q-DKAB-5-0026` | Kerem, okuldan dönerken susayan bir kediye su verdi. Kerem'in bu davranışı hangi düşünceyle ilişkilendirilebilir? | Allah'ın merhametini düşünüp canlılara merhamet göstermek | Kuralları görmezden gelmek / Yalnızca insanlara iyilik etmek / Hiçbir canlıyla ilgilenmemek |
+| `Q-DKAB-5-0042` | Kadîr ve güçle ilgili aşağıdakilerden hangisi yanlıştır? | Allah bazı şeyleri yapmaya gücü yetmez | İnsanın gücü sınırlıdır / Allah'ın gücünün sınırı yoktur / Evrenin var oluşu Allah'ın kudretinin göstergesidir |
+| `Q-DKAB-5-0052` | Allah neden yarattığı hiçbir varlıkla kıyaslanamaz? | Hiçbir şeye muhtaç olmadığı ve dengi bulunmadığı için | Çok büyük göründüğü için / İnsanlar öyle düşündüğü için / Her şey O'na benzediği için |
+| `Q-DKAB-5-0055` | Ali, anne babasının fedakârlıklarına sorumluluklarını yerine getirerek teşekkür ediyor. Namaz hangi yönüyle buna benzer? | Namaz, nimetler için Allah'a teşekkürün bir yoludur | Namaz yalnızca ders çalışmayı sağlar / Namaz yalnızca insanlara teşekkürdür / Namaz hiçbir amaca hizmet etmez |
+| `Q-DKAB-5-0057` | Beş vakit namaz kılan biri gün içinde neyi sık sık yapmış olur? | Allah'ı hatırlamak | Yalnızca spor yapmak / Sadece uyumak / Hiçbir şey yapmamak |
+| `Q-DKAB-5-0062` | Selin sabah uyuyakaldığı için sabah namazını vaktinde kılamadı. Ne yapmalıdır? | İlk fırsatta kaza etmeli (kılmalı) | Hiç kılmamalı / Yalnızca nafile kılmalı / Bir daha asla namaz kılmamalı |
+| `Q-DKAB-5-0068` | Aşağıdakilerden hangisi abdestin farzlarından değildir? | Dişleri fırçalamak | Yüzü yıkamak / Başı mesh etmek / Ayakları topuklarla birlikte yıkamak |
+| `Q-DKAB-5-0070` | Abdesti bozulan biri neden yeniden abdest almalıdır? | Hadesten taharet namaz için gerekli olduğundan | Abdest hiç gerekmediğinden / Kıble değiştiğinden / Vakit çıktığından |
+| `Q-DKAB-5-0081` | Bir mahallede biri vefat etti. Cenazesi defnedilmeden önce hangi ibadet yapılır? | Cenaze namazı kılınır ve dua edilir | Teravih kılınır / Bayram namazı kılınır / Hiçbir şey yapılmaz |
+| `Q-DKAB-5-0086` | Namaz kılan biri Allah'ın kendisini her zaman gördüğünü hatırladığında ne olur? | Kötülüklerden sakınmaya ve iyilik yapmaya çalışır | Hiçbir şey değişmez / Zamanını boşa harcar / Başkalarını umursamaz |
+| `Q-DKAB-5-0087` | Aşağıdakilerden hangisi namazın kazandırdıklarından değildir? | İnsanları ayırma ve uzaklaştırma | Disiplinli yaşama alışkanlığı / Allah'a şükretme bilinci / Toplumla birliği güçlendirme |
+| `Q-DKAB-5-0089` | Camide aynı safta omuz omuza duran insanlar nasıl bir düşünceyi güçlendirir? | Allah katında eşit olduklarını | Birbirlerinden farklı olduklarını / Kimseyle ilişki kurmamayı / Yalnızca zengin olmayı |
+| `Q-DKAB-5-0094` | Tahiyyat duasında hem Allah'a hem Peygamber'e hem de salih kullara selam edilmesi neyi gösterir? | Duanın hem Allah'la hem insanlarla ilişkide esenlik dilediğini | Duanın yalnızca bir kişiye yönelik olduğunu / Duanın hiçbir anlamı olmadığını / Yalnızca Allah'a selam edildiğini |
+| `Q-DKAB-5-0097` | Kur'an'ın parça parça indirilmesinin amacı nedir? | Hükümlerin daha iyi anlaşılıp özümsenmesi | Daha çabuk unutulması / Yalnızca Arapça bilenlerin okuması / Yazının zor olması |
+| `Q-DKAB-5-0103` | Kur'an'ın özellikleriyle ilgili hangisi yanlıştır? | Aklı kullanmayı yasaklar | İnsanı iyiye yönlendirir / Kötülüklerden sakındırır / Hidayet rehberidir |
+| `Q-DKAB-5-0104` | Deniz, arkadaşına yalan söylemek yerine doğruyu söyledi. Bu davranış Kur'an'ın hangi özelliğinin yansımasıdır? | İyiye ve doğruya yönlendirmesi | Hiçbirinin / Yalnızca kıssaların / Sadece sure sayısının |
+| `Q-DKAB-5-0105` | Aşağıdakilerden hangisi Kur'an'ın açıkladığı konulardan biri değildir? | Bir futbol maçının skoru | İnanç esasları / İbadetler / Ahlaki değerler |
+| `Q-DKAB-5-0109` | Aşağıdakilerden hangisi Kur'an'ın ana konularından biri değildir? | Futbol kuralları | İnanç / İbadet / Ahlak |
+| `Q-DKAB-5-0110` | Bir ayetin ana konusunu belirlemek bize ne sağlar? | Ayetin ne öğrettiğini anlamayı kolaylaştırır | Ayeti ezberlemeyi zorlaştırır / Hiçbir şey / Ayeti değiştirir |
+| `Q-DKAB-5-0118` | Aşağıdakilerden hangisi ibadet sayılmaz? | Hakkı olmayanı almak | Dua etmek / Sadaka vermek / Anne babaya iyilik etmek |
+| `Q-DKAB-5-0119` | Kur'an'da insanın yaratılış amacı olarak ne belirtilir? | Allah'a ibadet etmek | Sadece yarışmak / Sadece eğlenmek / Hiçbir amaç yok |
+| `Q-DKAB-5-0120` | Elif, cuma günü yoksula sadaka verdi. Bu davranış hangi ana konuyla ilgilidir? | İbadet | Kıssa / İnanç / Cüz |
+| `Q-DKAB-5-0123` | Aşağıdakilerden hangisi ahlaki değerdir? | Adalet | Cüz / Ayet / Sure |
+| `Q-DKAB-5-0124` | Mert, arkadaşıyla paylaştığı oyunda haksızlık yapmamaya özen gösterdi. Hangi değeri uyguladı? | Adalet | İbadet / Cüz / Hac |
+| `Q-DKAB-5-0125` | Hangisi yanlıştır? (Konu: Ana Konu: Ahlak) | Kur'an kötülüğü emreder | Kur'an iyilikte yarışmayı emreder / Hz. Peygamber ahlaki değerlere örnek oldu / İslam'ın amacı güzel ahlaktır |
+| `Q-DKAB-5-0126` | Hz. Peygamber'in ahlaki değerleri yaşaması Müslümanlara ne sağlar? | Örnek olur | Hiçbir şey / Zorluk çıkarır / Yalnızca bilgi verir |
+| `Q-DKAB-5-0127` | “Ölçüp tartarken dürüst olun” mesajı hangi konuyla ilgilidir? | Sosyal hayat | Kıssa / İnanç / Cüz |
+| `Q-DKAB-5-0128` | Anne babaya iyilik emri hangi ana konuyla ilgilidir? | Sosyal hayat (aile) | Kıssa / Cüz / Sure |
+| `Q-DKAB-5-0129` | Müminlerin kardeş olduğunu bildiren ayet neyi güçlendirir? | Kardeşlik bilincini | Düşmanlığı / Bireyselliği / Hiçbirini |
+| `Q-DKAB-5-0130` | Sosyal hayat konusuyla ilgili hangisi yanlıştır? | Sosyal hayat Kur'an'ın konusu değildir | Aile ilişkilerinin önemi vurgulanır / Alışverişte dürüstlük önemlidir / Müminlerin kardeş olduğu bildirilir |
+| `Q-DKAB-5-0131` | Bir esnaf müşterisine eksik tartmadı. Bu davranış hangi mesajla uyumludur? | Ölçü ve tartıda dürüst olmak | Hiçbirine / Yalnızca kıssalara / Sadece ibadetlere |
+| `Q-DKAB-5-0134` | Kur'an'da kıssalar neden anlatılır? | İbret almamız için | Eğlenmemiz için / Yalnızca bilgi için / Hiçbiri |
+| `Q-DKAB-5-0135` | Kıssalarla ilgili hangisi yanlıştır? | Kur'an'da hiç yer almaz | İbret verici olaylardır / Peygamberlerle ilgilidir / Ders çıkarmamızı sağlar |
+| `Q-DKAB-5-0136` | Bir öğrenci Hz. Nuh'un gemisinin hikâyesinden sabrı ve inancı öğreniyor. Bu hangi ana konuya girer? | Kıssalar | İbadet / Cüz / Sure |
+| `Q-DKAB-5-0139` | Surede nimet karşısında hangi davranış istenir? | Rabbi için namaz kılmak ve kurban kesmek | Hiçbir şey yapmamak / Sadece beklemek / Nimeti saklamak |
+| `Q-DKAB-5-0141` | Ece sağlıklı olduğu için Allah'a teşekkür edip ihtiyaç sahibine yardım etti. Bu davranış surenin hangi mesajıyla ilişkilidir? | Nimete şükretmek | Nimeti saklamak / Nimeti unutmak / Hiçbiri |
+
+### 6–12. sınıf (29)
+| Soru | Metin | Doğru | Yanlış şıklar |
+|---|---|---|---|
+| `Q25-TPC-6-3-01-02` | Yalanın ilk sonucu aşağıdakilerden hangisidir? | Kişinin yalancı diye tanınması | Hiçbir sonucunun olmaması / Kişinin hemen cezalandırılması / Kişinin toplumdan sürülmesi / Kişinin daha çok arkadaş edinmesi |
+| `Q25-TPC-6-3-02-03` | Merhametin toplumsal etkisi aşağıdakilerden hangisidir? | Kin, kibir, kıskançlık gibi duyguları zayıflatır | Rekabeti artırır / Bu olumsuz duyguları güçlendirir / Yardımlaşmayı azaltır / Toplumsal bağları gevşetir |
+| `Q25-TPC-6-3-03-02` | Nezaket kurallarına uyan kişiler çoğaldıkça toplumda ne olur? | Sevgi ve saygı büyür, huzurlu bir ortam doğar | Rekabet kaçınılmaz olarak artar / Kişisel özgürlükler kısıtlanır / Selamlaşma gereksizleşir / Kurallara ihtiyaç kalmaz |
+| `Q25-TPC-6-5-03-01` | Aşağıdakilerden hangisi dinin edebiyatımıza etkisine örnektir? | Dinî kavramların yazılı edebiyatta ve halk deyişlerinde geçmesi | Dinî kavramların Türkçeyi fakirleştirmesi / Dinin yalnızca mimariyi etkilemesi / Edebiyatın dinden tamamen bağımsız gelişmesi / Edebiyatta hiç dinî kavram bulunmaması |
+| `Q25-TPC-6-5-03-03` | Dinin etkisi hangi edebî alanlarda görülür? | Öykü, roman, deneme ve şiir gibi yazılı türlerde ve sözlü edebiyatta | Yalnızca romanda ve hikâye anlatımında / Yalnızca sözlü edebiyat ürünlerinde / Yalnızca şiir ve mısra yazımında / Edebî türlerin hiçbirinde, hiçbir etkisi yoktur |
+| `Q25-TPC-7-1-03-01` | Bir hadise göre Allah'a ve ahiret gününe iman eden kişiden aşağıdakilerden hangisi beklenmez? | Komşusunu rahatsız etmesi | Misafirine ikram etmesi / Komşusunu rahatsız etmemesi / Misafire güler yüz göstermesi / Ya hayır söylemesi ya da susması |
+| `Q25-TPC-7-1-03-03` | Ahiret ve hesap inancı emaneti geri vermek gibi davranışlara nasıl yansır? | Kişinin emanete sadakat göstermesini destekler | Davranışlara hiç yansımaz / Emaneti geri vermeyi gereksiz kılar / Sadece hesap günü yaklaşınca etkili olur / Yalnızca ibadetlerde etkili olur |
+| `Q25-TPC-7-2-02-03` | Kurban kesimiyle ilgili hangi davranış metindeki kurallara uygundur? | Yetkili kurumların ayırdığı yerlerde temizlik kurallarıyla kesmek | Kesimi sokakta yapıp atıkları bırakmak / Hayvanı uzun süre aç bırakmak / Çevreyi kirletmek / Hayvana eziyet etmek |
+| `Q25-TPC18-8-2-03-01` | Zekât ve sadakanın bireysel faydası aşağıdakilerden hangisidir? | Cimrilikten kurtarıp cömertliğe yöneltir, malın emanet olduğunu hatırlatır | Kişiyi paylaşmaktan uzaklaştırır / Zenginle yoksul arasındaki mesafeyi açar / Kıskançlığı artırır / Mal sevgisini Allah'a kulluğun önüne geçirir |
+| `Q25-TPC18-8-2-03-02` | Zekât ve sadakanın toplumsal faydası aşağıdakilerden hangisidir? | Sevgi ve saygıyı güçlendirir, kıskançlığı azaltır | Rekabeti artırır / Toplumsal bağları zayıflatır / Cimriliği yayar / Yoksulluğu gizler |
+| `Q25-TPC18-8-2-04-04` | Vakıf Guraba Hastanesi ve Darülaceze örnekleri hangi kültüre işaret eder? | İnfak kültürüne | Savaş kültürüne / Müzik kültürüne / Edebiyat kültürüne / Ticaret kültürüne |
+| `Q25-TPC18-8-4-01-03` | Yalan, ikiyüzlülük ve hilenin yaygınlaştığı bir toplumda ne olur? | Güven kaybolur, düzen bozulur | Hiçbir değişiklik olmaz / Güven artar / Düzen güçlenir / Yardımlaşma artar |
+| `Q25-TPC18-8-4-04-03` | Huneyn'de bir kısım Müslümanlar paniğe kapılırken Hz. Peygamber nasıl davranmıştır? | Soğukkanlılığını koruyup düşmanın üstüne yürüyerek cesaret vermiştir | Hiçbir şey yapmamıştır / Geri çekilmelerini emretmiştir / Savaş alanını terk etmiştir / Panik yapanlara kızmıştır |
+| `Q25-TPC-9-1-01-03` | Aşağıdakilerden hangisi evrendeki düzen ve ölçüye örnek olarak gösterilmiştir? | Gece ile gündüzün birbirini izlemesi | Düzenin insan eliyle kurulması / Rastgele değişen gök hareketleri / Canlıların yeryüzünde yaşamasının gereksizliği / Hücrelerdeki dengesizlik |
+| `Q25-TPC-9-2-01-01` | Fıtratı örten etkenler arasında aşağıdakilerden hangisi sayılmaz? | Sağlıklı beslenme | Nefsin istekleri / Yanlış öğretiler / Kibir / Kötü çevre ve alışkanlıklar |
+| `Q25-TPC-9-4-03-03` | Dürüstlük, yardımseverlik ve sabır için hangi ortak söz doğrudur? | Bireysel ve toplumsal hayatta birlikte beklenen niteliklerdir | Ahlak dışı niteliklerdir / Yalnızca bireysel hayatta beklenir / Yalnızca ibadette gerekir / Yalnızca toplumsal hayatta beklenir |
+| `Q25-TPC-10-1-01-03` | Merak insan için metne göre nasıl nitelendirilir? | Yaratılıştan gelen, sormaya ve araştırmaya iten bir özellik | Yalnızca çocuklara özgü bir durum / Zararlı bir eğilim / Yalnızca bilim insanlarına özgü bir özellik / Öğrenmeye engel olan bir tutum |
+| `Q25-TPC-10-3-02-01` | Kur'an hükmedenlerden hangi ilkeyi ister? | Adaletle hükmetmelerini | Hiç hüküm vermemelerini / Kendi çıkarlarını gözetmelerini / Herkese eşit pay vermelerini / Güçlüye öncelik vermelerini |
+| `Q25-TPC-10-3-02-03` | Hz. Peygamber'in adaletiyle ilgili metin ne söyler? | Ömrü boyunca adaletle karar verdi, herkesin hakkına özen gösterdi | Kararlarında adaleti önemsemedi / Yalnızca Müslümanlara adil davrandı / Adaleti başkalarına bıraktı / Adaleti yalnızca savaşta gözetti |
+| `Q25-TPC-10-3-03-01` | İslam kelimesinin sözlük anlamları arasında hangisi yer almaz? | Savaş yapmak | Barış yapmak / Teslim olmak / Kurtuluşa ermek / Güvende olmak |
+| `Q25-TPC-10-3-03-02` | Barış ve adaletin egemen olduğu devirlerde toplumda neler gözlenir? | Huzur artar; bilim ve sanat ilerler | Bilim durur / Toplum huzursuz olur / Yeryüzü bayındırlaşmaz / Sanat gerilemeye başlar |
+| `Q25-TPC-10-4-01-01` | İslam'ın ahlak anlayışına göre insan çevreye nasıl bakmalıdır? | Ölçü ve denge içinde korunması gereken bir emanet olarak | Önemsiz bir unsur olarak / Sahipsiz bir alan olarak / Tüketilecek bir kaynak olarak / Yalnızca kendi çıkarı için bir araç olarak |
+| `Q25-TPC-10-4-03-01` | Sanayinin hammadde talebinin doğal kaynaklar üzerindeki etkisi nedir? | Bu kaynakların hızla azalmasına yol açmıştır | Kaynaklara etkisi yoktur / Kaynakları korumuştur / Yalnızca iklimi iyileştirmiştir / Kaynakları artırmıştır |
+| `Q25-TPC-11-2-03-03` | Din sanatçıya ne sunar? | Konu ve bakış | Üslup zorunluluğu / Hazır eser / Yalnızca para / Sanatı yasaklar |
+| `Q25-TPC-11-3-04-02` | Metne göre çöküşte etkili etkenler arasında hangisi sayılmaz? | Adaletin yaygınlaşması | Adaletsizlik / İsraf / Uyarıları reddetmek / Ahlaki bozulma |
+| `Q25-TPC-11-4-03-02` | Din neden istismara açıktır? | Toplumda güven ve meşruiyet kaynağı olduğu için | Toplumu etkilemediği için / Güven vermediği için / Yalnızca bireyleri ilgilendirdiği için / Yasak olduğu için |
+| `Q25-TPC-11-4-03-03` | Biri size dinî bir bilgi aktarıyorsa bilinçli kullanıcı olarak ne yaparsınız? | Kaynağını sorarım | Hiç sormam / Hemen paylaşırım / Hemen kabul ederim / Yalnızca kişisel kanaate bakarım |
+| `Q25-TPC18-12-1-02-02` | İslam medeniyetinde bilgi için ayırt edici yön aşağıdakilerden hangisidir? | Bilgi Allah'a şükrün ve topluma hizmetin aracı bir sorumluluktur | Bilgi yalnızca ezberdir / Bilgi yalnızca kişisel çıkar içindir / Bilgi yalnızca dinî alanla sınırlıdır / Bilgi sorumluluk taşımaz |
+| `Q25-TPC18-12-4-02-03` | Çalışma ve mal edinme hırsı hakkında ne söylenir? | Kişiyi kulluk sorumluluklarından uzaklaştırmamalıdır | Hiçbir sınırı yoktur, kişi tamamen serbesttir / Dinen tümüyle yasaktır, kişi çalışmamalıdır / Mal edinme hırsı dinen övülür ve teşvik edilir / Kulluk sorumluluklarından önce gelen bir görevdir |
+
+`Q-DKAB-4-0021`, `-4-0059`, `-5-0042`, `-5-0125` şıklarında Allah ve Kur'an hakkında uygunsuz kaçabilecek ifadeler var (“Hiçbir şeye gücü yetmediği”, “Kur'an kötülüğü emreder”); yeniden yazılırken yumuşatılmalı.
+
+## 3. Cevabı ele veren genel kalıplar
+- **En uzun şık doğru:** 723 sorunun 493'ünde doğru cevap tek başına en uzun şık; 237'sinde ikinci en uzundan 1,5 kattan fazla uzun. Hep en uzunu seçen öğrenci soruların üçte ikisini bilir.
+- 162 soruda en az iki yanlış şık “yalnızca, sadece, hiçbir, hiç, asla…” ile kurulmuş, doğru şıkta bu sözcükler yok.
+- **Olayı Sırala:** 14 oyunun 10'unda kartların başında sıra numarası yazıyor (“1 – …, 2 – …”) → sıralamaya gerek kalmıyor: `GM30-TPC-7-4-02`, `GM30-TPC18-4-3-03`, `GM30-TPC18-4-5-01`, `GM58-TPC-5-4-02c`, `-6-4-02`, `-7-4-01`, `-11-5-01`, `GM58-TPC18-8-2-04`, `-12-3-03`, `-12-5-03`.
+- **Eksik Kelime:** şıklar başka türden sözcükler (“Babası o doğmadan önce _____ etmişti: çevre / sabır / şükür / vefat”). 28 oyunda aynı cevap üç ya da daha çok kez geçiyor (`GM30-TPC-7-2-02`: 8 cümlenin 8'i “kurban”; `GM30-TPC-11-1-01`: 7/8 “kader”; `GM30-TPC-6-1-03` 5/5 “ilahi”; `GM30-TPC-6-2-04` 5/5 “iftar”; `GM30-TPC-11-3-01` 5/5 “medeniyet”). Birkaçında cevap cümlenin içinde.
+- **Tabu:** bazı ipuçları kitabı görmeden anlaşılmıyor (“Kitaptaki ‘Pusulamız _____’ etkinliğinde…”, `GM58-DKAB-6-U01`).
+
+## 4. Tek başına anlaşılmayan sorular
+- 20 soruda metnin içinde “(Konu: …)” etiketi görünüyor: `Q-DKAB-4-` 0015, 0018, 0023, 0024, 0029, 0031, 0034, 0036, 0042, 0049, 0050, 0053, 0057, 0072, 0079, 0082, 0085; `Q-DKAB-5-` 0125, 0132, 0133.
+- Yalnız “Hangisi yanlıştır? / Hangi eşleştirme doğrudur?” diyen sorular: 0099, 0101, 0115 (5. sınıf), 0008, 0010 ve yukarıdakilerin çoğu (4. sınıf).
+- 45 soru “metne göre, kitaba göre, tabloya göre…” diyor; test ekranında metin yok.
+- Kartlar: “Dedesinin adı nedir?”, “Duayı bize kim öğretti?”, “Üçüncü ayetin mesajı nedir?”, “Surede nimet karşılığında ne istenir?” — kimin, hangi dua ve sure olduğu yazmıyor.
+- Tablodan otomatik üretilmiş 124 kart yapay okunuyor: “İslam'ın iki temel kaynağı: «Nedir?» için ne söylenir?”, “Budizm: Yaygın olduğu yerler nedir?”. Hicret kartlarının 9'unda cevapta “(Sıra: 1)” notu var.
+- 36 kartın cevabı 220 karakterden uzun; kart için fazla.
+
+## 5. Tekrarlar
+- Aynı soru: `5-0091` = `4-0087`, `5-0108` = `5-0133`. Çok benzer: `5-0018`/`5-0031`, `5-0017`/`5-0035`, `5-0060`/`5-0080`, `5-0116`/`4-0027`, `5-0054`/`4-0029`, `5-0096`/`4-0034`.
+- 8 kart sorusu iki kez var (ör. `4-0010`/`4-0100` Salavat nedir?, `5-0124`/`5-0151` Kıssa nedir?). Farklı sınıflarda olanlar kalabilir.
+- Aynı içerik iki oyunda: Âmentü sırası ve namazın kılınışı hem “Sıralama” hem “Olayı Sırala”.
+
+## Düzeltme kuralları
+1. Yanlış şıklar aynı konudan, akla yakın ve benzer uzunlukta olsun; “hiçbiri / hiçbir şey” ve konu dışı şık olmasın.
+2. Gruplandırma ve eşleştirmede her kart yalnız bir kutuya uysun; birden çoğuna uyuyorsa kart değiştirilsin ya da oyun hepsini doğru saysın. Soru tek başına okununca anlaşılsın; “(Konu: …)” ve “metne göre” olmasın.
+3. Yalnız konunun kendi anlatımına dayan; kaynakta olmayan bilgi ekleme.
+4. Soru, kart, oyun kimlikleri ve doğru cevabın kaydı değişmesin (öğrenci sonuçları korunur). Tekrarlar silinmez, farklılaştırılır.
+5. Yeni metinler uygulamaya girmeden kullanıcıya gösterilsin.
+6. Derlemeye denetim ekle: şık uzunluğu oranı, “I/İ” hatası, “Hz.” ile kesik cümle, “(Konu:”, “editör”, numaralı sıralama kartı, aynı oyunda yinelenen ipucu.

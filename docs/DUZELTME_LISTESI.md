@@ -26,8 +26,15 @@ Android WebView, telefonun **yazı boyutu** ayarını kendiliğinden uygular (`A
      - 8. sınıf Kader İnancı: ÖRNEK ← “Yer çekiminin bulunması…”
    - **Doğru ama çok kısa/zayıf (13):** NAMAZ ← “Kılınır”, ZEKAT ← “Verilir” (4. ve 5. sınıf), ORUÇ ← “Tutulur” (4), TUTULUR ← “Oruç nasıl yapılır?” (5), KISSALAR, İNANÇ ← “İman esasları” (5), ZEBUR/İNCİL/TEVRAT ← yalnız peygamber adı (6), SEMBOLLER (7), ÇALIŞMAMAK (8).
    - **KAYNAĞI, KENDİSİ, ÖRNEK, GENÇLİK, DÜŞÜNDÜRÜR, ÇALIŞMAMAK** gibi kavram olmayan sözcükler yerine aynı ünitenin gerçek kavramları konmalı.
-   - Aynı kaynaktan gelen **Kavram Köprüsü (eşleştirme)** oyunlarında da belirsiz çiftler var: ünite geneli oyunlarda bağlamı kaybolmuş sıra numaraları (“6 — Kuba” 7. sınıf U04, “4 — Şahitlik” 5. sınıf U02), “Kubbe — Dışarıda”, “Mihrap — İçeride”, “Medine — Hicret”, “Kader — Takdir”. Yalnız tek kelimelik çiftler süzüldü; eşleştirmenin tamamı ve quiz/çark/tabu/eksik/hata/eleme/olay oyunları **okunmadı** — düzeltme sırasında hepsi okunmalı.
+   - Aynı kaynaktan gelen **Kavram Köprüsü (eşleştirme)** oyunlarında da belirsiz çiftler var: ünite geneli oyunlarda bağlamı kaybolmuş sıra numaraları (“6 — Kuba” 7. sınıf U04, “4 — Şahitlik” 5. sınıf U02), “Kubbe — Dışarıda”, “Mihrap — İçeride”, “Medine — Hicret”, “Kader — Takdir”. Tam liste: `docs/duzeltme/SORU_INCELEME.md`.
    - Kural: yeni ipucu konunun kendi anlatımına dayanmalı (kaynakta olmayan bilgi yok), tek cevabı olmalı, cevabı içermemeli, tek başına okununca anlaşılmalı. Oyun kimlikleri ve `dk2.gscore` değişmez. Derlemeye denetim ekle (en az üç sözcük, cevabı içermez, aynı oyunda aynı ipucu iki kez geçmez).
+
+9. **Çok basit, belirsiz ya da hatalı sorular** (kullanıcı: “böyle çok basit düzeyde sorular varsa incele, not et”). 723 soru, 672 kart ve oyunların kendi içerikleri okundu; ayrıntı ve kimlikler **`docs/duzeltme/SORU_INCELEME.md`**. Özet, öncelik sırasıyla:
+   - **Yanlış/bozuk:** `Q25-TPC-5-4-03-04` anlamı ters (“yalnız hissetmemizi”); Ben Kimim 8. sınıf Hz. Şuayb ipucu ters okunuyor; `GM28-TPC-5-5-02-grup` üç aynı kart, çözülemez; Eksik Kelime'de 19 cümlede “Iftar, Imsak…” yazımı, 7 yarım cümle; birkaç yazım hatası ve kartta editör notu.
+   - **Doğru cevabı yanlış sayan oyun** (kullanıcı bildirdi): 4. sınıf Sevgi ve Saygı gruplandırmasında “Yardımlaşırız” yalnız Komşu kutusunda kabul ediliyor; aile ve arkadaş için de doğru. Benzeri 3 oyunda daha var.
+   - **Çok kolay 93 soru** (en çok eski 4. ve 5. sınıf soruları; ör. “Kur'an'ın açıkladığı konulardan değildir → Bir futbol maçının skoru”).
+   - **Ele veren kalıplar:** 493/723 soruda doğru şık en uzun şık; Olayı Sırala'nın 10/14 oyununda sıra numarası kartta yazılı; Eksik Kelime'de şıklar alakasız, 28 oyunda aynı cevap tekrarlanıyor.
+   - **Tek başına anlaşılmayan:** 20 soruda “(Konu: …)” etiketi, 45 soruda “metne/kitaba göre”; 124 kart tablo başlığı gibi yazılmış.
 
 ## Düzeltirken
 - Yazı boyutunu uygulamada kilitlemek (`setTextZoom(100)`) hepsini gizler ama büyük yazıya ihtiyacı olanı zorlar; önce yerleşimi düzelt, gerekirse üst sınır (ör. %130) koy — kullanıcıya sor.
