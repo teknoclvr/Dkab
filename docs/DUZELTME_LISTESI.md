@@ -46,6 +46,15 @@ Android WebView, telefonun **yazı boyutu** ayarını kendiliğinden uygular (`A
    - Büyük yazıda ipucu + tahmin satırları ekranı dolduruyor, harf tuşları aşağıda kalıyor.
    - Metnin yarıda kesildiği başka yerler: Ben Kimim (5) ve Eksik Kelime (7) “Hz.”de kesik (9. madde); Kavram Haritası/Bağlantılar konu önizlemesi 220 harfte kesik (kodda görüldü, ekranda denenmedi). Arama sonuçlarındaki “…” önizlemedir, dokununca tamamı açılır.
 
+11. **Diğer oyunların soruları** (Hatayı Bul, Kütüphane, Sınıf Dünyaları, Zamanın İzinde, Harf Halkası, Beni Bul!, Gizli Bilgin, Gizemli Şahsiyet, Kelimeyi Anlat Bakalım, Zirve Yarışı, Bilgi Arenası, Merak Köşesi) — ayrıntı `docs/duzeltme/SORU_INCELEME.md` 6. bölüm. Önce şunlar:
+   - Zamanın İzinde 4. sınıf: “4–6 yaş” ekranda “6 yaş”, “6–8 yaş” ekranda “8 yaş” yazıyor (kod hatası, ekranda görüldü).
+   - Harf Halkası: üç soruda ipucu yeri boş (6 ve 9 “meal”, 10 “tefsir”; ekranda görüldü); ipuçları kelimeyi tanımlamıyor.
+   - Kütüphane: rafı “1, 2, 3, 4” olan ya da iki cevabı doğru olan bulmacalar.
+   - Sınıf Dünyaları ve Zamanın İzinde: öğrenciye “kitapla teyit edilmelidir”, “Kaynak: … PDF s.” görünüyor (ekranda görüldü).
+   - Hatayı Bul: yanlış kart cümle uyumundan belli oluyor.
+   - Gizemli Şahsiyet'te toplam 7 kişi var; 4. sınıfta hiç zor soru yok.
+   - Merak Köşesi: MK-234 ve MK-G03'ün cevabı virgülle, yarım bitiyor.
+
 ## Düzeltirken
 - Yazı boyutunu uygulamada kilitlemek (`setTextZoom(100)`) hepsini gizler ama büyük yazıya ihtiyacı olanı zorlar; önce yerleşimi düzelt, gerekirse üst sınır (ör. %130) koy — kullanıcıya sor.
 - Denetim: `python3 tests/buyuk_yazi/yap.py` → `node tests/buyuk_yazi/dene.js 1.6 411` (benzetim; gerçek cihaz değil). 360 ve 411 px, 1 / 1,3 / 1,6 / 1,8 kat.

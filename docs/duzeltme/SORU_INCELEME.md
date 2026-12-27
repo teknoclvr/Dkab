@@ -5,7 +5,7 @@ Kayıt: 27 Aralık 2026 · Sürüm V62.22 · **Hiçbiri henüz düzeltilmedi.** 
 Kullanıcı isteği: “Böyle çok basit düzeyde sorular varsa bir incele, bak. Not et.”
 
 **Okunan:** 723 sorunun, 672 bilgi kartının ve eşleştirme, gruplandırma, sıralama, Olayı Sırala, Tabu, Eksik Kelime, Ben Kimim içeriklerinin hepsi. Quiz ve Eleme aynı 723 soruyu, Çark Çevirme bilgi kartlarını kullanır; oradaki düzeltme bu oyunlara da geçer.
-**Tek tek okunmayan:** Hatayı Bul turları (kartlardan kurulu; birkaç örneğe bakıldı), Kütüphane, Zamanın İzinde, Sınıf Dünyaları, Zirve Yarışı ve Harf Halkası'nın kendi kurduğu sorular, Merak Köşesi.
+**Sonradan okunan (6. bölüm):** Hatayı Bul (46 oyun, 104 tur), Kütüphane (45 bölüm), Sınıf Dünyaları, Zamanın İzinde (10 bölüm), Harf Halkası (660 ipucu), Gizemli Şahsiyet, Kelimeyi Anlat Bakalım, Merak Köşesi (246). Bilgi Arenası ile Zirve Yarışı aynı 723 soruyu kullanır; bunların yalnız başlık ve zorluk dağılımına bakıldı. Beni Bul! ve Gizli Bilgin, Harf Halkası ile aynı kavram havuzundan kurulur; bunlarda kelime ve ipucu listesine bakıldı. Kütüphane ve Sınıf Dünyaları okuma notlarının tamamı tek tek okunmadı, üretim ifadeleri tarandı.
 “Çok kolay” ayrımı elle ve göz kararıdır; öğretmen onayı gerekir. Sayılar betikle çıkarıldı.
 
 ## 1. Yanlış ya da bozuk olanlar (önce bunlar)
@@ -176,6 +176,63 @@ Yanlış şıklar konu dışı, saçma ya da “hiçbir şey” türünden; konu
 - 8 kart sorusu iki kez var (ör. `4-0010`/`4-0100` Salavat nedir?, `5-0124`/`5-0151` Kıssa nedir?). Farklı sınıflarda olanlar kalabilir.
 - Aynı içerik iki oyunda: Âmentü sırası ve namazın kılınışı hem “Sıralama” hem “Olayı Sırala”.
 
+## 6. Diğer oyunlar
+
+Tarayıcıda çalıştırılarak doğrulananlar “(ekranda görüldü)” diye işaretli; gerçek telefonda denenmedi. Ötekiler içerik okunarak bulundu.
+
+### 6.1 Önce bunlar (yanlış ya da çözülemeyen)
+- **Zamanın İzinde · 4. sınıf, yaş aralığı yanlış** (ekranda görüldü): “4–6 yaş – Annesi Âmine” → “**6 yaş** – Annesi Âmine”, “6–8 yaş – Dedesi” → “**8 yaş** – Dedesi”. Veri doğru (`GM30-TPC18-4-4-01-olay`); oyun baştaki sıra numarasını silerken “4–”yi de siliyor (`temiz`: `/^\s*\d+\s*[–-]\s*/`). Aynı kural Sınıf Dünyaları'ndaki sıralama bulmacasında da var; Bilgi Laboratuvarı'na da bakılacak.
+- **Harf Halkası · soru yerinde boşluk** (ekranda görüldü): 6. sınıf “meal”, 9. sınıf “meal”, 10. sınıf “tefsir”. İpucu üretim notundan seçilmiş, ekrandaki süzgeç de notu silince soru boş kalıyor.
+- **Kütüphane · rafı “1, 2, 3, 4” olan bulmacalar:** `4-2018-U05` (abdest: “Yıkanır → 1”, “Üç kez yıkanır → 3”; mühürde “8 ↔ Boyun”), `4-2018-U02` (Âmentü), `4-2018-U03` (Fâtiha). Ezber numara; konu bilgisiyle çözülmez.
+- **Kütüphane · iki cevabı doğru olanlar:** `5-2026-U05` “İçeride → Mihrap” (minber ve vaaz kürsüsü de içeride); `8-2018-U05` “Nedir?” ile “Kur'an”ın cevabı aynı, “Rolü / Örnek”in neyin olduğu belli değil; `8-2018-U02` “Gönüllü → İnfak” (sadaka da gönüllü); `7-2026-U02` “Vakfe” ile “Arafat vakfesi” ayrı ayrı; `7-2026-U03` “Tasavvufî” ile “Tasavvufî yorum”, bir de “Sonraki konuda işlenir → Tasavvufî”; `8-2018-U01` “Kader” ile “İlişkili sözcükler”; `4-2018-U04` “Annesi Âmine” iki rafa uyuyor.
+- **Zamanın İzinde · sırası belirsiz:** `GM58-TPC18-8-2-04-zaman` (“Medyen halkının sorunu” ile “Tevhitten sapma ve ticarette hile” aynı şey), `GM58-TPC-6-4-02` (“Sütanneler” ile “Halime'nin yanında geçen yıllar”), `GM58-TPC18-12-5-03` ve `GM58-TPC18-12-3-03` (tarih yok; Lao-Tzu – Buda sırası kaynakla denetlenmeli).
+- **Hatayı Bul · “yanlış” denen kart da doğru sayılabilir:** `GM30-TPC18-4-3-01-hata` 1. tur (“Dinin amaçlarından biri → Doğruluk, sabır, sevgi…”). Sınırda: `GM30-TPC18-4-3-02`, `GM30-TPC18-4-5-01`, `GM30-TPC-9-2-02`. `GM30-TPC-5-1-03-hata` 1. turda iki kartta aynı cevap var.
+
+### 6.2 Öğrenciye üretim notu görünüyor
+- **Sınıf Dünyaları** (ekranda görüldü, 4. sınıf 4. bölge 1. not): “(Çevrenin sosyal ve dinî özellikleri kitapla teyit edilmelidir.)” ve “Kaynak: 4. sınıf ders kitabı, PDF s.87–93 · kitapla doğrulandı”. Benzer notlar başka sınıflarda da var: “…editörce genişletilmeli”, “kitabın okunamayan sayfaları…”, “güncel kaynaktan doğrulanmalıdır” (7, 8, 9, 10, 11, 12. sınıf). Kütüphane aynı notları kullanıyor; oyun ekranında ayrıca bakılacak.
+- **Zamanın İzinde** (ekranda görüldü): giriş ekranında ve her görevde “Kaynak: …”, “otomatik kaynak denetimini geçti”, “Kazanımlar (4)”.
+- V62.18 kuralına aykırı; süzgeç (`V62.Kaynak`) oyun ekranlarına da uygulanmalı, notlar soru kurulmadan **önce** ayıklanmalı (yoksa Harf Halkası'ndaki gibi boş soru çıkar).
+- Başlıkta büyük harf hatası (ekranda görüldü): “Hz. Muhammed'**İ** Tanıyalım bölgesine hoş geldin”.
+
+### 6.3 Hatayı Bul: konu bilmeden bulunuyor
+- Yanlış kart, başka kartın cevabı yapıştırılarak kurulmuş; çoğunda cevap soruya dil olarak bile uymuyor: “Namaz hangi şartlardan biridir? → Tutulur.”, “Düzenli bir eser bize ne düşündürür? → Hayır; kâinat Allah'ın eseridir.”, “Babasının adı nedir? → 6 yaşında annesini, 8 yaşında dedesini.”, “Beş temel değer nelerdir? → Hayır, sınırlıdır…”. 4, 5, 7, 9, 10, 11 ve 12. sınıfta yaygın.
+- Aynı soru birkaç turda yine yanlış kart oluyor (`GM30-TPC18-4-1-01-hata`da “Selam kelimesi…” üç kez).
+- Yapay soru kalıpları: “Budizm: Yaygın olduğu yerler nedir?”, “Mekke'nin durumu: alan alan”, “(Sıra: 7)”.
+- **Örnek alınacak iyi turlar:** `GM30-TPC18-12-1-03-hata` (kurum–görev), `GM58-DKAB-5-U05-hata` (şadırvan–minare). Yanlış cevap aynı türden ve inandırıcı.
+
+### 6.4 Harf Halkası (660 ipucu)
+- **İpucu kelimeyi anlatmıyor, kitaptan boşluklu bir cümle.** Birçok kelime uyar ama yalnız biri kabul edilir: “Müşrikler 624'te _____”, “Yaşadığın şehirde bir _____”, “Sevap, günah, _____, haram”, “Kutsal metinler ve _____ler”, “Ahlakın kaynakları ve _____i”, “Akraba, yoksul, yolcu ve _____”. 45 harften kısa 43 ipucunun çoğu böyle.
+- **Boşluk başka kelimenin içine denk gelmiş, cümle anlamsız:** say (“_____ısız varlık”), hat (“Hz. _____ice”), kul (“_____lanmıyor musunuz”), şan (“_____s gibi”), adale (“_____t”), alak (“_____a”), veri (“_____len”), vefa (“_____tından sonra”), şeref (“_____e”), politik, bağış, hüküm, sure, hak, ilim, evren, itibar.
+- 15 ipucunda üretim ifadesi var (editör, okunamayan sayfa, künye, numaralı liste); üçü boş görünüyor (6.1).
+- Yazımı zor, harfi harfine istenen cevaplar: Ahd-i Atik, Kitab-ı Mukaddes, Divan-ı Hikmet, marifetullah, insanıkâmil, sılayırahim.
+- Cümle “Hz.” kısaltmasında kesilmiş: “Peygamber hayatı boyunca…”, “…arkadaşı Hz.”.
+- Sınıfta o harfle kelime yoksa üst sınıftan geliyor (4. sınıfa 8 ve 11. sınıf kelimesi). Medine, Mekke, Hicret her sınıfta aynı.
+- **Çözüm:** her kelime için elle yazılmış kısa tanım (“Mekke'den Medine'ye yapılan göç”) + yakın yazımları kabul etmek.
+
+### 6.5 Beni Bul!, Gizli Bilgin, Gizemli Şahsiyet, Kelimeyi Anlat Bakalım
+- **Beni Bul!** Harf Halkası ile aynı cümleleri kullanır; aynı sorunlar. 440 kelimenin 299'unda yalnız bir anlamlı ipucu var, kalanı harf sayısı ve ilk harf.
+- **Gizli Bilgin** (444 kelime): tek başına anlatılması/bulunması zor ya da ders kavramı olmayan kelimeler: Adale, Atık, Bağlam, Esas, Konum, Metot, Nakit, Politik, Rol, Say, Somut, Unsur, Veri, Zat, Maksat, Mazeret, Körfez, Klasik. İlahi/İlahî, Sahabe/Sahabi ayrı ayrı.
+- **Gizemli Şahsiyet:** bütün sınıflar için toplam **7 kişi**; çok çabuk tekrara düşer. Hz. Muhammed cevap olarak “Hz.”siz yazılıyor; melek olan Cebrail “şahsiyet” diye soruluyor; ipuçları “Hz.”de kesiliyor.
+- **Kelimeyi Anlat Bakalım** (45 kart): yasak kelimeler kelimenin anlatımıyla ilgili değil (oruç → vahiy, iffet; hicret → Tevrat, Ahd-i Atik; peygamber → selam). “Göç” yasak değilse hicret hemen anlatılır. “Peygamber” ve “ilahi” iki kez; 7. sınıfa kart yok.
+
+### 6.6 Kütüphane ve Sınıf Dünyaları: çok kolay ya da karışık
+- **Herkese uyan eşleştirme** (kullanıcının “komşuya yardım” örneği): `4-2018-U03` (öğretmen / anne baba / arkadaş / komşu ↔ “Güler yüz…”, “Rahatsız etmeyiz”), `5-2026-U04` (Nuh “azim ve kararlılık” / İbrahim “cesaret ve kararlılık”), `6-2026-U04` (“güvenilir ve adil” / “doğruluk ve güvenilirlik”), `5-2026-U02` (Cuma / Bayram / Teravih: “camide cemaatle”).
+- **Yazıt:** üç boşluğun cevabı aynı (`6-2026-U01` 3 ilahi, `6-2026-U03` 3 vatan, `11-2026-U01` 3 kader); yanlış seçenekler ilgisiz (sosyal medya, hukuk); cümle “Hz.”de kesik; seçeneklerde “Inkâr, Insan, Irade” (İ yerine I).
+- **Şifreli kapı (kadran)** 723 sorudan alınıyor. Kullandığı 135 sorunun 14'ü “çok kolay”, 4'ü “yanlış/bozuk” listesinde: `Q25-TPC-11-4-03-01`, `Q25-TPC-5-5-01-02`, `Q25-TPC18-8-4-05-01`, `Q25-TPC18-8-5-03-03`.
+- **Sınıf Dünyaları:** karakter hep ünitenin ilk iki sorusunu soruyor (her oynayışta aynı). 9–12'de “kanıt” eşleştirmesi, sorudaki kelime cevapta geçtiği için okumadan çözülüyor (“İslam ile iman arasındaki fark ↔ İslam'ın şartları…”).
+
+### 6.7 Zirve Yarışı ve Bilgi Arenası
+- **Zor soru yok denecek kadar az:** 723 sorunun 262'si kolay, 407'si orta, 54'ü zor. 4. sınıfta hiç zor soru yok, 9. sınıfta 3. Üst basamaklar orta sorularla doluyor. “Çok kolay” listesindeki 93 sorunun 32'si “orta” etiketli; zorluk etiketleri yeniden verilmeli.
+- **Bilgi Arenası başlıkları karışık:** “Kur'an” başlığında kurban, oruç ve hac soruları; “Kavram”da Budizm, Yahudilik, çevre ve teknoloji; “İnanç”ta yeni dinî hareketler; “Tarih”te din–bilim–felsefe. Başlık, konu adındaki kelimeden seçiliyor; konuya elle atanmalı.
+
+### 6.8 Merak Köşesi (246 soru; içerik genel olarak iyi)
+- **Cevap yarım ya da bozuk:** MK-234 (“…bu çaba tefsir,” diye bitiyor), MK-G03 (“sığınırım,” diye bitiyor), MK-131 (sonunda ilgisiz “bu işarete durak denir”), MK-213 (“İkincisi…” ile başlıyor, üç boyutun biri yazılı), MK-194 (cevabın içinde soru var).
+- **Cevap soruyu tam karşılamıyor:** MK-222 (TİKA hangi amaçla: yalnız yıl), MK-085 (geleneklerde neden dinî öge var: yalnız “bulunur” diyor), MK-053, MK-086 (“Kitaptaki giriş etkinliği… bulunmasını ister”).
+- **Cevap ortadan başlıyor** (“Bu…”, “Yani…”, “Böylece…”, “Ne var ki…”, “Üstelik…”): MK-002, 049, 053, 056, 067, 087, 135, 140, 149, 164, 165, 186, 192, 205, 209, 216, 221, 228, 231, 233, 238, 239, 246.
+- **“Kitaba göre”** ifadesi kalmış: MK-044, 103, 107.
+- **Küçük harfle başlayan cevap:** 13 soru (MK-037, 114, 130, 137, 146, 153, 178, 187, 204, 215, 235, 242, 244).
+- **“Yalnızca … mı?” kalıbı** 16 soruda; cevabı hep “hayır”, merak uyandırmıyor.
+
 ## Düzeltme kuralları
 1. Yanlış şıklar aynı konudan, akla yakın ve benzer uzunlukta olsun; “hiçbiri / hiçbir şey” ve konu dışı şık olmasın.
 2. Gruplandırma ve eşleştirmede her kart yalnız bir kutuya uysun; birden çoğuna uyuyorsa kart değiştirilsin ya da oyun hepsini doğru saysın. Soru tek başına okununca anlaşılsın; “(Konu: …)” ve “metne göre” olmasın.
@@ -183,3 +240,5 @@ Yanlış şıklar konu dışı, saçma ya da “hiçbir şey” türünden; konu
 4. Soru, kart, oyun kimlikleri ve doğru cevabın kaydı değişmesin (öğrenci sonuçları korunur). Tekrarlar silinmez, farklılaştırılır.
 5. Yeni metinler uygulamaya girmeden kullanıcıya gösterilsin.
 6. Derlemeye denetim ekle: şık uzunluğu oranı, “I/İ” hatası, “Hz.” ile kesik cümle, “(Konu:”, “editör”, numaralı sıralama kartı, aynı oyunda yinelenen ipucu.
+7. Oyun ipucu ve eşleştirmesi kitap cümlesinden otomatik kesilmez; tanım elle yazılır, kaynağa uygunluğu denetlenir.
+8. Üretim notu (“editör…”, “doğrulanmalı”, “okunamayan”) içeren cümle hiçbir oyunun havuzuna girmez.
