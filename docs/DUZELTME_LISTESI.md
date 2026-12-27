@@ -55,6 +55,14 @@ Android WebView, telefonun **yazı boyutu** ayarını kendiliğinden uygular (`A
    - Gizemli Şahsiyet'te toplam 7 kişi var; 4. sınıfta hiç zor soru yok.
    - Merak Köşesi: MK-234 ve MK-G03'ün cevabı virgülle, yarım bitiyor.
 
+12. **Okuma notları ve ders metniyle karşılaştırma** (kullanıcı: “ders notlarından bağımsız inceleme”). 447 okuma notu tek tek okundu; soru, kart ve eşleştirmeler ders metniyle karşılaştırıldı — ayrıntı `docs/duzeltme/SORU_INCELEME.md` 7. bölüm. Okuma notları dersin kendi paragrafları olduğu için **önce ders düzeltilmeli.** Özet:
+   - Kütüphane ve Sınıf Dünyaları notlarında 18 tablonun yalnız ilk 3 satırı çıkıyor (“Dört büyük ilahi kitap” notunda Kur'an-ı Kerim yok).
+   - Ders ekranında üretim notu kalmış (ekranda görüldü): 54 konunun Kodlama sekmesinde “kodlama gerekmiyor”, 15 konuda “doğrulanmalıdır / teyit edilmelidir / eklenmelidir”.
+   - `TPC-6-3-02` merhamet ile şefkati iki yerde farklı anlatıyor; birkaç bilgi (Nepal, Hindistan nüfusu, oruç kazası) öğretmen denetimi istiyor.
+   - 18 konuda kitaptaki etkinliği anlatan, kitabı görmeyene anlamsız paragraf var.
+   - “Yardımlaşma” bulgusunu ders de doğruluyor: kardeşler için de yazıyor.
+   - İpuçlarını yazarken kullanılacak ders tanımları: `docs/duzeltme/TANIM_KAYNAKLARI.md`.
+
 ## Düzeltirken
 - Yazı boyutunu uygulamada kilitlemek (`setTextZoom(100)`) hepsini gizler ama büyük yazıya ihtiyacı olanı zorlar; önce yerleşimi düzelt, gerekirse üst sınır (ör. %130) koy — kullanıcıya sor.
 - Denetim: `python3 tests/buyuk_yazi/yap.py` → `node tests/buyuk_yazi/dene.js 1.6 411` (benzetim; gerçek cihaz değil). 360 ve 411 px, 1 / 1,3 / 1,6 / 1,8 kat.

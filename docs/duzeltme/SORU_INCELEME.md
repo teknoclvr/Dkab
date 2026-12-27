@@ -5,7 +5,7 @@ Kayıt: 27 Aralık 2026 · Sürüm V62.22 · **Hiçbiri henüz düzeltilmedi.** 
 Kullanıcı isteği: “Böyle çok basit düzeyde sorular varsa bir incele, bak. Not et.”
 
 **Okunan:** 723 sorunun, 672 bilgi kartının ve eşleştirme, gruplandırma, sıralama, Olayı Sırala, Tabu, Eksik Kelime, Ben Kimim içeriklerinin hepsi. Quiz ve Eleme aynı 723 soruyu, Çark Çevirme bilgi kartlarını kullanır; oradaki düzeltme bu oyunlara da geçer.
-**Sonradan okunan (6. bölüm):** Hatayı Bul (46 oyun, 104 tur), Kütüphane (45 bölüm), Sınıf Dünyaları, Zamanın İzinde (10 bölüm), Harf Halkası (660 ipucu), Gizemli Şahsiyet, Kelimeyi Anlat Bakalım, Merak Köşesi (246). Bilgi Arenası ile Zirve Yarışı aynı 723 soruyu kullanır; bunların yalnız başlık ve zorluk dağılımına bakıldı. Beni Bul! ve Gizli Bilgin, Harf Halkası ile aynı kavram havuzundan kurulur; bunlarda kelime ve ipucu listesine bakıldı. Kütüphane ve Sınıf Dünyaları okuma notlarının tamamı tek tek okunmadı, üretim ifadeleri tarandı.
+**Sonradan okunan (6. bölüm):** Hatayı Bul (46 oyun, 104 tur), Kütüphane (45 bölüm), Sınıf Dünyaları, Zamanın İzinde (10 bölüm), Harf Halkası (660 ipucu), Gizemli Şahsiyet, Kelimeyi Anlat Bakalım, Merak Köşesi (246). Bilgi Arenası ile Zirve Yarışı aynı 723 soruyu kullanır; bunların yalnız başlık ve zorluk dağılımına bakıldı. Beni Bul! ve Gizli Bilgin, Harf Halkası ile aynı kavram havuzundan kurulur; bunlarda kelime ve ipucu listesine bakıldı. Kütüphane ve Sınıf Dünyaları okuma notlarının 447'si de sonradan tek tek okundu (7. bölüm).
 “Çok kolay” ayrımı elle ve göz kararıdır; öğretmen onayı gerekir. Sayılar betikle çıkarıldı.
 
 ## 1. Yanlış ya da bozuk olanlar (önce bunlar)
@@ -233,6 +233,70 @@ Tarayıcıda çalıştırılarak doğrulananlar “(ekranda görüldü)” diye 
 - **Küçük harfle başlayan cevap:** 13 soru (MK-037, 114, 130, 137, 146, 153, 178, 187, 204, 215, 235, 242, 244).
 - **“Yalnızca … mı?” kalıbı** 16 soruda; cevabı hep “hayır”, merak uyandırmıyor.
 
+## 7. Okuma notları ve ders anlatımıyla karşılaştırma
+
+Kullanıcı isteği: “Okumadığın okuma notlarını da tek tek incele… bunu ve diğerlerini incelerken ders notlarından bağımsız inceleme, onlara bağlantılı kalarak incele.”
+
+**Nasıl yapıldı**
+- Kütüphane ve Sınıf Dünyaları'ndaki 447 farklı okuma notunun hepsi tek tek okundu.
+- 723 soru ve 672 kart, kendi konusunun ders metniyle betikle karşılaştırıldı. Dersle zayıf eşleşen ya da yanlış şıkkı da derste geçen 157 soru ile dersle zayıf eşleşen 49 kart elle ders cümlesinin yanında okundu. Ötekiler bu karşılaştırmada yalnız betikten geçti (içerikleri 1–6. bölümler için okunmuştu).
+- Eşleştirme ve gruplandırmaların her çifti için “ders bu cevabı başka seçenek için de söylüyor mu?” diye arandı, çıkanlar elle okundu.
+- 190 konunun ders sekmeleri iki modda tarayıcıda açılıp üretim notu arandı. Gerçek telefonda denenmedi.
+
+**Sonuç:** okuma notları ayrı bir içerik değil: 447'nin 363'ü ders anlatımının paragrafı, 84'ü aynı konunun Karıştırılanlar, Tablo ve Kodlama bölümünden. Yani nottaki sorun **ders ekranında da** var; düzeltme derste yapılınca oyun da düzelir. Soruların doğru cevaplarında dersle çelişen bulunmadı.
+
+### 7.1 Önce bunlar
+- **Notta tablo eksik gösteriliyor:** oyun, tablonun yalnız **ilk 3 satırını** alıyor (kod: `tools/v46/v460_kutuphane.js`, `slice(0, 3)`), kalanı haber vermeden atıyor. 18 tablo:
+  - “Dört büyük ilahi kitap” → **Kur'an-ı Kerim yok** (`TPC-6-1-03`)
+  - “İslam'ın beş şartı” → 3'ü (`TPC18-4-2-02`) · “Beş temel ibadet” → 3'ü (`TPC-9-3-02`)
+  - “Dört kıssadan dört hisse” → Hz. İsa yok (`TPC-5-4-03`) · “Kur'an'ın ana konuları” → 5'in 3'ü (`TPC-5-3-03`)
+  - “Abdestin alınış sırası” → 9 adımın 3'ü (`TPC18-4-5-01`) · “Fâtiha'nın mesajları” → 7'nin 3'ü (`TPC18-4-3-03`)
+  - “Caminin bölümleri” → 7'nin 3'ü (`TPC-5-5-02`) · “Eğitim kurumları” → 10'un 3'ü (`TPC18-12-1-03`)
+  - Ötekiler: `TPC-5-2-05`, `TPC-6-4-03`, `TPC-7-2-01`, `TPC-7-4-03`, `TPC18-4-1-02`, `TPC18-4-2-04`, `TPC18-4-4-03`, `TPC18-8-1-01`, `TPC18-8-2-02`.
+  - Tablo ayrıca “Durum: … · Söylenen söz: … | Durum: …” diye tek satır okunuyor; gerçek tablo ya da alt alta satır olmalı.
+- **Ders merhamet ile şefkati iki farklı anlatıyor** (`TPC-6-3-02`): anlatım ve Kodlama “merhamet acımadır, kalpte başlar; şefkat yaklaşmaktır, ele geçer”, Karıştırılanlar “merhamet acıyı azaltma **çabasıdır**; şefkat onu besleyen sevgi” diyor. `Q25-TPC-6-3-02-01`'in yanlış şıkkı bu yüzden tartışmalı. Önce ders tek tanıma indirilmeli.
+- **Sünnet ile nafile:** 5. sınıf dersi “nafile namazlara sünnet namaz da denir” (`TPC-5-2-01a`), 9. sınıf dersi ikisini ayrı sayıyor (`TPC-9-3-02`). Yanlış olmayabilir; öğretmen bakmalı.
+- **Kaynakla denetlenecek bilgiler** (benim kararım değil, öğretmen onayı gerek): `TPC18-12-5-01` “Hindistan dünyanın ikinci kalabalık ülkesi”, “Hinduizmi resmî din kabul eden tek ülke Nepal” (ikisi de eskimiş görünüyor); Arilerin geldiği yer iki derste farklı (`TPC-7-5-04` Orta Asya, `TPC18-12-5-01` Doğu Avrupa stepleri); `TPC-6-2-02` “sünnet orucun kazası da vaciptir”.
+
+### 7.2 Üretim notu ders ekranında da kalmış (ekranda görüldü, iki modda)
+V62.18 süzgeci “editör” geçen cümleleri siliyor; aşağıdakilerde o sözcük geçmediği için kalıyor.
+- **Kodlama sekmesinde “…; kodlama gerekmiyor.”** — 54 konu. Öğrenciye ders yerine üretim notu görünüyor. Sekme bu konularda ya gizlenmeli ya da kodlama yazılmalı.
+- **“…doğrulanmalıdır / teyit edilmelidir / eklenmelidir”:** `TPC-5-3-04`, `TPC-5-4-02b`, `TPC-6-4-04`, `TPC-7-1-03`, `TPC-7-3-02`, `TPC-10-4-01`, `TPC-11-3-02`, `TPC-11-3-03`, `TPC18-4-1-03`, `TPC18-4-2-02`, `TPC18-4-4-01`, `TPC18-4-4-03` (iki yerde), `TPC18-8-2-02`, `TPC18-12-3-03`, `TPC18-12-5-01`; “…yeniden düzenlenmiş özetidir” `TPC-9-3-03`; “tarihsel kesinlik gibi sunulmamalıdır” `TPC18-12-5-02`. (`TPC-10-1-03`'teki “haber doğrulanmalıdır” dersin kendisi, kalmalı.)
+- Notlarda ayrıca: `TPC-9-2-01` “(İsim tanımı Dinî Terimler Sözlüğü atfına dayanır.)”, `TPC-9-2-02` “(Her esasın ayrıntısı kitabın alt bölümlerinde işlenir…)”, `TPC-9-3-03` “(…psikolojik bir kanıt değildir.)”, `TPC18-12-1-03`, `TPC18-12-3-01` “okunamayan sayfalar…”.
+- Veride “editör, doğrulanmalı, okunamayan…” geçen 132 konu var; oyunlar ders metnini doğrudan aldığı için bu cümleler oyuna sızabiliyor. Asıl çözüm süzgeci büyütmek değil, notları metinden ayırmak (veri silinmeden ayrı alana).
+
+### 7.3 Kitabı görmeyen öğrenciye anlamsız paragraflar
+- **Kitaptaki etkinliği anlatan, bilgi vermeyen paragraflar** (derste ve oyunda): `TPC-5-3-03`, `TPC-6-1-02`, `TPC-6-1-04`, `TPC-6-2-03`, `TPC-6-2-04`, `TPC-6-3-02`, `TPC-6-3-04`, `TPC-6-3-05`, `TPC-6-4-01`, `TPC-6-4-04`, `TPC-6-5-01`, `TPC-6-5-03`, `TPC-7-1-03`, `TPC-7-2-04`, `TPC-7-5-04`, `TPC-10-2-01` (“Kitaptaki şiirin dörtlüğü…”, şiir yok), `TPC-10-2-02` (“Elif ile Aslı'nın konuşması…”, konuşma yok), `TPC18-12-5-01`.
+- **Bilgisi iyi, yalnız girişi “Kitaptaki bilgi görselinde…” olanlar** (giriş sözü çıkarılıp bilgi doğrudan söylenmeli): `TPC-5-3-02`, `TPC-5-3-03b`, `TPC-5-3-03c`, `TPC-6-2-01`, `TPC-6-3-03`, `TPC-7-2-03`, `TPC-7-3-01`, `TPC-7-4-02`, `TPC18-4-1-03`, `TPC18-4-3-01`, `TPC18-12-3-01`. Toplam 37 konuda “Kitaptaki etkinlik / tablo / görsel / bilgi kutusu” türü söz geçiyor.
+- **“Kitaba göre”** ders sekmelerinde çok sık; bilgi doğrudan söylenebilir.
+- **Boş geçiş notları “keşif notu” diye veriliyor:** dersin sonundaki “Konu bağlantısı” / “Bir sonraki adım” paragrafları (“Sıradaki konuda… inceleyeceğiz”). 4–7. sınıfların 50 konusunda var; derste yerinde, oyunda öğrenci okuyor ama bulmacada işe yaramıyor. Oyun notlarına alınmamalı.
+- **Tek başına anlaşılmayan notlar:** `TPC-6-4-03` “Bu olay üzerine…” (hangi olay önceki notta), `TPC-5-4-03` “Dört kıssayı okuduk”, `TPC18-12-1-03` “Aşağıda… ele alınır”, `TPC-10-3-01` “Ünitenin bu bölümü…”.
+- **Oyun ekranı için çok uzun:** `TPC-11-5-01` (3 not), `TPC18-12-5-02` (4), `TPC18-12-5-03` (5), `TPC18-12-5-01`, `TPC-6-1-03`, `TPC-7-5-04`, `TPC18-8-4-04`. Kısa özeti gösterilip “tamamını oku” denebilir.
+
+### 7.4 Küçük yazım ve anlatım kusurları (derste)
+- `TPC18-4-4-01` “Rebiyülevvel”, öteki derslerde “Rebiülevvel”. · `TPC-6-4-03` “Hilfülfudul'ün” → “Hilfülfudul'un”. · `TPC-6-3-04` noktalı virgülden sonra büyük harf. · `TPC-7-1-01` aynı cümlede iki “ancak”. · `TPC-10-2-02` “adlarıyla ve niteliklerini öğrenerek” → “adlarını ve niteliklerini öğrenerek”. · `TPC-11-1-01` “bırakır, ve”.
+- `TPC-5-2-05` “Namazlarda oturduğumuz zaman, **yani son oturuşta**” → Tahiyyat ilk oturuşta da okunur (`TPC-6-2-02` böyle diyor).
+- `TPC-6-1-03` suhuf bilgisi arka arkaya iki notta aynı. · `TPC-5-5-02` “Mihrap ↔ Minber” başlıklı not “Üçü de…” diye başlıyor (kürsü başlıkta yok). · `TPC-5-1-02` Tevhit ↔ Şirk notunda “Dil bilgisi notu: iki sözcük aynı kökten gelir” hangi iki sözcük, belli değil.
+
+### 7.5 Eski bulguların dersle karşılaştırılması
+**Ders de doğruluyor, oyun yanlış kuruyor**
+- **Yardımlaşma** (kullanıcının bildirdiği): ders “Kardeşler… zor zamanlarında **yardımlaşır**” diyor, oyun “Yardımlaşırız”ı yalnız Komşu'da kabul ediyor (`GM28-TPC18-4-3-02-esles/-grup`, `GM28-DKAB18-4-U03-esles`; kaynak `TPC18-4-3-02`).
+- **Doğum (571)**: ders doğumda hem Âmine'yi hem Abdülmuttalib'i sayıyor; “4–6 yaş = Âmine”, “6–8 yaş = Abdülmuttalib” kartları doğuma da uyuyor (`GM28-TPC18-4-4-01-esles`, `GM28-DKAB18-4-U04-esles`).
+- **Kader:** ders “yasa, plan, ölçü” ve yer çekimi örneğini kader için söylüyor; oyunda bunlar “İlişkili sözcükler” ve “Örnek”te kabul ediliyor, Kader'de yanlış sayılıyor (`GM28-TPC18-8-1-01-esles`, `GM28-DKAB18-8-U01-esles`).
+- **Kur'an / Sünnet:** “İlkeleri koyar”, “Cuma namazını emreder” derste Kur'an'ın özelliği; oyunda “Rolü” ve “Örnek” ile eşleniyor (`GM28-TPC18-8-5-01-esles`).
+- **Muhacir / Sahabe** (`Q-DKAB-7-0001`): ders “Sahabe kafileler hâlinde Mekke'den ayrılmaya başladı” diyor → “Sahabe” şıkkı kesin değiştirilmeli.
+- **İçeride / Gönüllü:** ders mihrap, minber ve kürsüyü “içeride”; infak ve sadakayı “gönüllü” sayıyor → Kütüphane rafları (6.6) gerçekten iki cevaplı. **Cuma, bayram, teravih** derste üçü de camide, cemaatle.
+- **Azim, cesaret, sabır** kıssalarda derste de böyle; ama “kararlılık” hem Hz. Nuh'ta hem Hz. İbrahim'de var. Kartta yalnız ayırt eden söz kalmalı.
+- **Yeni bulunan, başlığı kaybolmuş çiftler:** `GM28-TPC18-4-1-01a-esles` (Söylenen söz / Anlamı / Kime yönelir?: tekbirin mi salavatın mı, yazmıyor), `GM28-TPC18-4-4-03-esles` (Salli mi Barik mi, yazmıyor).
+- Zamanın İzinde'deki “4–6 yaş” derste doğru; hata oyunun kodunda (6.1).
+
+**Kartlar**
+- `FC-DKAB-5-0144` “Ahlak hangi ana konuya girer?” → “Kur'an'ın ana konularından biridir”: ahlak zaten ana konu, soru ile cevap uymuyor.
+- `FC-DKAB-5-0137`, `-5-0039`, `-5-0150`: cevap yalnız “Evet / Hayır”; derste açıklaması var, cevaba eklenmeli.
+- `TPC-8-1-01`: 2 soru ve 2 kartın konusunda ders metni yok; dersle karşılaştırılamadı.
+
+**İpuçları için hazır kaynak:** ders metninde kelimelerin gerçek tanımı çoğu zaman var, oyun onu kullanmıyor. Kelime kelime liste: `docs/duzeltme/TANIM_KAYNAKLARI.md`. Örnek — hicret: “Peygamberimizin ve ashabının 622'de Mekke'yi bırakıp Medine'ye yerleşmesi” (`TPC-7-4-02`).
+
 ## Düzeltme kuralları
 1. Yanlış şıklar aynı konudan, akla yakın ve benzer uzunlukta olsun; “hiçbiri / hiçbir şey” ve konu dışı şık olmasın.
 2. Gruplandırma ve eşleştirmede her kart yalnız bir kutuya uysun; birden çoğuna uyuyorsa kart değiştirilsin ya da oyun hepsini doğru saysın. Soru tek başına okununca anlaşılsın; “(Konu: …)” ve “metne göre” olmasın.
@@ -242,3 +306,5 @@ Tarayıcıda çalıştırılarak doğrulananlar “(ekranda görüldü)” diye 
 6. Derlemeye denetim ekle: şık uzunluğu oranı, “I/İ” hatası, “Hz.” ile kesik cümle, “(Konu:”, “editör”, numaralı sıralama kartı, aynı oyunda yinelenen ipucu.
 7. Oyun ipucu ve eşleştirmesi kitap cümlesinden otomatik kesilmez; tanım elle yazılır, kaynağa uygunluğu denetlenir.
 8. Üretim notu (“editör…”, “doğrulanmalı”, “okunamayan”) içeren cümle hiçbir oyunun havuzuna girmez.
+9. Önce ders metni düzeltilir, sonra ondan beslenen soru, kart ve oyun; her düzeltilen soru konusunun ders metniyle yan yana denetlenir.
+10. Eşleştirme ve gruplandırmada ders bir özelliği iki şey için söylüyorsa o özellik kart olmaz.
