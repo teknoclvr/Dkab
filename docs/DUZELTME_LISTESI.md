@@ -36,6 +36,16 @@ Android WebView, telefonun **yazı boyutu** ayarını kendiliğinden uygular (`A
    - **Ele veren kalıplar:** 493/723 soruda doğru şık en uzun şık; Olayı Sırala'nın 10/14 oyununda sıra numarası kartta yazılı; Eksik Kelime'de şıklar alakasız, 28 oyunda aynı cevap tekrarlanıyor.
    - **Tek başına anlaşılmayan:** 20 soruda “(Konu: …)” etiketi, 45 soruda “metne/kitaba göre”; 124 kart tablo başlığı gibi yazılmış.
 
+10. **Harf Avı: ipucu yarıda kesiliyor** (`6-harf-avi-kesik-ipucu.jpg`; kullanıcı: “metnin devamı yok”; örnek MÜMİN “…onları kötülükl…”). Neden (doğrulandı): `V53.Oyun.Harf.ipucu` (`tools/v53/v530_oyun.js`) ipucunu 180 harfte, kelime 70. harften sonraysa başından da keser; sözcüğün ortasından bile böler. Telefonun yazı boyutuyla ilgisi yok, her telefonda olur. Kaynaktaki cümleler tam (en uzunu 317 harf). 4–12. sınıf havuzlarındaki 477 ipucunun **143'ü** kesik (117'si başından, 39'u sonundan, 13'ü iki yandan). Yapılacak: kesmeyi kaldır, tam cümleyi göster; uzun cümlede yalnız cümle/noktalı virgül sınırından kısalt. Aynı taramada çıkanlar:
+   - **Cevap ipucunda açık yazıyor (14):** Türkçe İ/ı ve şapkalı harf eşleşmediği için gizlenmiyor. 4: ÂMENTÜ · 5: İHLAS · 7: İTİKAT, BİLİNÇ · 8: BİLİNÇ · 9: İMAN, İBADET, İHLAS, İFFET · 10: İTİKAT, HUDUS · 11: İYİLİK · 12: İCMA, İÇTİHAT.
+   - **İpucu kelimeyle ilgisiz (4):** 8 MALİ (“malının”), 11 AYİN (“ayının”), 11 DOGMA (“doğmayı”), 12 SAKİN: kelime başka bir sözcüğün içinde bulunmuş.
+   - **Başka sözcüğün içi gizleniyor:** 11 İLİM → “b▢▢▢▢sel”; eşleşme sözcük başından olmalı.
+   - **İpucu hiç yok (27):** yalnız “Ders kitabındaki bir kavram.” yazıyor (ör. 5 CÖMERT, ŞÜKÜR, TUFAN; en çok 8. sınıf, 8 kelime).
+   - **İpucu yalnız başlık (15):** ör. 4 HELAL ve GÜNAH ← “Sevap, günah, helal, haram”; 4 GÜVEN ← “Selam: ▢ ve barış dileği”.
+   - 12 TARİKAT ipucunda “kitabın okunamayan sayfalarındadır” üretim notu görünüyor (V62.18 kuralına aykırı).
+   - Büyük yazıda ipucu + tahmin satırları ekranı dolduruyor, harf tuşları aşağıda kalıyor.
+   - Metnin yarıda kesildiği başka yerler: Ben Kimim (5) ve Eksik Kelime (7) “Hz.”de kesik (9. madde); Kavram Haritası/Bağlantılar konu önizlemesi 220 harfte kesik (kodda görüldü, ekranda denenmedi). Arama sonuçlarındaki “…” önizlemedir, dokununca tamamı açılır.
+
 ## Düzeltirken
 - Yazı boyutunu uygulamada kilitlemek (`setTextZoom(100)`) hepsini gizler ama büyük yazıya ihtiyacı olanı zorlar; önce yerleşimi düzelt, gerekirse üst sınır (ör. %130) koy — kullanıcıya sor.
 - Denetim: `python3 tests/buyuk_yazi/yap.py` → `node tests/buyuk_yazi/dene.js 1.6 411` (benzetim; gerçek cihaz değil). 360 ve 411 px, 1 / 1,3 / 1,6 / 1,8 kat.
