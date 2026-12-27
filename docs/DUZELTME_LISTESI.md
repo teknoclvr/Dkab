@@ -8,16 +8,26 @@ Android WebView, telefonun **yazı boyutu** ayarını kendiliğinden uygular (`A
 
 ## Maddeler
 1. **Merak Köşesi bildirimi.** İzin yalnız ayarlardan açılıyordu; V62.22 ilk açılışta soruyor (`V62.Izin22`). Yapılacak: Play'deki sürüm V62.21 mi V62.22 mi öğren; gerçek telefonda izin → bildirim akışını doğrulat. Kullanıcı yeni bir belirti yazmadı.
-2. **Kelime avı / Zihin Sandığı: harflere dokunulamıyor** (`1-harf-tablosu.jpg`, `GI.wordsearch.bind`). **NEDEN KESİN DEĞİL — yeniden oluşturulamadı.** Benzetimde gerçek dokunma olayıyla 1–2 kat yazıda, 360 ve 411 px'te, ekran yana kaymışken de çalıştı. Olasılıklar:
-   - Parmak ~17 px'ten çok kayıp komşu harfe geçerse dokunma “sürükleme” sayılıyor, iki harflik yanlış deneme oluyor, harf seçilmiyor (benzetimde 20 px'te doğrulandı).
-   - İlk harfe dokununca yalnız çerçeve çıkıyor; sözcük ancak son harfe de dokununca bulunuyor. Büyük yazıda bunu anlatan yönerge ve uyarı satırı ekranın dışında kalıyor.
-   - O telefona özgü WebView sürümü.
-   Sorulacak: telefon modeli, Android sürümü, dokununca yeşil çerçeve çıkıyor mu, ekran videosu.
+2. **Zihin Sandığı (Kelime avı): nasıl oynandığı anlaşılmıyor** (`1-harf-tablosu.jpg`). İlk bildirim “harflere dokunulamıyor”du; kullanıcı sonra “bu sefer oldu, anladı” dedi → dokunma çalışıyor, sorun **yönerge**: ilk harfe dokununca yalnız çerçeve çıkıyor, sözcük ancak SON harfe de dokununca (ya da sürükleyince) bulunuyor; büyük yazıda bunu anlatan cümle ve uyarı satırı ekranın dışında kalıyor. Yapılacak: yönergeyi kısalt, ilk harf seçilince tablonun yanında “Şimdi son harfe dokun” de, ilk açılışta kısa örnek göster. Ek: parmak ~17 px'ten çok kayarsa dokunma iki harflik yanlış deneme sayılıyor (benzetimde 20 px'te doğrulandı) — kısa kaymayı dokunma say.
 3. **Ayarlar sekmeleri üst üste** (`2-ayarlar.jpg`). `.a47-sek` `minmax(96px,1fr)` + `white-space:nowrap`: “Öğrenme alanı”, “Ses ve müzik”, “Ders Atmosferi” sütuna sığmıyor. 360 px ekranda **normal yazıda da** iki sekme (Öğrenme alanı, Ders Atmosferi) taşıyor. İki modda aynı.
 4. **Kavram haritası yazıları üst üste** (`3-kavram-haritasi.jpg`). `KMAP.layout` dikey düzende yükseklikler sabit px: `#th` 30, `#ph` 84 (gereken 1,5 katta 126), kök 236, ilişkili kart 62. V62.11'de yalnız `basPay` ölçülür yapılmıştı; aynı yöntem `#th`, `#ph`, kök ve kartlara da gerekli. Ayrıca “Henüz doğrulanmış alt kavram yok…” kutusu öğrenci ekranında editör iş akışı dili (gösterilsin mi: kullanıcı kararı).
 5. **Zirve Yarışı ekranı yana kayıyor, sayılar kutudan taşıyor** (`4-zirve-yarisi.jpg`). `.ao53-merdiven` `repeat(5,1fr)` — sütun “16.000/32.000” yazısından küçülemiyor; 1,6 katta sayfa 411 yerine 462 px. Sayfa taşınca Android görünümü iki yönde kaydırıyor (üst çubuk da bu yüzden kesik). 360 px'te 1,3 katta başlıyor.
 6. **Üst çubuk** (1, 3, 4. görüntü): “4. Sınıf Merkezi” iki satıra iniyor, “Mod” düğmesi kesiliyor (`#p39bar .p39-bb`).
 7. **Altın Profilim** 1,6 katta 419/411 px taşıyor (`#bn50` alt menü) — kullanıcı bildirmedi, taramada çıktı.
+
+8. **Zihin Sandığı ipuçları yetersiz / belirsiz** (`5-zihin-sandigi-ipucu.jpg`; kullanıcı: “hicret demiş, hicret ne, çok manaya gelir, başka da var öyle”). Neden: ipuçları konu tablolarının hücrelerinden otomatik alınmış; tablonun başlığı (“Şehir”, “Yeri”, “Nasıl yapılır?”) kaybolunca tek kelime kalmış. 13 oyundaki 90 ipucunun hepsi okundu; **29'u düzeltilmeli** (9 oyun). Aşağıdaki değerlendirme elle yapıldı.
+   - **Cevap bulunamaz ya da yanıltıcı (16):**
+     - 4. sınıf Hz. Muhammed'i Tanıyalım: MEDİNE ← “Hicret” · MEKKE ← “İlk vahyin gelişi” · GENÇLİK ← “Mekke halkı”
+     - 5. sınıf Mimarimizde Dinî Motifler: ŞEREFE ve KUBBE ← “Dışarıda” · MİNBER ve MİHRAP ← “İçeride” · ŞADIRVAN ← “Avluda”
+     - 5. sınıf Namaz: KENDİSİ ← “Disiplin, zaman yönetimi” · BAYRAM ← “Ramazan ve Kurban bayramının ilk günü” · VAKİT ← “Namazın vakti içinde olmak” (son ikisinde cevap ipucunun içinde)
+     - 5. sınıf Allah İnancı: KAYNAĞI ← “Allah'ın verdiği bir nimettir” · MEKAN ← “Yerde ve gökte olup biten her şey”
+     - 5. sınıf Kur'an-ı Kerim: DÜŞÜNDÜRÜR ← “Aklı kullanmaya çağırır”
+     - 7. sınıf Yaşayan Dünya Dinleri: KAYNAĞI ← “Allah'ın İsrailoğulları'na Hz. Musa aracılığıyla bildirdiği din (Musevilik)”
+     - 8. sınıf Kader İnancı: ÖRNEK ← “Yer çekiminin bulunması…”
+   - **Doğru ama çok kısa/zayıf (13):** NAMAZ ← “Kılınır”, ZEKAT ← “Verilir” (4. ve 5. sınıf), ORUÇ ← “Tutulur” (4), TUTULUR ← “Oruç nasıl yapılır?” (5), KISSALAR, İNANÇ ← “İman esasları” (5), ZEBUR/İNCİL/TEVRAT ← yalnız peygamber adı (6), SEMBOLLER (7), ÇALIŞMAMAK (8).
+   - **KAYNAĞI, KENDİSİ, ÖRNEK, GENÇLİK, DÜŞÜNDÜRÜR, ÇALIŞMAMAK** gibi kavram olmayan sözcükler yerine aynı ünitenin gerçek kavramları konmalı.
+   - Aynı kaynaktan gelen **Kavram Köprüsü (eşleştirme)** oyunlarında da belirsiz çiftler var: ünite geneli oyunlarda bağlamı kaybolmuş sıra numaraları (“6 — Kuba” 7. sınıf U04, “4 — Şahitlik” 5. sınıf U02), “Kubbe — Dışarıda”, “Mihrap — İçeride”, “Medine — Hicret”, “Kader — Takdir”. Yalnız tek kelimelik çiftler süzüldü; eşleştirmenin tamamı ve quiz/çark/tabu/eksik/hata/eleme/olay oyunları **okunmadı** — düzeltme sırasında hepsi okunmalı.
+   - Kural: yeni ipucu konunun kendi anlatımına dayanmalı (kaynakta olmayan bilgi yok), tek cevabı olmalı, cevabı içermemeli, tek başına okununca anlaşılmalı. Oyun kimlikleri ve `dk2.gscore` değişmez. Derlemeye denetim ekle (en az üç sözcük, cevabı içermez, aynı oyunda aynı ipucu iki kez geçmez).
 
 ## Düzeltirken
 - Yazı boyutunu uygulamada kilitlemek (`setTextZoom(100)`) hepsini gizler ama büyük yazıya ihtiyacı olanı zorlar; önce yerleşimi düzelt, gerekirse üst sınır (ör. %130) koy — kullanıcıya sor.
