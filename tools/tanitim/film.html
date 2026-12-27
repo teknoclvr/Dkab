@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>DKAB tanıtım filmleri</title>
+<!-- Üç tanıtım filmi (16:9, gündüz): ?film=uygulama | oyun | ikisi. film.js her kare için await window.ciz(t) çağırır.
+     Sahne sırası, süreleri ve dokunma anları film.json'da (müzik film_muzik.py aynı dosyayı okur; her ölçü 2 sn).
+     Ekranlar uygulamanın GERÇEK kayıtlarıdır; burada cihaz çerçevesi, perspektif, kırpım, dokunma işareti, renk blokları ve yazı eklenir.
+     TEK İSTİSNA: Merak Köşesi bildirimi (telefonun çizdiği öğe) kullanıcının gerçek cihaz görüntüsündeki metinlerle yeniden çizilir. -->
+<style>
+@font-face{font-family:Bricolage;src:url(yazi/bricolage-grotesque-latin-wght-normal.woff2) format('woff2');font-weight:200 800;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:Bricolage;src:url(yazi/bricolage-grotesque-latin-ext-wght-normal.woff2) format('woff2');font-weight:200 800;unicode-range:U+0100-0130,U+0132-0151,U+0154-02AF,U+1E00-1EFF}
+@font-face{font-family:Inter;src:url(../v62_5/yazi/inter-normal-latin.woff2) format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Inter;src:url(../v62_5/yazi/inter-normal-latin-ext.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-0130,U+0132-0151,U+0154-02AF,U+1E00-1EFF}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+const W = 1920, H = 1080, X = document.getElementById('c').getContext('2d'), FILM = new URLSearchParams(location.search).get('film') || 'uygulama';
+const tuval = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const R = {ink: '#141a33', mavi: '#2b4bd6', gok: '#dfe7ff', altin: '#f2b63c', krem: '#fff6e2', yesil: '#0f7a57', pembe: '#e0568f', mor: '#6a50d3', teal: '#12938a', turuncu: '#ee7b34', acik: '#4f97e6', kahve: '#8a4b0a', kirmizi: '#c9403a', gece: '#141a33', nane: '#d3f5ea', ak: '#ffffff'};
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u;
+const E = {o: u => 1 - Math.pow(1 - u, 4), io: u => u < .5 ? 8 * u ** 4 : 1 - Math.pow(-2 * u + 2, 4) / 2, i: u => u * u * u, s: u => u * u * (3 - 2 * u), b: u => { const c = 1.35; return 1 + (c + 1) * (u - 1) ** 3 + c * (u - 1) ** 2; }};
+const U = (t, a, s) => clamp((t - a) / s, 0, 1);            // a anında başlayan, s saniyelik ilerleme
+const RAD = Math.PI / 180;
+
+/* ---------------- görseller ---------------- */
+const KL = {k: '.kayit_kisa/', o: '.kayit_oyun2/', g: '.kayit_genel2/'}, IMG = new Map(), EKSIK = new Set(), N = {};
+const DIZI = ['k~y_yuru', 'k~y_gir', 'g~e_ana_kaydir', 'g~a_konu_kaydir', 'g~e_konu_kaydir', 'g~e_kart_cevir', 'g~e_test_cevap', 'o~de_quiz', 'o~de_cark', 'o~de_esles', 'o~de_grup', 'o~de_zihin', 'o~da_halka', 'o~da_harf', 'o~da_zirve', 'o~da_zaman', 'o~dl_don'];
+function im(ad) { const v = IMG.get(ad); if (v) { IMG.delete(ad); IMG.set(ad, v); return v; } EKSIK.add(ad); return null; }
+const yolu = (ad) => ad === 'simge' ? '/docs/play/simge-512.png' : KL[ad[0]] + ad.slice(2) + (ad.includes('/') ? '.jpg' : '.png');
+async function yukleEksik() { const L = [...EKSIK]; EKSIK.clear(); await Promise.all(L.map(async ad => { const i = new Image(); i.src = yolu(ad); await i.decode(); IMG.set(ad, i); })); while (IMG.size > 46) IMG.delete(IMG.keys().next().value); }
+const kare = (ad, t, t0 = 0, hiz = 1) => ad + '/' + String(clamp(Math.round((t - t0) * 30 * hiz), 0, N[ad] - 1)).padStart(4, '0');
+
+/* ---------------- yazı ---------------- */
+function font(c, boy, k = 800, f = 'Bricolage') { c.font = `${k} ${boy}px ${f}`; c.letterSpacing = (f === 'Bricolage' ? -boy * .03 : 0) + 'px'; }
+// büyük başlık: her satır kendi maskesinin altından yükselir. o: {boy, renk, t0, t1, hiza, ara}
+function baslik(c, L, x, y, t, o = {}) {
+  const b = o.boy || 170, t0 = o.t0 || 0; if (t < t0) return;
+  c.save(); font(c, b); c.textBaseline = 'alphabetic'; c.textAlign = o.hiza || 'left';
+  L.forEach((s, i) => {
+    const u = E.o(U(t, t0 + i * .1, .5)), q = o.t1 ? E.i(U(t, o.t1 + i * .05, .25)) : 0; if (u <= 0 || q >= 1) return;
+    const yy = y + i * b * (o.ara || .98), w = c.measureText(s).width + 60, xx = o.hiza === 'center' ? x - w / 2 : x - 30;
+    c.save(); c.beginPath(); c.rect(xx, yy - b * .98, w, b * 1.27); c.clip();
+    c.translate(x, yy + (1 - u) * b * 1.25 - q * b * 1.3); c.fillStyle = Array.isArray(o.renk) ? o.renk[i] : o.renk || R.ink; c.fillText(s, 0, 0); c.restore();
+  }); c.restore();
+}
+function metin(c, L, x, y, t, o = {}) {   // açıklama satırları
+  const b = o.boy || 44, u = E.o(U(t, o.t0 || 0, .5)), q = o.t1 ? U(t, o.t1, .2) : 0; if (u <= 0 || q >= 1) return;
+  c.save(); font(c, b, o.k || 500, o.f || 'Inter'); c.textAlign = o.hiza || 'left'; c.fillStyle = o.renk || R.ink; c.globalAlpha = Math.min(1, u * 1.4) * (1 - q) * (o.a || 1);
+  (Array.isArray(L) ? L : [L]).forEach((s, i) => c.fillText(s, x, y + i * b * 1.36 + (1 - u) * 26)); c.restore();
+}
+
+/* ---------------- renk blokları ve geçiş ---------------- */
+const dolu = (c, r) => { c.fillStyle = r; c.fillRect(0, 0, W, H); };
+// tur: sol|sag|ust|alt (yeni sahne o kenardan örter) | daire. Önünden ince renkli bir şerit gider.
+function gecis(c, tur, u, ciz, o = {}) {
+  if (u <= 0) return; if (u >= 1) return ciz();
+  const e = E.io(u), yol = (e) => { c.beginPath();
+    if (tur === 'daire') { const [x, y] = o.p || [W / 2, H / 2]; c.arc(x, y, Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) * e, 0, 7); }
+    else if (tur === 'sol') c.rect(0, 0, W * e, H); else if (tur === 'sag') c.rect(W * (1 - e), 0, W * e, H);
+    else if (tur === 'ust') c.rect(0, 0, W, H * e); else c.rect(0, H * (1 - e), W, H * e); };
+  if (o.serit) { yol(Math.min(1, E.io(Math.min(1, u * 1.22)))); c.fillStyle = o.serit; c.fill(); }
+  c.save(); yol(e); c.clip(); ciz(); c.restore();
+}
+
+/* ---------------- telefon (gerçek perspektif: düşey dilimlerle) ---------------- */
+const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
+const DUZ = tuval(1100, 2100), DX = DUZ.getContext('2d'), GOV = tuval(1100, 2100), GX = GOV.getContext('2d'), P = tuval(2400, 1700), PX = P.getContext('2d');
+// o: {h: ekranın yüksekliği px, yaw°, roll°, tur:'tel'|'tab', isik 0..1, golge}
+function telefon(c, icerik, cx, cy, o) {
+  const tab = o.tur === 'tab', dw = tab ? 820 : 390, dh = tab ? 1180 : 844, k = o.h / dh, b = (tab ? 20 : 11) * k, r = (tab ? 34 : 46) * k;
+  const w = Math.round(dw * k + 2 * b), h = Math.round(o.h + 2 * b), yaw = (o.yaw || 0) * RAD, roll = (o.roll || 0) * RAD;
+  DX.setTransform(1, 0, 0, 1, 0, 0); DX.clearRect(0, 0, w + 2, h + 2);
+  rr(DX, 0, 0, w, h, r + b); DX.fillStyle = '#10131f'; DX.fill(); DX.strokeStyle = 'rgba(255,255,255,.22)'; DX.lineWidth = Math.max(1.5, 1.3 * k); rr(DX, 1.5, 1.5, w - 3, h - 3, r + b - 1.5); DX.stroke();
+  DX.save(); rr(DX, b, b, w - 2 * b, h - 2 * b, r); DX.clip(); DX.fillStyle = '#fff'; DX.fillRect(b, b, w, h);
+  DX.save(); DX.translate(b, b); DX.scale(k, k); if (typeof icerik === 'string') { const i = im(icerik); if (i) DX.drawImage(i, 0, 0, dw, dh); } else icerik(DX); DX.restore();
+  const g = DX.createLinearGradient(0, 0, w, h * .7), s = clamp(.5 + (o.yaw || 0) / 70 + (o.isik || 0), 0, 1);
+  g.addColorStop(clamp(s - .22, 0, 1), 'rgba(255,255,255,0)'); g.addColorStop(s, 'rgba(255,255,255,.17)'); g.addColorStop(clamp(s + .14, 0, 1), 'rgba(255,255,255,0)'); DX.fillStyle = g; DX.fillRect(0, 0, w, h); DX.restore();
+  if (!tab) { DX.fillStyle = '#0a0c14'; DX.beginPath(); DX.arc(w / 2, b + 13 * k, 5 * k, 0, 7); DX.fill(); }
+  GX.clearRect(0, 0, w + 2, h + 2); rr(GX, 0, 0, w, h, r + b); GX.fillStyle = '#3a4058'; GX.fill();
+  const PC = P.width / 2, PH = P.height / 2; PX.clearRect(0, 0, P.width, P.height);
+  const f = 2.4 * h, sn = Math.sin(yaw), cs = Math.cos(yaw), don = (src, kay) => {
+    const kenar = (x) => x * cs * f / (f + x * sn), xL = kenar(-w / 2), xR = kenar(w / 2);
+    for (let px = Math.ceil(xL); px < xR; px++) { const a = px * f / (f * cs - px * sn), z = Math.min(w / 2, (px + 1) * f / (f * cs - (px + 1) * sn)), sc = f / (f + a * sn); PX.drawImage(src, a + w / 2, 0, Math.max(.2, z - a), h, PC + px + kay, PH - h * sc / 2, 1, h * sc); } };
+  if (Math.abs(yaw) > .02) { const n = Math.round(Math.abs(sn) * 26 * k * (tab ? 1 : .9)), yon = Math.sign(sn); for (let i = n; i > 0; i -= 2) don(GOV, yon * i); }
+  don(DUZ, 0);
+  c.save(); c.translate(Math.round(cx), Math.round(cy)); c.rotate(roll); if (o.golge !== 0) { c.shadowColor = 'rgba(10,12,34,.38)'; c.shadowBlur = 70; c.shadowOffsetY = 38; c.shadowOffsetX = -sn * 40; }
+  c.drawImage(P, -PC, -PH); c.restore();
+}
+/* ekran kaydından kırpılmış kart. r = [x0,y0,x1,y1] CSS px; o: {w, u (açılma 0..1), rot, gen (kaynağın CSS genişliği), kose, kagit} */
+function kart(c, ad, r, cx, cy, o) {
+  const u = o.u == null ? 1 : o.u; if (u <= 0) return; const i = im(ad); if (!i) return;
+  const g = o.gen || 390, s = i.width / g, w = o.w, h = w * (r[3] - r[1]) / (r[2] - r[0]), z = lerp(o.s0 || .72, 1, E.b(u)) * (o.s || 1), p = o.kagit == null ? 14 : o.kagit, ks = o.kose || 34;
+  c.save(); c.globalAlpha = Math.min(1, u * 5); c.translate(cx, cy + (1 - E.o(u)) * (o.dy == null ? 120 : o.dy)); c.rotate((o.rot || 0) * RAD); c.scale(z, z);
+  c.shadowColor = 'rgba(10,12,34,.30)'; c.shadowBlur = 60; c.shadowOffsetY = 26; rr(c, -w / 2 - p, -h / 2 - p, w + 2 * p, h + 2 * p, ks + p * .7); c.fillStyle = '#fff'; c.fill(); c.shadowColor = 'transparent';
+  rr(c, -w / 2, -h / 2, w, h, ks); c.clip(); c.imageSmoothingQuality = 'high'; c.drawImage(i, r[0] * s, r[1] * s, (r[2] - r[0]) * s, (r[3] - r[1]) * s, -w / 2, -h / 2, w, h); c.restore();
+}
+const kartH = (r, w) => w * (r[3] - r[1]) / (r[2] - r[0]);
+// parmak: basma anı t0
+function dokun(c, x, y, t, t0, renk = '#fff') {
+  const u = (t - t0 + .35) / 1.0; if (u <= 0 || u >= 1) return; const gel = E.o(clamp(u / .35, 0, 1)), v = clamp((u - .35) / .5, 0, 1), a = 1 - U(u, .75, .25);
+  c.save(); c.translate(x + (1 - gel) * 90, y + (1 - gel) * 130);
+  if (v > 0) { c.strokeStyle = renk; c.globalAlpha = (1 - v); c.lineWidth = 9 * (1 - v) + 1; c.beginPath(); c.arc(0, 0, 36 + v * 120, 0, 7); c.stroke(); }
+  c.globalAlpha = gel * a; c.shadowColor = 'rgba(10,12,34,.45)'; c.shadowBlur = 24; c.shadowOffsetY = 8; const z = u > .3 && u < .48 ? .8 : 1; c.fillStyle = 'rgba(255,255,255,.94)'; c.beginPath(); c.arc(0, 0, 36 * z, 0, 7); c.fill();
+  c.shadowColor = 'transparent'; c.strokeStyle = 'rgba(20,26,51,.28)'; c.lineWidth = 3; c.stroke(); c.restore();
+}
+// kayıttan tam alan (kapla): hedef dikdörtgeni doldurur; m = CSS merkez, gs = görünen CSS yüksekliği
+function sahneDoldur(c, ad, x, y, w, h, mx, my, gs, gen = 1280) { const i = im(ad); if (!i) return; const s = i.width / gen, gw = gs * w / h; c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.imageSmoothingQuality = 'high'; c.drawImage(i, (mx - gw / 2) * s, (my - gs / 2) * s, gw * s, gs * s, x, y, w, h); c.restore(); }
+
+/* ---------------- Android kilit ekranı + bildirim (kullanıcının cihaz görüntüsündeki metinler) ---------------- */
+const BM = {ust: 'Din Kültürü Öğrenme Platformu  ·  4. Sınıf · İslam Tarihi', b: 'DKAB Merak Köşesi', g: ["Hz. Muhammed'in (sav) çocukluk yıllarında Mekke'de", 'çocuklar neden sütannelere verilirdi?', 'Cevabı keşfetmek için dokun.']};
+function bildirimKarti(c) {   // 370×112 CSS px, merkez (0,0)
+  const g = c.createLinearGradient(-185, 0, 185, 0); g.addColorStop(0, '#3c2216'); g.addColorStop(1, '#2e180e'); rr(c, -185, -56, 370, 112, 26); c.fillStyle = g; c.fill();
+  const s = im('simge'); if (s) { c.save(); rr(c, -171, -42, 46, 46, 12); c.clip(); c.imageSmoothingQuality = 'high'; c.drawImage(s, -171, -42, 46, 46); c.restore(); }
+  c.textAlign = 'left'; c.letterSpacing = '0px'; c.fillStyle = 'rgba(255,255,255,.78)'; c.font = '400 9px Inter'; c.fillText(BM.ust, -112, -34);
+  c.fillStyle = '#fff'; c.font = '700 15px Inter'; c.fillText(BM.b, -112, -14); c.font = '400 11.2px Inter'; BM.g.forEach((l, i) => { c.fillStyle = i === 2 ? '#ffd58a' : '#fff'; c.fillText(l, -112, 6 + i * 16.5); });
+}
+function kilit(c, y) {
+  c.fillStyle = '#26333a'; c.fillRect(0, 0, 390, 844);
+  for (const [x, yy, r, col] of [[60, 90, 280, '#3f7f9a'], [330, 200, 240, '#5a8fb0'], [210, 470, 250, '#b0705c'], [80, 620, 240, '#8a5a78'], [330, 680, 230, '#5c6aa8']]) { const g = c.createRadialGradient(x, yy, 0, x, yy, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(38,51,58,0)'); c.fillStyle = g; c.fillRect(0, 0, 390, 844); }
+  c.fillStyle = '#fff'; c.textAlign = 'center'; c.letterSpacing = '0px'; c.font = '300 82px Inter'; c.fillText('16:14', 195, 190); c.font = '500 17px Inter'; c.fillText('17 Aralık Perşembe', 195, 226);
+  if (y != null) { c.save(); c.translate(195, 350 + y); c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 20; bildirimKarti(c); c.restore(); }
+}
+
+/* ======================= SAHNELER: S[ad](c, t, D) — t sahnenin kendi saniyesi ======================= */
+const S = {}, GIR = {};   // GIR: önceki sahneden giriş biçimi
+let J;                    // film.json
+
+S.bildirim = (c, t, D) => {
+  const z = J.bildirim[D], d = t < 1.6 && t > z.in ? Math.sin((t - z.in) * 95) * 5 * Math.exp(-(t - z.in) * 7) : 0;
+  dolu(c, R.mor); c.fillStyle = '#5a41c4'; c.fillRect(1230, 0, 690, H);
+  const e = E.o(U(t, 0, 1.1)), cik = E.io(U(t, z.cik, .6)), px = 1560 + d, py = 1080 - 260 * e + 60, hh = 1360;
+  const yaw = lerp(-34, -14, e) + 5 * cik;
+  telefon(c, (c) => kilit(c, cik > 0 ? null : t < z.in ? -460 : lerp(-460, 0, E.b(U(t, z.in, .45)))), px, py, {h: hh, yaw, roll: 2});
+  baslik(c, ['Her gün', 'bir merak.'], 110, 270, t, {boy: 210, renk: [R.ak, R.altin], t0: .15});
+  if (cik > 0) {   // bildirim telefondan çıkıp okunur boya gelir
+    const bas = t > z.dokun ? 1 - .05 * Math.sin(U(t, z.dokun, .25) * Math.PI) : 1, k = lerp(hh / 844 * .96, 3.18, cik) * bas * (1 + .012 * U(t, z.cik + .6, 3));
+    c.save(); c.translate(lerp(px - 8, 735, cik), lerp(py - hh / 2 + 350 * hh / 844, 760, cik)); c.rotate(lerp(2, -1.5, cik) * RAD); c.scale(k, k); c.shadowColor = 'rgba(10,8,40,.45)'; c.shadowBlur = 70; c.shadowOffsetY = 30; bildirimKarti(c); c.restore();
+  }
+  const p = [980, 905]; dokun(c, ...p, t, z.dokun);
+  gecis(c, 'daire', U(t, z.dokun + .12, .6), () => {
+    const q = t - z.dokun - .2; dolu(c, R.gok);
+    baslik(c, ['Dokun,', 'cevabı oku.'], 110, 430, q, {boy: 170, renk: [R.ink, R.mavi], t0: .1});
+    metin(c, 'DKAB Merak Köşesi', 116, 740, q, {boy: 46, t0: .4, k: 600, renk: R.ink, a: .75});
+    kart(c, 'g~m_kart', [18, 124, 372, 446], 1410, 540, {w: 840, u: U(q, .12, .55), rot: 2, s: 1 + .012 * q});
+  }, {p, serit: R.altin});
+  gecis(c, 'alt', U(t, z.ders, .45), () => {
+    const q = t - z.ders; dolu(c, R.yesil);
+    baslik(c, ['Ayrıntısı', 'dersin', 'içinde.'], 110, 390, q, {boy: 170, renk: [R.ak, R.ak, R.altin], t0: .1});
+    kart(c, 'g~m_bolum', [19, 125, 371, 352], 1330, 540, {w: 1010, u: U(q, .15, .5), rot: -1.5, s: 1 + .012 * q});
+  }, {serit: R.altin});
+};
+
+GIR.ad = ['sol', R.altin];
+S.ad = (c, t) => {
+  dolu(c, R.mavi); c.fillStyle = '#2341bd'; c.fillRect(1120, 0, 800, H);
+  const s = im('simge'), u = E.b(U(t, .1, .5)); if (s) { c.save(); c.translate(185, 190); c.scale(u, u); rr(c, -75, -75, 150, 150, 36); c.clip(); c.drawImage(s, -75, -75, 150, 150); c.restore(); }
+  baslik(c, ['Din Kültürü', 'Öğrenme', 'Platformu'], 110, 460, t, {boy: 176, renk: R.ak, t0: .2});
+  metin(c, '4–12. sınıf Din Kültürü ve Ahlak Bilgisi', 116, 920, t, {boy: 46, t0: .6, k: 600, renk: R.altin});
+  const f = (a) => E.o(U(t, a, .9)), y = (a, b) => lerp(1700, b, f(a));
+  telefon(c, 'g~a_sinif', 1230, y(.55, 640), {h: 800, yaw: lerp(50, 26, f(.55)) - t * 1.2, roll: -7});
+  telefon(c, 'g~e_sd', 1800, y(.8, 600), {h: 800, yaw: lerp(-50, -24, f(.8)) + t * 1.2, roll: 7});
+  telefon(c, 'g~e_ana', 1515, y(.25, 560), {h: 960, yaw: lerp(-40, 8, f(.25)) - t * 2.2});
+};
+
+GIR.mod = ['alt', R.altin];
+S.mod = (c, t, D) => {
+  const son = E.io(U(t, D - 1.3, .7)), a = E.io(U(t, 0, .55)), bol = lerp(960, 0, son);
+  dolu(c, R.gok);
+  c.save(); c.beginPath(); c.rect(0, 0, Math.max(0, bol), H); c.clip();
+  baslik(c, ['Elmas'], 80, 260, t, {boy: 210, renk: R.mavi, t0: .15}); metin(c, ['Sade ve', 'hızlı.'], 86, 380, t, {boy: 56, t0: .5});
+  telefon(c, kare('g~e_ana_kaydir', t, 1.4, .8), 672, lerp(1800, 880, E.o(U(t, .3, .9))), {h: 1080, yaw: 20 - t * 2.4, roll: 2}); c.restore();
+  c.save(); c.beginPath(); c.rect(bol, 0, W, H * a); c.clip(); c.fillStyle = R.altin; c.fillRect(bol, 0, W, H);
+  c.translate(-960 * son * .0, 0);
+  baslik(c, ['Altın'], 1040, 260, t, {boy: 210, renk: R.ink, t0: .5, t1: D - 1.4}); metin(c, ['Bir okul', 'koridoru.'], 1046, 380, t, {boy: 56, t0: .85, t1: D - 1.4});
+  const g = E.o(U(t, .7, .9));
+  telefon(c, 'g~a_ana', lerp(1655, 960, son), lerp(lerp(1800, 880, g), 540, son), {h: lerp(1080, 1560, son), yaw: lerp(-20 + t * 2.4, 0, son), roll: -2 * (1 - son)}); c.restore();
+};
+
+GIR.koridor = ['daire', R.krem];
+S.koridor = (c, t) => {
+  const blok = 780 * E.io(U(t, .5, .6)), y = kare('k~y_yuru', t, .15, .98);
+  sahneDoldur(c, y, blok, 0, W - blok, H, lerp(640, 800, U(blok, 0, 780)), 412, 700);
+  c.fillStyle = R.altin; c.fillRect(0, 0, blok, H);
+  c.save(); c.beginPath(); c.rect(0, 0, blok, H); c.clip();
+  baslik(c, ['Koridorda', 'yürü.'], 90, 400, t, {boy: 146, t0: .75}); baslik(c, ['Sınıfının', 'kapısından gir.'], 90, 780, t, {boy: 98, t0: 1.6, renk: R.kahve}); c.restore();
+  dokun(c, 1215, 990, t, 3.7);
+  gecis(c, 'daire', U(t, 3.85, .6), () => { const q = t - 3.9; dolu(c, R.kahve);
+    baslik(c, ['5. sınıfın', 'kendi', 'merkezi.'], 110, 400, q, {boy: 170, renk: [R.ak, R.ak, R.altin], t0: .1}); metin(c, 'Üniteler, konular, kaldığın yer.', 116, 900, q, {boy: 46, t0: .45, renk: R.krem});
+    telefon(c, 'g~a_sinif', 1430, lerp(1500, 800, E.o(U(q, .05, .8))), {h: 1330, yaw: lerp(-40, -16, E.o(U(q, .05, 1))) + q * 2, roll: 3});
+  }, {p: [1215, 990], serit: R.krem});
+};
+
+GIR.adim = ['sag', R.altin];
+S.adim = (c, t) => {
+  dolu(c, R.yesil); baslik(c, ['Öğren.'], 100, 560, t, {boy: 260, renk: R.ak, t0: .15}); metin(c, ['Anlatım, özet, tablo', 've “30 Saniyede”.'], 110, 680, t, {boy: 46, t0: .45, renk: R.nane});
+  telefon(c, kare('g~a_konu_kaydir', t, .8, .9), 1300, lerp(1700, 640, E.o(U(t, .1, .8))), {h: 1000, yaw: -24 + t * 3, roll: -3});
+  kart(c, 'g~e_konu', [17, 444, 373, 605], 1455, 760, {w: 780, u: U(t, .7, .5), rot: 3});
+  gecis(c, 'sag', U(t, 2.45, .45), () => { const q = t - 2.5; dolu(c, R.altin); baslik(c, ['Pekiştir.'], 100, 560, q, {boy: 220, t0: .1}); metin(c, ['Karta dokun, çevir.', 'Aklında kaldı mı?'], 110, 680, q, {boy: 46, t0: .35});
+    kart(c, 'g~e_kart2', [17, 483, 373, 740], 1500, 560, {w: 760, u: U(q, .1, .4), rot: 9}); kart(c, kare('g~e_kart_cevir', q, .8, 1.4), [17, 483, 373, 740], 1470, 540, {w: 820, u: U(q, .15, .5), rot: -3}); dokun(c, 1500, 640, q, 1.0); }, {serit: R.krem});
+  gecis(c, 'sag', U(t, 4.95, .45), () => { const q = t - 5; dolu(c, R.pembe); baslik(c, ['Kendini', 'dene.'], 100, 480, q, {boy: 220, renk: R.ak, t0: .1}); metin(c, ['Çöz; doğrusunu ve', 'nedenini anında gör.'], 110, 850, q, {boy: 46, t0: .35, renk: R.krem});
+    const s = 1 + .03 * Math.sin(U(q, 1.05, .5) * Math.PI); kart(c, kare('g~e_test_cevap', q, .9, 1.2), [24, 239, 366, 566], 1410, 540, {w: 900, u: U(q, .1, .5), rot: 2, s}); dokun(c, 1500, 745, q, 1.0, '#0f7a57'); }, {serit: R.altin});
+};
+
+GIR.harita = ['ust', R.turuncu];
+S.harita = (c, t) => {
+  dolu(c, R.krem); c.fillStyle = R.turuncu; c.fillRect(0, 0, 720 * E.io(U(t, 0, .5)), H);
+  baslik(c, ['Kavram', 'Haritası'], 80, 420, t, {boy: 166, renk: R.ak, t0: .2}); metin(c, ['Bir kavram seç,', 'derste hangileriyle', 'geçtiğini gör.'], 86, 700, t, {boy: 46, t0: .5, renk: R.ak, t1: 2.9});
+  metin(c, ['Neden bağlı?', 'Dersteki cümlesi', 'tam burada.'], 86, 700, t, {boy: 46, t0: 3.1, renk: R.ak});
+  const cz = E.o(U(t, .9, .5)); c.strokeStyle = '#c98a2b'; c.lineWidth = 6; c.setLineDash([4, 18]); c.lineCap = 'round'; c.beginPath(); c.moveTo(1320, 380); c.lineTo(1320, 380 + 160 * cz); c.stroke(); c.setLineDash([]);
+  kart(c, 'g~h_harita', [330, 240, 580, 432], 1320, 225, {w: 440, u: U(t, .35, .5), gen: 1280, rot: -1.5});
+  kart(c, 'g~h_harita', [190, 523, 712, 696], 1320, 730, {w: 1040, u: U(t, .95, .5), gen: 1280, rot: 1});
+  dokun(c, 1330, 620, t, 2.7, '#ee7b34');
+  kart(c, 'g~h_neden2', [886, 178, 1236, 286], 1330, 800, {w: 1080, u: U(t, 3.0, .5), gen: 1280, rot: -2, s: 1 + .012 * Math.max(0, t - 3)});
+};
+
+GIR.kesif = null;
+S.kesif = (c, t) => {
+  [[R.teal, ['Sureler ve', 'Dualar'], '11 sure, 9 dua', 'g~e_sd', 0], [R.acik, ['Bilgi', 'Atlası'], '629 kavram, 51 kişi, 17 eser', 'g~e_atlas', 1], [R.mor, ['Tek arama', 'kutusu'], 'Konu, kavram, kişi, eser', 'g~s_5', 2]].forEach(([r, b, a, g, t0], i) => {
+    const u = E.io(U(t, t0, .5)); if (u <= 0) return; const x = i * 640; c.save(); c.beginPath(); if (i % 2) c.rect(x, H * (1 - u), 641, H); else c.rect(x, 0, 641, H * u); c.clip(); c.fillStyle = r; c.fillRect(x, 0, 641, H);
+    baslik(c, b, x + 60, 170, t, {boy: 106, renk: R.ak, t0: t0 + .15}); metin(c, a, x + 64, 345, t, {boy: 36, t0: t0 + .4, renk: R.ak, k: 600});
+    telefon(c, g, x + 320, lerp(1800, 930, E.o(U(t, t0 + .15, .8))), {h: 1040, yaw: (i - 1) * -16 + (t - t0) * 2.4 * (i - 1 || .6), roll: (i - 1) * 2}); c.restore(); });
+};
+
+GIR.ogretmen = ['sol', R.altin];
+S.ogretmen = (c, t) => {
+  dolu(c, R.kahve); baslik(c, ['Öğretmenim,', 'bu hafta', 'ne var?'], 100, 330, t, {boy: 150, renk: [R.altin, R.ak, R.ak], t0: .15}); metin(c, ['2026–2027 yıllık planına göre', 'ünite, konu ve kazanım.'], 106, 790, t, {boy: 46, t0: .6, renk: R.krem});
+  kart(c, 'g~t_hafta', [116, 368, 792, 499], 1430, 230, {w: 860, u: U(t, .5, .5), gen: 820, rot: -2});
+  kart(c, 'g~t_hafta', [117, 711, 791, 1073], 1420, 690, {w: 880, u: U(t, 1.8, .5), gen: 820, rot: 1.5, s: 1 + .01 * t}); dokun(c, 1430, 762, t, 3.6);
+  gecis(c, 'daire', U(t, 3.75, .6), () => { const q = t - 3.8; dolu(c, R.krem); baslik(c, ['Dersin', 'içeriği', 'hazır.'], 100, 400, q, {boy: 180, t0: .1, renk: [R.ink, R.ink, R.kahve]}); metin(c, 'Plandan tek dokunuşla konuya.', 106, 910, q, {boy: 46, t0: .4});
+    telefon(c, 'g~t_ders', 1400, lerp(1600, 790, E.o(U(q, .05, .8))), {tur: 'tab', h: 1240, yaw: -20 + q * 2.5, roll: 2}); }, {p: [1430, 762], serit: R.altin});
+};
+
+GIR.bilgi = ['ust', R.altin];
+S.bilgi = (c, t) => { dolu(c, R.gece); [['Hesap yok.', R.altin, 0], ['İnternetsiz çalışır.', R.ak, .92], ['Satın alma yok.', '#8fb6ff', 1.92]].forEach(([s, r, t0], i) => baslik(c, [s], 110, 370 + i * 250, t, {boy: 205, renk: r, t0})); };
+
+GIR.sira = ['alt', R.altin];
+S.sira = (c, t) => { dolu(c, R.gece); baslik(c, ['Ders tamam.'], 960, 480, t, {boy: 230, renk: R.ak, hiza: 'center', t0: .1}); baslik(c, ['Sıra oyunda!'], 960, 760, t, {boy: 250, renk: R.altin, hiza: 'center', t0: .92}); };
+
+function cark(c, cx, cy, k, aci) {   // k: SVG birimi → px (dış yarıçap 116 birim). Uygulamadaki gibi yalnız dilimler döner.
+  const h0 = im('o~cark_govde'), i = im('o~cark_ibre'); if (!h0 || !i) return;
+  if (!cark.g) { const m = cark.g = tuval(h0.width, h0.height), x = m.getContext('2d'), q = h0.width / 386, a = x.createRadialGradient(193 * q, 181.7 * q, 164 * q, 193 * q, 181.7 * q, 190 * q); a.addColorStop(0, '#000'); a.addColorStop(1, 'rgba(0,0,0,0)'); x.drawImage(h0, 0, 0); x.globalCompositeOperation = 'destination-in'; x.fillStyle = a; x.fillRect(0, 0, m.width, m.height); }   // gölgenin kayıt kenarında kesilmesi yumuşar
+  const g = cark.g; const cs = 1.39745, w = 386 * k / cs, h = 363 * k / cs, ox = 193 * k / cs, oy = 181.7 * k / cs; c.imageSmoothingQuality = 'high';
+  c.drawImage(g, cx - ox, cy - oy, w, h); c.save(); c.translate(cx, cy); c.beginPath(); c.arc(0, 0, 101 * k, 0, 7); c.clip(); c.rotate(aci); c.drawImage(g, -ox, -oy, w, h); c.restore(); c.drawImage(i, cx - ox, cy - oy, w, h);
+}
+GIR.cark = ['sag', R.pembe];
+S.cark = (c, t) => {
+  dolu(c, R.altin); const e = E.o(U(t, 0, .9)), dn = U(t, .1, 2.9), aci = (1 - Math.pow(1 - dn, 3)) * 360 * 5 + 180 / 7, z = E.io(U(t, 2.9, .6));
+  cark(c, lerp(lerp(2600, 1500, e), 1400, z), lerp(690, 560, z), lerp(5.4, 4.0, z), aci * RAD);
+  const oyun = FILM === 'oyun';
+  baslik(c, oyun ? ['Oyunlarla', 'öğren.'] : ['Çevir,', 'soru gelsin.'], 100, oyun ? 460 : 460, t, {boy: oyun ? 176 : 140, t0: .15, t1: 2.75});
+  baslik(c, ['Çark', 'Çevirme'], 100, 230, t, {boy: 170, t0: 3.05}); kart(c, 'o~de_cark/0137', [13, 549, 377, 727], 560, 740, {w: 860, u: U(t, 3.15, .5), rot: -2, s: 1 + .01 * Math.max(0, t - 3)});
+};
+
+/* oyun paneli: tam ekran çizilir, küçültülünce çeyrek ekran olur (aynı oran) */
+function panel(c, r, ad, alt, g, kr, o, t) { dolu(c, r); const L = Array.isArray(ad) ? ad : [ad];
+  baslik(c, L, 90, 470 - (L.length - 1) * 60, t, {boy: o.boy || 160, renk: o.renk || R.ak, t0: .08}); metin(c, alt, 96, 470 + (L.length - 1) * ((o.boy || 160) * .98 - 60) + (o.boy || 160) * .28 + 82, t, {boy: 50, t0: .3, renk: o.renk || R.ak});
+  const mx = 960, my = 980, w = Math.min(mx, my / kartH(kr, 1)); kart(c, g, kr, 1880 - w / 2 - 20, 540, {w, u: U(t, .05, .45), rot: o.rot || 0, s: 1 + .008 * t}); }
+GIR.sorular = ['alt', R.gok];
+S.sorular = (c, t) => {
+  const L = [[R.mavi, ['Doğru', 'cevabı bul'], 'Soruyu oku, şıkkı seç.', (q) => kare('o~de_quiz', q, .35, 1.6), [14, 236, 376, 582]], [R.teal, ['Eleme', 'Turu'], 'Yanlışları tek tek ele.', () => 'o~e_eleme', [14, 236, 376, 577]],
+    [R.acik, ['Eksik', 'Kelime'], 'Boşluğu doğru kavramla doldur.', () => 'o~e_eksik', [14, 236, 376, 574]], [R.turuncu, ['Hata', 'Avcısı'], 'Bozulan bilgiyi yakala.', () => 'o~e_hata', [14, 296, 376, 566]]];
+  for (let i = 3; i >= 0; i--) { const t0 = i ? i * 1.2 - .2 : 0, ks = 1 + i * 1.2; if (t < t0) continue; const u = E.io(U(t, ks, .45)), s = 1 - u / 2; c.save(); c.translate((i % 2) * 960 * u, (i > 1 ? 540 : 0) * u); c.scale(s, s); c.beginPath(); c.rect(0, 0, W, H); c.clip(); const q = t - t0; panel(c, L[i][0], L[i][1], L[i][2], L[i][3](q), L[i][4], {rot: i % 2 ? 2 : -2}, q + (i ? 0 : .0)); c.restore(); }
+};
+GIR.dortlu = ['sag', R.krem];
+S.dortlu = (c, t) => {
+  [[R.teal, ['Kavram', 'Köprüsü'], ['Soldan kavram,', 'sağdan karşılığı.'], 'o~de_esles', 1.75, [14, 288, 376, 775]], [R.mor, ['Gruplandırma'], ['Her ifadeyi', 'ait olduğu gruba.'], 'o~de_grup', 1.7, [14, 280, 376, 656]],
+    [R.yesil, ['Zihin', 'Sandığı'], ['Saklı sözcüğü', 'harflerin içinde bul.'], 'o~de_zihin', 1.7, [14, 324, 376, 700]], [R.altin, ['Sıralama'], ['Adımları', 'doğru sıraya diz.'], 'o~e_ordering', 0, [14, 246, 376, 594]]].forEach(([r, a, b, g, h, kr], i) => {
+    const q = t - i * 2; gecis(c, ['sag', 'alt', 'sag', 'alt'][i], i ? U(q, -.05, .4) : 1, () => panel(c, r, a, b, h ? kare(g, q, .3, h) : g, kr, {renk: i === 3 ? R.ink : R.ak, rot: i % 2 ? -2 : 2, boy: a[0].length > 9 ? 124 : 170}, q), {serit: R.krem}); });
+};
+GIR.halka = ['sol', R.kahve];
+S.halka = (c, t) => {
+  dolu(c, R.krem); baslik(c, ['Harf', 'Halkası'], 100, 440, t, {boy: 210, t0: .12}); metin(c, ['Her harfte bir soru.', 'Süre işliyor.'], 108, 780, t, {boy: 50, t0: .45});
+  const i = im(kare('o~da_halka', t, .3, 1.35)), u = E.b(U(t, .1, .7)); if (i) { const s = i.width / 390; c.save(); c.translate(1370, 540); c.scale(u, u); c.rotate((1 - u) * -40 * RAD); c.shadowColor = 'rgba(80,50,10,.35)'; c.shadowBlur = 60; c.shadowOffsetY = 24; c.beginPath(); c.arc(0, 0, 500, 0, 7); c.fillStyle = '#f5ead2'; c.fill(); c.shadowColor = 'transparent'; c.clip(); c.imageSmoothingQuality = 'high'; c.drawImage(i, (194 - 183) * s, (327 - 183) * s, 366 * s, 366 * s, -500, -500, 1000, 1000); c.restore(); }
+  gecis(c, 'alt', U(t, 2.95, .45), () => panel(c, R.yesil, ['Harf Avı'], ['Kavramı harf harf bul.', 'Yeşil: harf yerinde.'], kare('o~da_harf', t, 3.3, 1.5), [12, 232, 378, 672], {boy: 210, rot: 2}, t - 3), {serit: R.altin});
+};
+GIR.zirve = ['ust', R.altin];
+S.zirve = (c, t) => panel(c, R.mor, ['Zirve', 'Yarışı'], ['10 soru, iki joker.', 'Her doğru bir basamak.'], kare('o~da_zirve', t, .2, 1), [6, 173, 384, 752], {boy: 230, rot: -2}, t);
+GIR.takim = ['sol', R.altin];
+S.takim = (c, t) => {
+  dolu(c, R.kirmizi); baslik(c, ['Bir telefon,', 'iki takım.'], 90, 420, t, {boy: 160, renk: [R.ak, R.altin], t0: .1}); metin(c, ['Kelimeyi Anlat Bakalım', 've Gizli Bilgin'], 96, 720, t, {boy: 50, t0: .4, renk: R.ak, k: 600});
+  kart(c, 'o~a_gizli', [12, 170, 378, 412], 1640, 800, {w: 500, u: U(t, .85, .5), rot: 5}); kart(c, 'o~a_anlat', [12, 142, 378, 588], 1195, 520, {w: 580, u: U(t, .2, .5), rot: -3, s: 1 + .01 * t});
+};
+GIR.zaman = ['alt', R.krem];
+S.zaman = (c, t) => {
+  panel(c, R.turuncu, ['Zamanın', 'İzinde'], ['Olayları sıraya diz,', 'izleri takip et.'], kare('o~da_zaman', t, .2, 1.3), [5, 125, 385, 565], {boy: 190, rot: 2}, t);
+  gecis(c, 'ust', U(t, 2.95, .45), () => { const q = t - 3; dolu(c, '#232f63'); const i = im('o~kubbe_genis'); if (i) { const z = 1 + .012 * q; c.save(); c.beginPath(); c.rect(0, 330, W, H); c.clip(); c.imageSmoothingQuality = 'high'; c.drawImage(i, 0, 61 * 3, 1920, 292 * 3, 960 - 960 * z, 330 - 115 + (1 - E.o(U(q, 0, .8))) * 140, 1920 * z, 876 * z); c.restore(); }
+    c.fillStyle = R.altin; c.fillRect(0, 0, W, 330); baslik(c, ['Her sınıfın kendi dünyası'], 90, 225, q, {boy: 152, t0: .12}); }, {serit: R.altin});
+};
+GIR.kutuphane = ['daire', R.altin];
+S.kutuphane = (c, t) => {
+  sahneDoldur(c, kare('o~dl_don', t, .5, .85), 0, 0, W, H, 640, 415, 720 - 14 * t); const u = E.io(U(t, .35, .6)), y = H - 300 * u;
+  c.fillStyle = R.gece; c.fillRect(0, y, W, 300); c.save(); c.beginPath(); c.rect(0, y, W, 300); c.clip(); baslik(c, ['Kayıp Bilgeliğin Kütüphanesi'], 90, 930, t, {boy: 124, renk: R.altin, t0: .6}); metin(c, 'Üç boyutlu odalarda dolaş, mührü çöz, kapıyı aç.', 98, 1010, t, {boy: 44, t0: .95, renk: R.ak}); c.restore();
+  kart(c, 'o~l_bulmaca', [214, 164, 1068, 638], 960, 395, {w: 1180, u: U(t, 3.3, .55), gen: 1280, rot: -1.2, s: 1 + .012 * Math.max(0, t - 3.3)});
+};
+GIR.liste = ['sol', R.krem];
+S.liste = (c, t) => {
+  dolu(c, R.mavi); const a = E.io(U(t, 0, .5)); c.fillStyle = R.altin; c.fillRect(960, H * (1 - a), 960, H);
+  baslik(c, ['Elmas'], 90, 210, t, {boy: 150, renk: R.ak, t0: .1}); baslik(c, ['Altın'], 1050, 210, t, {boy: 150, t0: .3});
+  const yaz = (L, x, r, t0) => L.forEach((s, i) => { const u = E.o(U(t, t0 + i * .07, .4)); if (u <= 0) return; c.save(); font(c, 48, 700); c.globalAlpha = u; c.fillStyle = r; c.fillText(s, x + (i % 2) * 430 + (1 - u) * 50, 340 + Math.floor(i / 2) * 108); c.restore(); });
+  yaz(['Doğru cevabı bul', 'Eleme Turu', 'Eksik Kelime', 'Hata Avcısı', 'Çark Çevirme', 'Kavram Köprüsü', 'Gruplandırma', 'Sıralama', 'Zaman Yolculuğu', 'Zihin Sandığı'], 94, R.ak, .3);
+  yaz(['Zirve Yarışı', 'Bilgi Arenası', 'Harf Halkası', 'Harf Avı', 'Beni Bul!', 'Gizemli Şahsiyet', 'Gizli Bilgin', 'Anlat Bakalım', 'Zamanın İzinde', 'Sınıf Dünyaları', 'Bilgi Laboratuvarı', 'Kütüphane'], 1054, R.ink, .6);
+  metin(c, 'Altın’da Elmas’ın 10 oyun türü de var.', 1054, 1010, t, {boy: 36, t0: 1.7, k: 600, a: .85});
+};
+GIR.son = ['daire', R.ak];
+S.son = (c, t) => {
+  const z = {uygulama: R.mavi, oyun: R.altin, ikisi: R.mor}[FILM], y = FILM === 'oyun' ? R.ink : R.ak, v = FILM === 'oyun' ? R.mavi : R.altin; dolu(c, z);
+  const s = im('simge'), u = E.b(U(t, .1, .55)); if (s) { c.save(); c.translate(960, 190); c.scale(u, u); c.shadowColor = 'rgba(10,12,34,.35)'; c.shadowBlur = 50; c.shadowOffsetY = 20; rr(c, -95, -95, 190, 190, 46); c.fillStyle = '#000'; c.fill(); c.shadowColor = 'transparent'; c.clip(); c.drawImage(s, -95, -95, 190, 190); c.restore(); }
+  baslik(c, ['Din Kültürü', 'Öğrenme Platformu'], 960, 445, t, {boy: 150, renk: y, hiza: 'center', t0: .25});
+  const p = E.b(U(t, .95, .5)); if (p > 0) { c.save(); c.translate(960, 745); c.scale(p, p); font(c, 72); const s = 'Yakında Google Play’de', w = c.measureText(s).width + 110; rr(c, -w / 2, -66, w, 132, 66); c.fillStyle = v; c.fill(); c.fillStyle = v === R.altin ? R.ink : R.ak; c.textAlign = 'center'; c.fillText(s, 0, 25); c.restore(); }
+  metin(c, {uygulama: 'Oyunlar mı? Onların ayrı bir tanıtımı var.', oyun: 'Ders anlatımı, kartlar ve testler uygulama tanıtımında.', ikisi: '4–12. sınıf · Hesap yok · İnternetsiz çalışır'}[FILM], 960, 895, t, {boy: 44, hiza: 'center', t0: 1.4, k: 600, renk: y});
+  metin(c, 'Bağımsız bir eğitim uygulamasıdır; resmî kurum uygulaması değildir. Bildirim örneği yeniden çizilmiştir.', 960, 1020, t, {boy: 26, hiza: 'center', t0: 1.7, renk: y, a: .75});
+};
+
+/* ---------------- film ---------------- */
+let L = [];
+function kareCiz(t) {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; let i = L.findIndex((s) => t < s.b); if (i < 0) i = L.length - 1; const s = L[i], q = t - s.a, n = L[i + 1], g = .5;
+  const giris = i ? (GIR[s.ad] || ['ust', null]) : null, u = giris ? U(q, -.12, g) : 1;   // geçiş sınırdan az önce başlar, vuruşta görünür
+  const onceki = n && t > s.b - .12 ? n : null;
+  if (u < 1) { const o = L[i - 1]; S[o.ad](X, t - o.a, o.D); gecis(X, giris[0], u, () => S[s.ad](X, q, s.D), {serit: giris[1]}); }
+  else S[s.ad](X, q, s.D);
+  if (onceki) { const gg = GIR[n.ad] || ['ust', null]; gecis(X, gg[0], U(t - n.a, -.12, g), () => S[n.ad](X, 0, n.D), {serit: gg[1]}); }
+}
+window.ciz = async (t) => { kareCiz(t); for (let i = 0; i < 4 && EKSIK.size; i++) { await yukleEksik(); kareCiz(t); } };
+window.hazir = (async () => {
+  J = await (await fetch('film.json')).json(); let a = 0; L = J.filmler[FILM].map(([ad, D]) => { const s = {ad, D, a, b: a + D}; a += D; return s; }); window.SURE = a; window.SAHNELER = L;
+  await Promise.all(DIZI.map(async (d) => { N[d] = (await (await fetch(yolu(d + '/n').replace('.jpg', '.json'))).json()).n; }));
+  await Promise.all(['800 100px Bricolage', '700 40px Bricolage', '400 20px Inter', '500 20px Inter', '600 20px Inter', '700 20px Inter', '300 20px Inter'].map((f) => document.fonts.load(f, 'AaĞğŞşİı’–“”')));
+})();
+</script></body></html>

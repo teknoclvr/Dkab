@@ -20,6 +20,11 @@ const srv = http.createServer((q, r) => { r.writeHead(200, {'Content-Type': 'tex
   console.log(JSON.stringify(bilgi));
   const [, x, y, w, h] = bilgi.kap;
   await p.screenshot({path: path.join(__dirname, '.kayit_oyun2', 'cark_buyuk.png'), omitBackground: true, clip: {x: x - 14, y: y - 14, width: w + 28, height: h + 28}});
+  // tanıtım filmi: dönen gövde (ibresiz) ve ibre ayrı katman
+  for (const [ad, css] of [['cark_govde', '#__cark path[fill="#FF5C7A"]{visibility:hidden!important}'], ['cark_ibre', '#__cark *{visibility:hidden!important}#__cark path[fill="#FF5C7A"]{visibility:visible!important}']]) {
+    await p.evaluate((css) => { let s = document.getElementById('__kat'); if (!s) { s = document.createElement('style'); s.id = '__kat'; document.head.appendChild(s); } s.textContent = css; }, css);
+    await p.screenshot({path: path.join(__dirname, '.kayit_oyun2', ad + '.png'), omitBackground: true, clip: {x: x - 14, y: y - 14, width: w + 28, height: h + 28}});
+  }
   // 5. sınıf dünyası · Gözlem Kubbesi bölge haritası (640 px genişlik: telefonda kenarda kalan ad kesilmesin)
   const c2 = await b.newContext({viewport: {width: 640, height: 900}, deviceScaleFactor: 3, isMobile: true, hasTouch: true, locale: 'tr-TR'});
   await c2.addInitScript(() => { const L = {'dk-lite': '0', 'dk-ptema43': 'gunduz', 'dk-rehber517': JSON.stringify({v: 1, otomatik: false}), 'dk-deneyim39': JSON.stringify({son: 'premium', hatirla: true}), 'dk-gorunum54': JSON.stringify({v: 1, altin: 1}), 'dk-izin622': JSON.stringify({v: 1, d: 'sonra'}), 'dk-profil53': JSON.stringify({v: 1, h: {misafir: {takma: 'Elif', sinif: 5, t: 1}}})}; for (const k in L) localStorage.setItem(k, L[k]);

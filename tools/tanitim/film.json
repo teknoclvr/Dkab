@@ -1,0 +1,29 @@
+{
+  "filmler": {
+    "uygulama": [["bildirim",10],["ad",4],["mod",6],["koridor",6],["adim",8],["harita",6],["kesif",6],["ogretmen",6],["bilgi",4],["son",6]],
+    "oyun": [["bildirim",8],["cark",6],["sorular",6],["dortlu",8],["halka",6],["zirve",4],["takim",4],["zaman",6],["kutuphane",6],["liste",4],["son",6]],
+    "ikisi": [["bildirim",8],["ad",4],["mod",6],["koridor",6],["adim",8],["harita",6],["sira",2],["cark",6],["dortlu",8],["halka",6],["kutuphane",6],["ogretmen",6],["son",6]]
+  },
+  "bildirim": {
+    "10": {"in": 0.8, "cik": 1.7, "dokun": 5.0, "ders": 7.7},
+    "8": {"in": 0.6, "cik": 1.3, "dokun": 4.0, "ders": 6.0}
+  },
+  "isaret": {
+    "ad": [[0.5,"pat"],[1.0,"pat"],[1.5,"pat"]],
+    "mod": [[0.5,"pat"],[1.0,"pat"]],
+    "koridor": [[0.5,"gecis"],[3.7,"dokun"],[4.0,"gecis"]],
+    "adim": [[0.7,"pat"],[2.5,"gecis"],[3.5,"dokun"],[5.0,"gecis"],[6.0,"dokun"],[6.3,"dogru"]],
+    "harita": [[0.5,"pat"],[1.0,"pat"],[2.7,"dokun"],[3.0,"pat"]],
+    "kesif": [[0.0,"gecis"],[1.0,"gecis"],[2.0,"gecis"]],
+    "ogretmen": [[0.7,"pat"],[2.0,"pat"],[3.6,"dokun"],[4.0,"gecis"]],
+    "cark": [[0.3,"cark"],[3.0,"dogru"]],
+    "sorular": [[0.6,"dogru"],[1.0,"gecis"],[2.2,"gecis"],[3.4,"gecis"],[4.6,"gecis"]],
+    "dortlu": [[0.8,"dogru"],[2.0,"gecis"],[4.0,"gecis"],[6.0,"gecis"]],
+    "halka": [[1.0,"dogru"],[2.0,"dogru"],[3.0,"gecis"],[4.8,"dogru"]],
+    "zirve": [[0.9,"dogru"],[2.8,"dogru"]],
+    "takim": [[0.4,"pat"],[1.0,"pat"]],
+    "zaman": [[0.8,"dokun"],[1.4,"dokun"],[2.0,"dokun"],[3.0,"gecis"]],
+    "kutuphane": [[3.3,"pat"]],
+    "son": [[1.0,"pat"]]
+  }
+}
