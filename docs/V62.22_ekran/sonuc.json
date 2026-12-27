@@ -1,0 +1,66 @@
+{
+ "surum": "V62.22",
+ "tarih": "2026-12-27T18:27:35.779Z",
+ "sonuc": [
+  {
+   "ad": "A1 sürüm V62.22, index.html aynı, hiçbir veri bloğu değişmedi",
+   "ok": true,
+   "a": "{\"blok\":20}"
+  },
+  {
+   "ad": "D1 APK ve AAB içindeki index.html aynı; versionCode 6222; izinler V62.21 ile aynı",
+   "ok": true,
+   "a": "[\"INTERNET\",\"POST_NOTIFICATIONS\",\"RECEIVE_BOOT_COMPLETED\"]"
+  },
+  {
+   "ad": "G1 beş ekran boyutunda taşma yok, iki düğme de kaydırmadan görünüyor ve ≥ 48 px, rehber araya girmiyor",
+   "ok": true,
+   "a": "[{\"w\":320,\"kay\":true,\"tasma\":0,\"alt\":75,\"bh\":50,\"sh\":48,\"ustte\":\"iz6222-b\"},{\"w\":360,\"kay\":true,\"tasma\":0,\"alt\":130,\"bh\":50,\"sh\":48,\"ustte\":\"iz6222-b\"},{\"w\":430,\"kay\":true,\"tasma\":0,\"alt\":213,\"bh\":54,\"sh\":48,\"ustte\":\"iz6222-b\"},{\"w\":800,\"kay\":true,\"tasma\":0,\"alt\":399,\"bh\":54,\"sh\":48,\"ustte\":\"iz6222-b\"},{\"w\":1280,\"kay\":true,\"tasma\":0,\"alt\":159,\"bh\":54,\"sh\":48,\"ustte\":\"iz6222-b\"}]"
+  },
+  {
+   "ad": "S1 yeni kurulum: tanışma → hemen izin ekranı (Android izni henüz istenmedi) → “Bildirimleri aç” → izin bir kez istendi → mod seçim ekranı",
+   "ok": true,
+   "a": "{\"d0\":{\"ekran\":false,\"tanis\":true,\"secim\":false,\"kayit\":null,\"istek\":0,\"view\":\"home\",\"toast\":\"\"},\"d1\":{\"ekran\":true,\"tanis\":false,\"secim\":false,\"kayit\":null,\"istek\":0,\"view\":\"home\",\"toast\":\"\"},\"d2\":{\"ekran\":false,\"tanis\":false,\"secim\":true,\"kayit\":{\"v\":1,\"d\":\"acildi\",\"t\":\"2026-12-27T18:27:05.226Z\"},\"istek\":1,\"view\":\"home\",\"toast\":\"\"}}"
+  },
+  {
+   "ad": "S2 yeniden açılışta tekrar sorulmuyor",
+   "ok": true,
+   "a": "{\"ekran\":false,\"tanis\":false,\"secim\":true,\"kayit\":{\"v\":1,\"d\":\"acildi\",\"t\":\"2026-12-27T18:27:05.226Z\"},\"istek\":0,\"view\":\"home\",\"toast\":\"\"}"
+  },
+  {
+   "ad": "S3 “Şimdi değil”: Android izni istenmedi, yeniden açılışta çıkmıyor; ana sayfadaki düğme duruyor ve izni istiyor",
+   "ok": true,
+   "a": "{\"d1\":{\"ekran\":false,\"tanis\":false,\"secim\":false,\"kayit\":{\"v\":1,\"d\":\"sonra\",\"t\":\"2026-12-27T18:27:04.756Z\"},\"istek\":0,\"view\":\"home\",\"toast\":\"\"},\"dug\":\"Her gün bildirim çubuğunda görmek için izin ver\",\"d2\":{\"ekran\":false,\"tanis\":false,\"secim\":false,\"kayit\":{\"v\":1,\"d\":\"sonra\",\"t\":\"2026-12-27T18:27:04.756Z\"},\"istek\":0,\"view\":\"home\",\"toast\":\"\"},\"d3\":{\"ekran\":false,\"tanis\":false,\"secim\":false,\"kayit\":{\"v\":1,\"d\":\"sonra\",\"t\":\"2026-12-27T18:27:04.756Z\"},\"istek\":1,\"view\":\"home\",\"toast\":\"\"}}"
+  },
+  {
+   "ad": "S4 Android penceresinde “İzin verme”: uygulama normal sürüyor, kayıt “verilmedi”",
+   "ok": true,
+   "a": "{\"ekran\":false,\"tanis\":false,\"secim\":false,\"kayit\":{\"v\":1,\"d\":\"verilmedi\",\"t\":\"2026-12-27T18:27:05.291Z\"},\"istek\":1,\"view\":\"home\",\"toast\":\"\"}"
+  },
+  {
+   "ad": "S5 güncelleyen (izni olmayan) kullanıcıya ilk açılışta bir kez çıkıyor",
+   "ok": true,
+   "a": "{\"d\":{\"ekran\":true,\"tanis\":false,\"secim\":false,\"kayit\":null,\"istek\":0,\"view\":\"pdunya\",\"toast\":\"\"},\"d2\":{\"ekran\":false,\"tanis\":false,\"secim\":false,\"kayit\":{\"v\":1,\"d\":\"acildi\",\"t\":\"2026-12-27T18:27:10.995Z\"},\"istek\":1,\"view\":\"pdunya\",\"toast\":\"\"}}"
+  },
+  {
+   "ad": "S6 çıkmıyor: web, Android 12 ve öncesi, izin zaten var, Merak kapalı, Android artık sormuyor",
+   "ok": true,
+   "a": "{\"web\":false,\"android12\":false,\"izinVar\":false,\"kapatmis\":false,\"sorulamaz\":false}"
+  },
+  {
+   "ad": "S7 bildirime dokunarak açılışta araya girmiyor, soru kartı açılıyor",
+   "ok": true,
+   "a": "{\"d\":{\"ekran\":false,\"tanis\":false,\"secim\":false,\"kayit\":null,\"istek\":0,\"view\":\"home\",\"toast\":\"\"},\"ev\":true}"
+  },
+  {
+   "ad": "S8 kayıt kişisel yedeğe girmiyor (yeni telefonda yeniden sorulur)",
+   "ok": true,
+   "a": "{\"haric\":true}"
+  },
+  {
+   "ad": "Z1 sayfa hatası yok",
+   "ok": true,
+   "a": "[]"
+  }
+ ]
+}

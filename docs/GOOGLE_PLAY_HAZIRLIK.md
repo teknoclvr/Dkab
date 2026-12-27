@@ -1,4 +1,4 @@
-# Google Play'e yükleme rehberi (V62.21 — reklamsız ilk yayın)
+# Google Play'e yükleme rehberi (V62.22 — reklamsız ilk yayın)
 
 Bu rehber, uygulamayı Google Play'de yayımlamak için **sizin** Play Console'da yapacağınız işleri sırayla anlatır. Play Console'un istediği her dosya hazırdır; kopyalanacak metinler kutuların içindedir.
 
@@ -6,7 +6,10 @@ Bu rehber, uygulamayı Google Play'de yayımlamak için **sizin** Play Console'd
 >
 > **Not:** Play Console'da, AdMob'da, Google Cloud'da ya da GitHub ayarlarında hiçbir şey yapılmadı. Aşağıdakilerin hepsini siz yapacaksınız.
 
-**Bu sürümde değişenler (V62.21)**
+**Bu sürümde değişenler (V62.22)**
+- **Bildirim izni ilk açılışta soruluyor** (Android 13 ve sonrası). İzinler ve form yanıtları V62.21 ile aynı.
+
+**V62.21'den beri**
 - **Reklam yok.** Reklam kitaplığı (Google Mobile Ads SDK) uygulama paketine hiç girmiyor. Bu yüzden:
   - Play Console'da **Reklamlar = Hayır** diyebilirsiniz.
   - Veri güvenliği formunda **“Veri toplanmıyor”** diyebilirsiniz.
@@ -20,7 +23,7 @@ Bu rehber, uygulamayı Google Play'de yayımlamak için **sizin** Play Console'd
 
 | Play Console'un istediği | Dosya | Koşul |
 |---|---|---|
-| **Uygulama paketi (AAB)** | `apk/play/din-kulturu-v62.21.aab` | versionCode 6221, sürüm adı 62.21, hedef API 36, en düşük API 24. Yeni anahtarla imzalı. |
+| **Uygulama paketi (AAB)** | `apk/play/din-kulturu-v62.22.aab` | versionCode 6222, sürüm adı 62.22, hedef API 36, en düşük API 24. Yeni anahtarla imzalı. |
 | **Uygulama simgesi** | `docs/play/simge-512.png` | 512×512, 32 bit PNG, saydamlık yok ✔ |
 | **Öne çıkan görsel** (tanıtım görseli) | `docs/play/tanitim-1024x500.png` | 1024×500, PNG ✔ |
 | **Telefon ekran görüntüleri** (2–8 adet) | `docs/play/ekran/01-mod-secimi.png` … `08-koleksiyon.png` | 8 adet, 1080×1920 ✔ |
@@ -223,8 +226,8 @@ Sonuç (ör. 3+ / Genel) anketi bitirince belli olur.
 1. **Test › Kapalı test** bölümünde bir test kanalı oluşturun ve test kullanıcı listesini ekleyin.
 2. **Yeni sürüm oluştur**'a dokunun.
 3. **Play Uygulama İmzalama**'yı kabul edin. Sizin anahtarınız “yükleme anahtarı” olur; Google uygulamayı kendi anahtarıyla imzalayıp dağıtır.
-4. `apk/play/din-kulturu-v62.21.aab` dosyasını yükleyin.
-   - **Sürüm adı:** `62.21`
+4. `apk/play/din-kulturu-v62.22.aab` dosyasını yükleyin.
+   - **Sürüm adı:** `62.22`
    - **Sürüm notu** (tr-TR):
      ```
      İlk sürüm: 4–12. sınıf Din Kültürü ve Ahlak Bilgisi dersleri, testler, oyunlar, sureler ve dualar, DKAB Merak Köşesi ve Öğretmen Modu.

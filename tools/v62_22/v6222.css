@@ -1,0 +1,28 @@
+/* ===== V62.22 · bildirim izni ekranı #iz6222 (tanışma ekranıyla aynı renkler) ===== */
+html.iz6222-acik{overflow:hidden}
+html.iz6222-acik body>*:not(#iz6222):not(script):not(style){visibility:hidden!important}
+html.iz6222-acik body>#iz6222:not(#iz6222-a):not(#iz6222-b):not(#iz6222-c){visibility:visible!important}
+html.iz6222-acik body>#uye39:not(#iz6222-a):not(#iz6222-b):not(#iz6222-c){visibility:hidden!important}
+#iz6222{position:fixed;inset:0;z-index:9740;display:flex;align-items:flex-start;justify-content:center;overflow:auto;outline:none;
+  padding:max(22px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom));
+  background:radial-gradient(120% 70% at 50% -12%,#1f3f86 0%,#0d1a3a 46%,#060c1d 100%);color:#eef4ff;font-family:var(--sans,system-ui,sans-serif)}
+#iz6222 .iz6222-k{width:100%;max-width:460px;margin:auto 0;text-align:center}
+#iz6222 .iz6222-zil{display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;margin:0 0 14px;border-radius:50%;color:#ffe2a0;background:rgba(255,214,130,.12);border:1px solid rgba(255,214,130,.35)}
+#iz6222 h1{margin:0 0 8px;font-size:1.6rem;letter-spacing:-.01em;color:#fff}
+#iz6222 .iz6222-a{margin:0 0 18px;color:#c6d4f1;font-size:1rem;line-height:1.5}
+#iz6222 .iz6222-o{display:flex;flex-direction:column;gap:6px;margin:0 0 16px;padding:14px 16px;border-radius:18px;text-align:left;background:rgba(255,255,255,.09);border:1px solid rgba(147,197,253,.3)}
+#iz6222 .iz6222-o small{font-size:.78rem;font-weight:700;color:#ffe2a0}
+#iz6222 .iz6222-o b{font-size:1.02rem;line-height:1.4;color:#fff}
+#iz6222 .iz6222-l{list-style:none;margin:0 0 4px;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#iz6222 .iz6222-l li{padding:6px 12px;border-radius:999px;font-size:.84rem;font-weight:600;color:#dbe6fb;background:rgba(147,197,253,.12)}
+#iz6222 button{width:100%;min-height:54px;border-radius:16px;border:0;font:inherit;font-weight:800;cursor:pointer}
+#iz6222 .iz6222-b{margin:18px 0 8px;font-size:1.08rem;color:#fff;background:linear-gradient(155deg,#3b7cf0 0%,#1f4fb8 100%);box-shadow:0 14px 30px -12px rgba(59,124,240,.8)}
+#iz6222 .iz6222-s{min-height:48px;font-size:.98rem;font-weight:700;color:#dbe6fb;background:transparent;border:1px solid rgba(147,197,253,.35)}
+#iz6222 button:disabled{opacity:.6;cursor:default}
+#iz6222 button:focus-visible{outline:3px solid #9ccaff;outline-offset:3px}
+#iz6222 .iz6222-n{margin:12px 0 0;font-size:.82rem;color:#a9bde6}
+/* ana sayfadaki Merak kartının izin düğmesi: belirgin */
+.mk627-ev .mk627-iz{border:1px solid color-mix(in srgb,var(--m7-g) 60%,var(--m7-l));background:color-mix(in srgb,var(--m7-g) 12%,var(--m7-c));color:var(--m7-gt);font-size:.92rem;font-weight:700}
+/* küçük telefon: düğmeler kaydırmadan görünsün */
+@media (max-height:700px){#iz6222 .iz6222-zil{width:52px;height:52px;margin-bottom:8px}#iz6222 .iz6222-zil svg{width:26px;height:26px}#iz6222 h1{font-size:1.35rem}
+#iz6222 .iz6222-a{margin-bottom:12px;font-size:.95rem}#iz6222 .iz6222-o{margin-bottom:10px;padding:10px 14px}#iz6222 .iz6222-l li:nth-child(-n+2){display:none}#iz6222 .iz6222-b{margin-top:12px;min-height:50px}}

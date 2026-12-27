@@ -1,4 +1,4 @@
-GOOGLE PLAY — KOPYALA / YAPIŞTIR METİNLERİ (V62.21)
+GOOGLE PLAY — KOPYALA / YAPIŞTIR METİNLERİ (V62.22)
 Her başlığın altındaki metni olduğu gibi ilgili kutuya yapıştırın.
 
 ===== 1. UYGULAMA ADI (en çok 30 karakter) =====
@@ -41,7 +41,7 @@ GİZLİLİK
 Uygulamadaki fon müzikleri ve iki kütüphane görseli yapay zekâ araçlarıyla üretilmiştir (ayrıntı: uygulamanın internet sitesindeki “Yapay Zekâ Destekli İçerikler” sayfası).
 
 ===== 4. SÜRÜM ADI =====
-62.21
+62.22
 
 ===== 5. SÜRÜM NOTU =====
 İlk sürüm: 4–12. sınıf Din Kültürü ve Ahlak Bilgisi dersleri, testler, oyunlar, sureler ve dualar, DKAB Merak Köşesi ve Öğretmen Modu.
