@@ -82,7 +82,8 @@ Android WebView, telefonun **yazı boyutu** ayarını kendiliğinden uygular (`A
    - **Oyunun içinde:** girişte aynı sahnenin büyüğü (nasıl oynandığını da anlatır → 2. maddeye de çözüm); doğru cevapta kısa kutlama, yanlışta yumuşak sallanma; bölüm sonunda oyuna özel bitiş sahnesi. Sahnedeki kelimeler o sınıfın gerçek kavramlarından seçilir, uydurulmaz.
    - **Yöntem:** GIF dosyası değil, uygulamanın içinde çizilen hareketli görsel (SVG + CSS; yalnız `transform`/`opacity`). GIF bulanık olur, gece görünümüne uymaz ve uygulamayı büyütür.
    - **Kurallar:** yalnız ekranda görünen kart oynar (`V60.Duzen` `.gor61` yöntemi) ve birkaç turdan sonra durur; Ayarlar › Hareket kapalıysa ya da telefon “hareketi azalt” diyorsa durağan kare görünür; peygamber ve dinî şahsiyet çizilmez, haç/artı, altı köşeli ve geometrik yıldız deseni yok; büyük yazıda (1,6 kat) kart taşmaz; Elmas'ta Altın rengi kullanılmaz; kaydırma akıcılığı ölçülür (`tools/v60_1/olcum/kaydirma.js`).
-   - **Sıra:** önce 3 örnek kart (Çark Çevirme, Harf Avı, Zirve Yarışı) kullanıcıya gösterilir; onaydan sonra kalanlar yapılır.
+   - **Renk:** kullanıcı “renkleri bol bol olsun” dedi → kart baştan başa renkli sahne, altta oyunun kendi renginde koyu şerit ve beyaz yazı; ortak sevimli karakter (sarı, yüzlü ışık topu) her kartta.
+   - **Sıra:** 3 örnek kart (Çark Çevirme, Harf Avı, Zirve Yarışı) hazır, uygulamaya eklenmedi: `tools/oyun_kart/ornek.html` (tarayıcıda canlı oynar), video `docs/duzeltme/ornek-oyun-kartlari.mp4` (`node tools/oyun_kart/ornek.js`). Kullanıcı beğenirse kalanlar aynı tarzda yapılır. Uygulamaya girerken: kart 98 px yerine 186 px → liste uzar (telefonda iki sütunlu düzeni de dene); gece görünümü, büyük yazı ve gerçek telefonda akıcılık henüz denenmedi.
 
 ## Düzeltirken
 - Yazı boyutunu uygulamada kilitlemek (`setTextZoom(100)`) hepsini gizler ama büyük yazıya ihtiyacı olanı zorlar; önce yerleşimi düzelt, gerekirse üst sınır (ör. %130) koy — kullanıcıya sor.
