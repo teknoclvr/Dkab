@@ -55,9 +55,11 @@ const OZET = [
   ['Notlarda tablolar eksik', '18 tablonun yalnız ilk 3 satırı çıkıyor; “Dört büyük ilahi kitap” notunda Kur\'an-ı Kerim yok.'],
   ['Öğrenciye üretim notu görünüyor', '54 konuda “kodlama gerekmiyor”, 15 konuda “doğrulanmalıdır” türü cümle; bazı oyunlarda da “Kaynak: …” satırı.'],
   ['Öğretmenin bakması gereken bilgiler', 'Hindistan nüfusu, Nepal\'in resmî dini, sünnet orucun kazası, merhamet ile şefkat farkı.'],
+  ['Oyun görselleri canlansın (istek)', 'Her oyun kartı, oyunun nasıl oynandığını gösteren renkli ve hareketli küçük bir sahne olacak.'],
 ];
 const FOTO = [['1-harf-tablosu', 'Zihin Sandığı: nasıl oynandığı yazmıyor (madde 2)'], ['2-ayarlar', 'Ayarlar: sekmeler üst üste (madde 3)'], ['3-kavram-haritasi', 'Kavram Haritası: yazılar üst üste (madde 4)'],
-  ['4-zirve-yarisi', 'Zirve Yarışı: ekran yana kayıyor (madde 5)'], ['5-zihin-sandigi-ipucu', 'Zihin Sandığı: “Hicret” ipucu yetersiz (madde 8)'], ['6-harf-avi-kesik-ipucu', 'Harf Avı: ipucu yarıda kesiliyor (madde 10)']];
+  ['4-zirve-yarisi', 'Zirve Yarışı: ekran yana kayıyor (madde 5)'], ['5-zihin-sandigi-ipucu', 'Zihin Sandığı: “Hicret” ipucu yetersiz (madde 8)'], ['6-harf-avi-kesik-ipucu', 'Harf Avı: ipucu yarıda kesiliyor (madde 10)'],
+  ['7-oyun-dunyasi-kartlari', 'Oyun Dünyası: durağan, soluk görseller (madde 13)'], ['8-oyun-turleri-kartlari', 'Oyun türleri: yalnız simge var (madde 13)']];
 
 const at = (s) => s.replace(/^# .*\n/, '');
 const A = oku('docs/DUZELTME_LISTESI.md'), B = oku('docs/duzeltme/SORU_INCELEME.md'), C = oku('docs/duzeltme/TANIM_KAYNAKLARI.md');
@@ -89,7 +91,7 @@ table code{background:none;padding:0;font-size:8pt}
 .fo{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm 5mm}.fo figure{margin:0;break-inside:avoid}.fo img{width:100%;height:96mm;object-fit:contain;object-position:top;display:block}.fo figcaption{font-size:8.8pt;line-height:1.35;margin-top:2mm;text-align:center}
 </style>
 <h1>Düzeltme listesi</h1>
-<p class="gir">Din Kültürü Öğrenme Platformu · V62.22 · 27 Aralık 2026<br>Kapalı testte bulunan hatalar. Hiçbiri henüz düzeltilmedi.</p>
+<p class="gir">Din Kültürü Öğrenme Platformu · V62.22 · 30 Aralık 2026<br>Kapalı testte bulunan hatalar ve istekler. Hiçbiri henüz düzeltilmedi.</p>
 <ol class="oz">${OZET.map(([a, b]) => `<li><span><b>${es(a)}</b>${es(b)}</span></li>`).join('')}</ol>
 <p><b>Bu dosyada:</b> 1. Ekran görüntüleri · 2. Ana liste · 3. Soru ve oyun incelemesi · 4. İpuçları için ders tanımları · 5. Kodlar hangi konu? (metindeki <code>TPC-…</code> kodlarının konu adları)<br>Metinde geçen “SORU_INCELEME.md” bu dosyanın 3., “TANIM_KAYNAKLARI.md” 4. bölümüdür. Küçük renkli yazılar bana lazım olan kod notlarıdır, atlayabilirsin.</p>
 <h2>1. Ekran görüntüleri</h2><div class="fo">${FOTO.map(([a, b]) => `<figure><img src="${jpg(a)}"><figcaption>${es(b)}</figcaption></figure>`).join('')}</div>

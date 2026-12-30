@@ -63,6 +63,27 @@ Android WebView, telefonun **yazı boyutu** ayarını kendiliğinden uygular (`A
    - “Yardımlaşma” bulgusunu ders de doğruluyor: kardeşler için de yazıyor.
    - İpuçlarını yazarken kullanılacak ders tanımları: `docs/duzeltme/TANIM_KAYNAKLARI.md`.
 
+13. **İstek: oyun görselleri canlansın** (`7-oyun-dunyasi-kartlari.jpg`, `8-oyun-turleri-kartlari.jpg`; kullanıcı, 30 Aralık 2026: “gif tarzı olabilir… çocukların ilgisini çeken… oyunun kendi içeriğiyle ilgili dikkat çekici bir görsel”). Hata değil, tasarım isteği. Bugün kartlarda ince çizgili, durağan ve soluk simgeler var (`tools/v56/v560_oyun.js` `IL`); oyun türü kartlarında da yalnız beyaz simge. Yapılacak: her kart, **oyunun nasıl oynandığını 2–4 saniyede gösteren renkli, hareketli küçük bir sahne** olsun.
+   - **Oyun Dünyası** (13 kart):
+     - Beni Bul!: büyüteç gezer, üç ipucu kartı sırayla açılır, soru işareti ampule döner.
+     - Gizemli Şahsiyet: kapalı bir kitap ve perde; ipuçları açıldıkça perde aralanır, arkasından yine “?” çıkar (yüz ya da insan çizilmez).
+     - Harf Halkası: harfler halkada sırayla yanar, biri yeşil olur.
+     - Harf Avı: boş kutulara harfler zıplayarak yerleşir, kelime tamamlanınca parlar.
+     - Çark Çevirme: renkli çark döner, yavaşlar, ibre bir dilimde durur.
+     - Zirve Yarışı: basamaklar tek tek yanar, tepede bayrak dalgalanır.
+     - Bilgi Arenası: kupa parlar, iki puan sütunu yarışır.
+     - Kelimeyi Anlat Bakalım: iki konuşma balonu; yasak kelimenin üstü çizilir, kum saati akar.
+     - Gizli Bilgin: üç kart döner, biri “?” kalır.
+     - Sınıf Dünyaları: o sınıfın kendi dünyası (4. sınıfta Işık Bahçesi: ışıklar yanar, kapı aralanır); her sınıfta ayrı sahne.
+     - Kayıp Bilgeliğin Kütüphanesi: raftan kitap çıkar, mühür açılır, içinden ışık süzülür.
+     - Zamanın İzinde: olay kartları zaman çizgisinde yer değiştirip doğru sıraya girer.
+     - Bilgi Laboratuvarı: şişe kabarcıklanır, iki kart eşleşip birleşir.
+   - **Oyun türleri** (12 kart): Kavram Köprüsü iki parça birleşir · Doğru cevabı bul şıklardan biri yeşil yanar · Gruplandırma kart kutuya düşer · Sıralama basamaklar yer değiştirir · Çark döner · Zihin Sandığı harf tablosunda kelime çizilir · Kelimeyi Anlat yasak kelime çizilir · Beni Bul! ipucu açılır · Hata Avcısı büyüteç yanlış kelimeyi yakalar · Eksik Kelime sözcük boşluğa oturur · Eleme Turu yanlış şıklar düşer · Zaman Yolculuğu noktalar çizgide sıralanır.
+   - **Oyunun içinde:** girişte aynı sahnenin büyüğü (nasıl oynandığını da anlatır → 2. maddeye de çözüm); doğru cevapta kısa kutlama, yanlışta yumuşak sallanma; bölüm sonunda oyuna özel bitiş sahnesi. Sahnedeki kelimeler o sınıfın gerçek kavramlarından seçilir, uydurulmaz.
+   - **Yöntem:** GIF dosyası değil, uygulamanın içinde çizilen hareketli görsel (SVG + CSS; yalnız `transform`/`opacity`). GIF bulanık olur, gece görünümüne uymaz ve uygulamayı büyütür.
+   - **Kurallar:** yalnız ekranda görünen kart oynar (`V60.Duzen` `.gor61` yöntemi) ve birkaç turdan sonra durur; Ayarlar › Hareket kapalıysa ya da telefon “hareketi azalt” diyorsa durağan kare görünür; peygamber ve dinî şahsiyet çizilmez, haç/artı, altı köşeli ve geometrik yıldız deseni yok; büyük yazıda (1,6 kat) kart taşmaz; Elmas'ta Altın rengi kullanılmaz; kaydırma akıcılığı ölçülür (`tools/v60_1/olcum/kaydirma.js`).
+   - **Sıra:** önce 3 örnek kart (Çark Çevirme, Harf Avı, Zirve Yarışı) kullanıcıya gösterilir; onaydan sonra kalanlar yapılır.
+
 ## Düzeltirken
 - Yazı boyutunu uygulamada kilitlemek (`setTextZoom(100)`) hepsini gizler ama büyük yazıya ihtiyacı olanı zorlar; önce yerleşimi düzelt, gerekirse üst sınır (ör. %130) koy — kullanıcıya sor.
 - Denetim: `python3 tests/buyuk_yazi/yap.py` → `node tests/buyuk_yazi/dene.js 1.6 411` (benzetim; gerçek cihaz değil). 360 ve 411 px, 1 / 1,3 / 1,6 / 1,8 kat.
